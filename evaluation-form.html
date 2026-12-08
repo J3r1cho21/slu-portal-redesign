@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SLU Student Portal - Student's Evaluation of Faculty</title>
+    <style>
+        :root {
+            --navy-primary: #0e284f;
+            --light-blue: #1973c2;
+            --gold-accent: #ffcc00;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
+        body {
+            background-color: #f0f2f5;
+            background-image: radial-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px), linear-gradient(to bottom, #f5f7fa, #e4e7eb);
+            background-size: 4px 4px, 100% 100%;
+            color: #1e293b;
+            border-top: 3px solid var(--light-blue);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .page { width: 100%; max-width: 1200px; margin: 0 auto; padding: 10px 28px 8px; flex: 1; }
+        .back-btn {
+            display: inline-flex; align-items: center; gap: 6px;
+            background-color: var(--navy-primary); color: var(--gold-accent);
+            text-decoration: none; font-size: 12px; font-weight: bold;
+            padding: 8px 16px; border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+        }
+        .top-bar { width: 100%; padding: 14px 20px 0; }
+        .back-btn:hover { background-color: #16386d; }
+        .form-title { text-align: center; margin-bottom: 26px; }
+        .form-title h1 { font-size: 13px; font-weight: bold; color: #111827; }
+        .form-title p { font-size: 12px; color: #334155; margin-top: 6px; }
+
+        .info-table { font-size: 12px; border-collapse: collapse; margin-bottom: 18px; }
+        .info-table td { padding: 3px 0; }
+        .info-table td:first-child { color: #475569; padding-right: 14px; white-space: nowrap; }
+        .info-table td:last-child { font-weight: bold; color: #111827; }
+
+        hr.divider { border: none; border-top: 2px solid var(--navy-primary); margin: 0 0 20px; }
+        .section-label { font-size: 12px; font-weight: bold; color: #111827; margin-bottom: 8px; }
+        .intro { font-size: 12px; line-height: 1.6; color: #334155; margin-bottom: 18px; }
+        .directions ol { margin: 0 0 18px 34px; font-size: 12px; line-height: 1.7; color: #334155; }
+
+        .question { margin-bottom: 16px; padding: 8px 10px; border-radius: 4px; border: 1px solid transparent; }
+        .question.missing { border-color: #fca5a5; background: #fef2f2; }
+        .q-text { font-size: 12.5px; color: #1e293b; margin-bottom: 8px; line-height: 1.45; }
+        .options { margin-left: 18px; }
+        .option { display: flex; align-items: flex-start; gap: 6px; font-size: 12px; line-height: 1.5; padding: 2px 0; cursor: pointer; }
+        .option .letter { width: 14px; flex-shrink: 0; color: #475569; }
+        .option input { margin-top: 3px; cursor: pointer; }
+        .option span.text { color: #334155; }
+        .option:hover span.text { color: var(--navy-primary); }
+
+        .comments-label { font-size: 12px; font-weight: bold; color: #111827; margin: 22px 0 10px; }
+        textarea {
+            width: 100%; height: 130px; padding: 10px 12px; font-size: 12px; color: #1e293b;
+            border: 1px solid #cbd5e1; border-radius: 4px; background: #ffffff; resize: vertical; outline: none;
+        }
+        textarea:focus { border-color: var(--light-blue); }
+        .note { color: #dc0000; font-size: 11.5px; font-weight: bold; margin: 14px 0 18px; }
+        .actions { display: flex; gap: 10px; margin-bottom: 26px; }
+        .submit-btn, .cancel-btn {
+            padding: 10px 24px; border-radius: 4px; font-size: 12px; font-weight: bold; cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15); text-decoration: none; border: none;
+        }
+        .submit-btn { background-color: var(--navy-primary); color: var(--gold-accent); }
+        .submit-btn:hover { background-color: #16386d; }
+        .cancel-btn { background: #ffffff; color: var(--navy-primary); border: 1px solid #cbd5e1; }
+        .cancel-btn:hover { background: #f1f5f9; }
+        .success {
+            display: none; background: #dcfce7; border: 1px solid #bbf7d0; border-left: 4px solid #16a34a;
+            color: #166534; font-size: 12px; padding: 12px 16px; border-radius: 4px; margin-bottom: 18px;
+        }
+        footer {
+            text-align: center; padding: 14px; font-size: 11px; color: #64748b;
+            background: #ffffff; border-top: 1px solid #cbd5e1; margin-top: auto;
+        }
+        footer strong { color: #1e293b; }
+        @media (max-width: 700px) {
+            .page { padding: 16px 12px 8px; }
+            .directions ol { margin-left: 22px; }
+            .options { margin-left: 4px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+    <a href="evaluation-of-faculty.html" class="back-btn">&larr; Back to Evaluation of Faculty</a>
+    </div>
+
+    <div class="page">
+
+        <div class="form-title">
+            <h1 id="formTitle">STUDENT'S EVALUATION OF FACULTY</h1>
+            <p>FIRST SEMESTER, 2026-2027</p>
+        </div>
+
+        <table class="info-table">
+            <tr><td>Class Code:</td><td id="infoCode"></td></tr>
+            <tr><td>Course No. &amp; Title:</td><td id="infoCourse"></td></tr>
+            <tr><td>Name of Instructor:</td><td id="infoInstructor"></td></tr>
+        </table>
+
+        <hr class="divider">
+
+        <div class="section-label">TO THE STUDENT:</div>
+        <p class="intro">This faculty rating scale is designed to help improve instruction for your benefit as well as the faculty's. It contains questions which you are to answer carefully and objectively. Your answers will be kept in strict confidence, and your identity will not be revealed.</p>
+
+        <div class="directions">
+            <div class="section-label">DIRECTIONS:</div>
+            <ol>
+                <li>Each question has five (5) possible answers. With the particular faculty in mind, carefully consider which answer most nearly indicates your answer to the question being asked.</li>
+                <li><strong>CLICK</strong> THE LETTER WHICH CORRESPONDS TO YOUR BEST ASSESSMENT.</li>
+                <li>Please answer every question; there should be only one answer to each question.</li>
+            </ol>
+        </div>
+
+        <div class="section-label" style="margin-bottom: 14px;">QUESTIONNAIRE</div>
+
+        <form id="evalForm" novalidate>
+            <div id="questions"></div>
+
+            <div class="comments-label">Thank you very much. If you have additional comments, you may write them in the space provided.</div>
+            <textarea id="comments" name="comments" aria-label="Additional comments"></textarea>
+
+            <p class="note" id="note">Note: Please answer all items in the questionnaire</p>
+            <div class="success" id="successMsg">Your evaluation has been saved. Redirecting&hellip;</div>
+
+            <div class="actions">
+                <button type="submit" class="submit-btn">SUBMIT</button>
+                <a href="evaluation-of-faculty.html" class="cancel-btn">CANCEL</a>
+            </div>
+        </form>
+    </div>
+
+    <footer>Copyright &copy; 2026 <strong>Saint Louis University Inc.</strong> All rights reserved.</footer>
+
+    <script>
+        // Classes (open this page as evaluation-form.html?code=9659)
+        const CLASSES = {
+            '9659': { course: 'IT 411 - IT PROJECT 2', instructor: 'BALDOVINO, BRITANNY M.', type: 'OBL' },
+            '9660': { course: 'IT 412 - IT RESOURCE MANAGEMENT', instructor: 'SALIPOT, ALMA ANNE A.', type: 'LEC' },
+            '9661': { course: 'FOR LANG 1 - FOREIGN LANGUAGE 1', instructor: 'SOLIBA, DEVONNE T.', type: 'LEC' },
+            '9662': { course: 'ITE 14 - UX CONCEPTS AND DESIGN', instructor: 'DOMANTAY, RONA E.', type: 'LEC' },
+            '9663': { course: 'ITE 30 - INFORMATION TECHNOLOGY CERTIFICATION REVIEW', instructor: 'DOMANTAY, RONA E.', type: 'LEC' },
+            '9664': { course: 'CFE 106A - EMBRACING THE CICM MISSION', instructor: 'SA-AO, ROGER C.', type: 'OBL' }
+        };
+
+        const QUESTIONS = [
+            ['How did the faculty conduct a course orientation through the course guide and the course specifications and through other means at the beginning of the term?',
+                ['very clear and definite', 'clear and definite', 'somewhat clear', 'unclear', 'no course orientation conducted']],
+            ['Does the faculty facilitate the lesson in an interesting manner?',
+                ['always', 'often', 'sometimes', 'seldom', 'never']],
+            ['Given no internet issues during synchronous meetings, does the faculty speak clear enough to be understood?',
+                ['never', 'seldom', 'sometimes', 'often', 'always']],
+            ['Rate the faculty\u2019s technique in motivating and maintaining active participation in class in synchronous and asynchronous discussions.',
+                ['very effective', 'effective', 'just right', 'ineffective', 'very ineffective']],
+            ['Does the faculty point out clearly the important aspects of the subject matter?',
+                ['always', 'often', 'sometimes', 'seldom', 'never']],
+            ['When the faculty facilitates the lessons in the module, are his /her materials (e.g., videos, accompanying activities, and audio-visual aids, if any) well-organized and logically arranged?',
+                ['excellent; very systematic; thoroughly planned', 'above average; quite systematic', 'average; adequate but could be improved', 'below average; poor planning; no logical presentation', 'poor; confusing; no lesson plan; no preparation']],
+            ['How do you rate the faculty\u2019s knowledge of the course?',
+                ['poor; lacks depth and mastery', 'hardly adequate', 'fair', 'good grasp of the subject', 'excellent; broad and accurate knowledge']],
+            ['How well does the faculty make use of educational technology (e.g. Social Networking applications, text messaging, Google Classroom) and /or teaching aids (e.g. Powerpoint presentation, video recording, Youtube) to enrich presentation and discussion of the lesson?',
+                ['always makes very effective use of educational technology and/or teaching aids', 'often makes effective use of educational technology and/or teaching aids', 'sometimes makes effective use of educational technology and/or teaching aids', 'seldom makes use of educational technology and/or teaching aids', 'never makes use of educational technology and/or teaching aids']],
+            ['Does the faculty have bothersome behavior that distracts or prevents you from learning during classes?',
+                ['none', 'very few', 'few', 'several', 'many']],
+            ['Does the faculty\u2019s methods of facilitating this particular course enable you to understand the lesson?',
+                ['very much', 'much', 'just right', 'a little', 'very little']],
+            ['Does the faculty show interest and enthusiasm in facilitating the course?',
+                ['very much', 'much', 'just right', 'a little', 'very little']],
+            ['Does the faculty give appropriate and timely feedback and answer to queries?',
+                ['always', 'often', 'sometimes', 'seldom', 'never']],
+            ['Does the faculty point out how the course is connected to your personal improvement, to your future profession, and to your life as a whole?',
+                ['no, not at all', 'yes, but not too clearly', 'yes, quite clearly', 'yes, clearly enough', 'yes, very clearly']],
+            ['How do you describe the relationship of the faculty to the class?',
+                ['very helpful; accommodating', 'quite helpful; accommodating', 'somewhat helpful; accommodating', 'indifferent to students\u2019 needs and problems', 'critical and offensive']],
+            ['Does the faculty guide and encourage the students to learn or improve their performance?',
+                ['always', 'often', 'sometimes', 'seldom', 'never']],
+            ['How would you describe the online learning environment of your class?',
+                ['very dull', 'dull', 'just right', 'pleasant; conducive to learning', 'very pleasant and conducive to learning']],
+            ['What attitude does the faculty show in facilitating the course activities?',
+                ['always democratic and motivating, but not lenient', 'sometimes friendly and motivating', 'lets the students alone; has an \u201cI don\u2019t care\u201d attitude; too lenient', 'sometimes threatening and authoritarian', 'very threatening and authoritarian; does not consider the human aspect of the student']],
+            ['Is the faculty capable of maintaining order and focus during classes?',
+                ['very capable', 'sometimes capable', 'seldom capable', 'capable but with difficulty', 'not capable']],
+            ['How would you rate the faculty\u2019s ability to encourage students to participate in class discussion (synchronous and asynchronous), recitations, etc?',
+                ['excellent', 'above average', 'average', 'below average', 'poor']],
+            ['Are the assignments and other learning requirements given in class reasonable and doable?',
+                ['not at all reasonable', 'seldom reasonable', 'somewhat reasonable', 'reasonable', 'very reasonable']],
+            ['Are the faculty\u2019s assigned learning tasks practical and challenging?',
+                ['never', 'seldom', 'sometimes', 'often', 'always']],
+            ['How do you rate the faculty\u2019s way of evaluating assignments, quizzes, examinations and other learning requirements?',
+                ['evaluates very carefully and very fairly', 'evaluates carefully and fairly', 'evaluates satisfactorily', 'sometimes careless in evaluating', 'often careless in evaluating']],
+            ['How soon does the faculty provide feedback on assignments, quizzes, examinations and other learning requirements?',
+                ['within a week', 'within two weeks', 'within three weeks', 'seldom provides feedback on assigned learning requirements', 'never provides feedback on assigned learning requirements']],
+            ['How does the faculty find out how much the students have learned of the subject matter?',
+                ['only by means of examination', 'by means of recitations and examination', 'by means of class discussions, recitations and examination', 'by means of assignments, class discussions, recitations and examination', 'aside from all the means stated in \u201cD\u201d, students are encouraged to ask questions']],
+            ['Does the faculty promote academic honesty in class?',
+                ['never; cheating is rampant in class', 'seldom; warns students about cheating but does not seem to mind if they do', 'sometimes strict about cheating; at other times not', 'often; generally sees to it that cheating is at a minimum', 'always sees to it that every student does his own work at all times']],
+            ['How do you rate your faculty in general?',
+                ['excellent', 'very good', 'good', 'fair', 'poor']]
+        ];
+
+        const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+
+        // Class details from ?code=
+        const code = new URLSearchParams(location.search).get('code') || '9659';
+        const info = CLASSES[code] || CLASSES['9659'];
+        document.getElementById('formTitle').textContent = "STUDENT'S EVALUATION OF FACULTY (" + info.type + ")";
+        document.getElementById('infoCode').textContent = CLASSES[code] ? code : '9659';
+        document.getElementById('infoCourse').textContent = info.course;
+        document.getElementById('infoInstructor').textContent = info.instructor;
+
+        // Build questionnaire
+        const container = document.getElementById('questions');
+        QUESTIONS.forEach((q, i) => {
+            const n = i + 1;
+            const block = document.createElement('div');
+            block.className = 'question';
+            block.id = 'q' + n;
+
+            const text = document.createElement('div');
+            text.className = 'q-text';
+            text.textContent = n + '. ' + q[0];
+            block.appendChild(text);
+
+            const opts = document.createElement('div');
+            opts.className = 'options';
+            q[1].forEach((label, k) => {
+                const row = document.createElement('label');
+                row.className = 'option';
+                const letter = document.createElement('span');
+                letter.className = 'letter';
+                letter.textContent = LETTERS[k] + '.';
+                const input = document.createElement('input');
+                input.type = 'radio';
+                input.name = 'q' + n;
+                input.value = LETTERS[k];
+                input.addEventListener('change', () => block.classList.remove('missing'));
+                const span = document.createElement('span');
+                span.className = 'text';
+                span.textContent = label;
+                row.append(letter, input, span);
+                opts.appendChild(row);
+            });
+            block.appendChild(opts);
+            container.appendChild(block);
+        });
+
+        // Saved entries (per class). Classes 9659-9661 are already evaluated, so they start with a sample entry.
+        const DEFAULT_DONE = ['9659', '9660', '9661'];
+        const BEST = { 3: 'E', 7: 'E', 13: 'E', 16: 'E', 20: 'E', 21: 'E', 24: 'E', 25: 'E' }; // most favourable letter per question; all others are 'A'
+        const STORE_KEY = 'sluEval:' + (CLASSES[code] ? code : '9659');
+
+        function loadEntry() {
+            try {
+                const raw = localStorage.getItem(STORE_KEY);
+                if (raw) return JSON.parse(raw);
+            } catch (err) {}
+            if (DEFAULT_DONE.includes(CLASSES[code] ? code : '9659')) {
+                const answers = {};
+                QUESTIONS.forEach((_, i) => { answers['q' + (i + 1)] = BEST[i + 1] || 'A'; });
+                return { answers, comments: '' };
+            }
+            return null;
+        }
+
+        const entry = loadEntry();
+        if (entry) {
+            Object.keys(entry.answers).forEach((name) => {
+                const input = document.querySelector('input[name="' + name + '"][value="' + entry.answers[name] + '"]');
+                if (input) input.checked = true;
+            });
+            document.getElementById('comments').value = entry.comments || '';
+            document.querySelector('.submit-btn').textContent = 'UPDATE';
+        }
+
+        // Validate and submit
+        document.getElementById('evalForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            let firstMissing = null;
+            let missingCount = 0;
+            QUESTIONS.forEach((_, i) => {
+                const n = i + 1;
+                const answered = document.querySelector('input[name="q' + n + '"]:checked');
+                const block = document.getElementById('q' + n);
+                block.classList.toggle('missing', !answered);
+                if (!answered) {
+                    missingCount++;
+                    if (!firstMissing) firstMissing = block;
+                }
+            });
+            const note = document.getElementById('note');
+            if (missingCount > 0) {
+                note.textContent = 'Note: Please answer all items in the questionnaire (' + missingCount + ' unanswered)';
+                firstMissing.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+            const answers = {};
+            QUESTIONS.forEach((_, i) => {
+                answers['q' + (i + 1)] = document.querySelector('input[name="q' + (i + 1) + '"]:checked').value;
+            });
+            try {
+                localStorage.setItem(STORE_KEY, JSON.stringify({ answers, comments: document.getElementById('comments').value }));
+            } catch (err) {}
+            note.style.display = 'none';
+            document.getElementById('successMsg').style.display = 'block';
+            setTimeout(() => { location.href = 'evaluation-of-faculty.html'; }, 1500);
+        });
+    </script>
+</body>
+</html>

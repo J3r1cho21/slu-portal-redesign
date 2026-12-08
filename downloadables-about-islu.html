@@ -12,22 +12,13 @@
             --gold-accent: #ffcc00;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: Arial, Helvetica, sans-serif;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
 
-        html {
-            scroll-behavior: smooth;
-        }
+        html { scroll-behavior: smooth; }
 
         body {
             background-color: #f0f2f5;
-            background-image: 
-                radial-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px),
-                linear-gradient(to bottom, #f5f7fa, #e4e7eb);
+            background-image: radial-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px), linear-gradient(to bottom, #f5f7fa, #e4e7eb);
             background-size: 4px 4px, 100% 100%;
             min-height: 100vh;
             display: flex;
@@ -49,17 +40,8 @@
             z-index: 10;
         }
 
-        .header-brand-container {
-            height: 36px;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-        }
-
-        .header-logo-img {
-            height: 44px;
-            object-fit: contain;
-        }
+        .header-brand-container { height: 36px; overflow: hidden; display: flex; align-items: center; }
+        .header-logo-img { height: 44px; object-fit: contain; }
 
         .mobile-menu-toggle {
             display: none;
@@ -77,28 +59,52 @@
             display: flex;
             align-items: center;
             gap: 12px;
+            background: none;
+            padding: 6px 8px;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            outline: none;
+            min-width: 0;
+            cursor: pointer;
+        }
+
+        .user-wrapper { position: relative; }
+        .user-caret { color: #93c5fd; font-size: 12px; transition: transform 0.2s; }
+        .user-profile-badge[aria-expanded="true"] .user-caret { transform: rotate(180deg); }
+
+        .user-dropdown {
+            display: none;
+            position: absolute;
+            top: calc(100% + 4px);
+            right: 0;
+            min-width: 100%;
+            width: max-content;
             background: #081628;
-            padding: 6px 16px;
-            border-radius: 4px;
             border: 1px solid #1e3a8a;
-            min-width: 250px;
-            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
+            border-radius: 4px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            z-index: 200;
+            overflow: hidden;
         }
+        .user-dropdown.open { display: block; }
 
-        .user-avatar-img {
-            width: 32px;
-            height: 32px;
-            object-fit: contain;
-            border-radius: 3px;
-        }
-
-        .user-meta {
+        .user-dropdown-item {
             display: flex;
-            flex-direction: column;
-            text-align: left;
-            flex: 1;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 16px;
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 12px;
+            white-space: nowrap;
+            transition: background 0.2s, color 0.2s;
         }
+        .user-dropdown-item + .user-dropdown-item { border-top: 1px solid rgba(255, 255, 255, 0.06); }
+        .user-dropdown-item:hover { background-color: rgba(255, 255, 255, 0.08); color: #ffffff; }
 
+        .user-avatar-img { width: 32px; height: 32px; object-fit: contain; border-radius: 3px; }
+        .user-meta { display: flex; flex-direction: column; text-align: left; flex: 1; }
         .user-name {
             font-size: 13px;
             font-weight: 300;
@@ -107,23 +113,79 @@
             letter-spacing: 0.5px;
         }
 
-        .logout-link {
-            font-size: 11px;
-            color: #93c5fd;
-            text-decoration: none;
-            margin-top: 2px;
+        /* --- NOTIFICATION BELL + DROPDOWN --- */
+        .header-right { display: flex; align-items: center; gap: 14px; }
+        .notif-wrapper { position: relative; }
+
+        .notif-bell-btn {
+            position: relative;
+            background: none;
+            border: none;
+            outline: none;
+            box-shadow: none;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            cursor: pointer;
+        }
+        .notif-bell-btn:focus-visible { outline: 2px solid var(--gold-accent); outline-offset: 2px; border-radius: 4px; }
+
+        .notif-badge {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 5px;
+            border-radius: 9px;
+            background: #dc2626;
+            color: #ffffff;
+            font-size: 10.5px;
+            font-weight: bold;
+            line-height: 18px;
+            text-align: center;
+            border: 2px solid var(--navy-primary);
+            box-sizing: content-box;
         }
 
-        .logout-link:hover {
-            color: #ffffff;
-            text-decoration: underline;
+        .notif-dropdown {
+            display: none;
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            width: 380px;
+            max-width: calc(100vw - 24px);
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+            z-index: 200;
+            color: #111827;
+            overflow: hidden;
         }
+        .notif-dropdown.open { display: block; }
+
+        .notif-dropdown-header {
+            background-color: var(--navy-primary);
+            color: var(--gold-accent);
+            padding: 10px 14px;
+            font-size: 14px;
+            font-weight: 300;
+            text-shadow: 0 0 8px rgba(255, 204, 0, 0.5);
+            border-bottom: 2px solid var(--gold-accent);
+        }
+        .notif-list { max-height: 360px; overflow-y: auto; }
+        .notif-item { padding: 10px 14px; border-bottom: 1px dashed #cbd5e1; }
+        .notif-item:last-child { border-bottom: none; }
+        .alert-title { font-size: 12.5px; font-weight: bold; color: #111827; line-height: 1.3; margin-bottom: 3px; }
+        .alert-link { font-size: 11.5px; font-style: italic; color: #dc2626; text-decoration: none; display: inline-block; }
+        .alert-link:hover { text-decoration: underline; }
 
         /* --- PAGE BODY & SIDEBAR --- */
-        .page-body {
-            display: flex;
-            flex: 1;
-        }
+        .page-body { display: flex; flex: 1; }
 
         aside {
             width: 260px;
@@ -145,19 +207,9 @@
             box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6);
             border: 1px solid rgba(255, 255, 255, 0.05);
         }
+        .term-text { color: #ffffff; font-size: 11px; font-weight: bold; letter-spacing: 0.3px; }
 
-        .term-text {
-            color: #ffffff;
-            font-size: 11px;
-            font-weight: bold;
-            letter-spacing: 0.3px;
-        }
-
-        .sidebar-menu {
-            flex: 1;
-            overflow-y: auto;
-            padding: 4px 0;
-        }
+        .sidebar-menu { flex: 1; overflow-y: auto; padding: 4px 0; }
 
         .nav-item {
             padding: 10px 16px;
@@ -170,16 +222,8 @@
             border-bottom: 1px solid rgba(255, 255, 255, 0.04);
             transition: background 0.2s, color 0.2s;
         }
-
-        .nav-item:hover, .nav-item.active {
-            background-color: rgba(255, 255, 255, 0.08);
-            color: #ffffff;
-        }
-
-        .nav-item.active {
-            border-left: 4px solid var(--gold-accent);
-            padding-left: 12px;
-        }
+        .nav-item:hover, .nav-item.active { background-color: rgba(255, 255, 255, 0.08); color: #ffffff; }
+        .nav-item.active { border-left: 4px solid var(--gold-accent); padding-left: 12px; }
 
         .sidebar-overlay {
             display: none;
@@ -190,13 +234,7 @@
         }
 
         /* --- MAIN CONTENT --- */
-        .main-wrapper {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            padding: 24px;
-            min-width: 0;
-        }
+        .main-wrapper { flex: 1; display: flex; flex-direction: column; padding: 24px; min-width: 0; }
 
         .portal-card {
             background: #ffffff;
@@ -232,13 +270,7 @@
             gap: 8px;
         }
 
-        .quick-jump-label {
-            font-size: 11px;
-            font-weight: bold;
-            color: #64748b;
-            text-transform: uppercase;
-            margin-right: 4px;
-        }
+        .quick-jump-label { font-size: 11px; font-weight: bold; color: #64748b; text-transform: uppercase; margin-right: 4px; }
 
         .jump-pill {
             background: #ffffff;
@@ -251,26 +283,11 @@
             text-decoration: none;
             transition: all 0.2s;
         }
-
-        .jump-pill:hover {
-            background: var(--navy-primary);
-            color: var(--gold-accent);
-            border-color: var(--navy-primary);
-        }
+        .jump-pill:hover { background: var(--navy-primary); color: var(--gold-accent); border-color: var(--navy-primary); }
 
         /* --- ORGANIZED BODY & HIGH-CONTRAST TITLES --- */
-        .content-body {
-            padding: 28px 28px;
-            display: flex;
-            flex-direction: column;
-            gap: 34px;
-        }
-
-        .category-section {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
+        .content-body { padding: 28px 28px; display: flex; flex-direction: column; gap: 34px; }
+        .category-section { display: flex; flex-direction: column; gap: 14px; }
 
         .section-heading {
             background: linear-gradient(90deg, var(--navy-primary) 0%, #163a70 100%);
@@ -286,11 +303,7 @@
             box-shadow: 0 2px 4px rgba(14, 40, 79, 0.14);
         }
 
-        .download-list {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
+        .download-list { display: flex; flex-direction: column; gap: 10px; }
 
         .download-item {
             display: flex;
@@ -305,17 +318,8 @@
             font-size: 12px;
             transition: background 0.2s, border-color 0.2s, transform 0.1s;
         }
-
-        .download-item:hover {
-            background: #f1f5f9;
-            border-color: #cbd5e1;
-        }
-
-        .download-title {
-            font-weight: bold;
-            color: #0f172a;
-            line-height: 1.4;
-        }
+        .download-item:hover { background: #f1f5f9; border-color: #cbd5e1; }
+        .download-title { font-weight: bold; color: #0f172a; line-height: 1.4; }
 
         .download-link-action {
             background-color: #fef2f2;
@@ -330,11 +334,7 @@
             flex-shrink: 0;
             transition: background 0.2s, color 0.2s;
         }
-
-        .download-link-action:hover {
-            background-color: #dc2626;
-            color: #ffffff;
-        }
+        .download-link-action:hover { background-color: #dc2626; color: #ffffff; }
 
         .orientation-link {
             background-color: #eff6ff;
@@ -349,18 +349,10 @@
             flex-shrink: 0;
             transition: background 0.2s, color 0.2s;
         }
-
-        .orientation-link:hover {
-            background-color: var(--light-blue);
-            color: #ffffff;
-        }
+        .orientation-link:hover { background-color: var(--light-blue); color: #ffffff; }
 
         /* --- 2-COLUMN GRID FOR SCHOOL HELPDESKS --- */
-        .schools-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 18px;
-        }
+        .schools-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
 
         .school-card {
             background: #f8fafc;
@@ -383,14 +375,8 @@
             letter-spacing: 0.6px;
         }
 
-        .school-card .download-list {
-            padding: 0 14px;
-        }
-
-        .school-card .download-item {
-            background: #ffffff;
-            padding: 10px 12px;
-        }
+        .school-card .download-list { padding: 0 14px; }
+        .school-card .download-item { background: #ffffff; padding: 10px 12px; }
 
         /* --- ABOUT BOX --- */
         .about-box {
@@ -427,16 +413,8 @@
             transform: translateY(10px);
             transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease, background-color 0.2s;
         }
-
-        .back-to-top-btn.visible {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
-        }
-
-        .back-to-top-btn:hover {
-            background-color: var(--navy-dark);
-        }
+        .back-to-top-btn.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+        .back-to-top-btn:hover { background-color: var(--navy-dark); }
 
         footer {
             text-align: center;
@@ -451,77 +429,26 @@
 
         /* --- MOBILE RESPONSIVE MEDIA QUERY --- */
         @media (max-width: 900px) {
-            .mobile-menu-toggle {
-                display: flex;
-                align-items: center;
-                justify-content: center;
-            }
-            aside {
-                position: fixed;
-                top: 0;
-                left: -260px;
-                height: 100vh;
-                z-index: 100;
-            }
-            aside.mobile-open {
-                left: 0;
-            }
-            .sidebar-overlay.active {
-                display: block;
-            }
-            header {
-                padding: 8px 12px;
-            }
-            .user-profile-badge {
-                min-width: unset;
-                max-width: 155px;
-                padding: 4px 8px;
-                gap: 6px;
-            }
-            .user-avatar-img {
-                width: 24px;
-                height: 24px;
-            }
-            .user-name {
-                font-size: 11px;
-            }
-            .logout-link {
-                font-size: 9.5px;
-            }
-            .main-wrapper {
-                padding: 12px;
-            }
-            .quick-jump-bar {
-                padding: 10px 14px;
-                gap: 6px;
-            }
-            .jump-pill {
-                padding: 4px 10px;
-                font-size: 10px;
-            }
-            .content-body {
-                padding: 18px 14px;
-                gap: 26px;
-            }
-            .section-heading {
-                font-size: 12px;
-                padding: 8px 12px;
-            }
-            .schools-grid {
-                grid-template-columns: 1fr;
-                gap: 14px;
-            }
-            .download-item {
-                padding: 10px 12px;
-                font-size: 11px;
-                gap: 10px;
-            }
-            .back-to-top-btn {
-                bottom: 16px;
-                right: 16px;
-                padding: 8px 14px;
-                font-size: 11px;
-            }
+            .mobile-menu-toggle { display: flex; align-items: center; justify-content: center; }
+            aside { position: fixed; top: 0; left: -260px; height: 100vh; z-index: 100; }
+            aside.mobile-open { left: 0; }
+            .sidebar-overlay.active { display: block; }
+            header { padding: 8px 12px; }
+            .user-profile-badge { min-width: unset; max-width: 155px; padding: 4px 8px; gap: 6px; }
+            .user-avatar-img { width: 24px; height: 24px; }
+            .user-dropdown { left: auto; min-width: 100%; width: max-content; }
+            .user-dropdown-item { padding: 10px 12px; }
+            .user-name { font-size: 11px; }
+            .header-right { gap: 10px; }
+            .notif-bell-btn { width: 36px; height: 36px; font-size: 17px; }
+            .main-wrapper { padding: 12px; }
+            .quick-jump-bar { padding: 10px 14px; gap: 6px; }
+            .jump-pill { padding: 4px 10px; font-size: 10px; }
+            .content-body { padding: 18px 14px; gap: 26px; }
+            .section-heading { font-size: 12px; padding: 8px 12px; }
+            .schools-grid { grid-template-columns: 1fr; gap: 14px; }
+            .download-item { padding: 10px 12px; font-size: 11px; gap: 10px; }
+            .back-to-top-btn { bottom: 16px; right: 16px; padding: 8px 14px; font-size: 11px; }
         }
     </style>
 </head>
@@ -535,11 +462,45 @@
             </div>
         </div>
 
-        <div class="user-profile-badge">
-            <img src="res/user icon.png" class="user-avatar-img" alt="User Icon">
-            <div class="user-meta">
-                <span class="user-name">Student Name</span>
-                <a href="index.html" class="logout-link">Logout</a>
+        <div class="header-right">
+            <div class="notif-wrapper">
+                <button class="notif-bell-btn" id="notifBtn" aria-label="Notifications" aria-haspopup="true" aria-expanded="false">
+                    🔔<span class="notif-badge">4</span>
+                </button>
+                <div class="notif-dropdown" id="notifDropdown">
+                    <div class="notif-dropdown-header">🔔 Notifications & Alerts</div>
+                    <div class="notif-list">
+                        <div class="notif-item">
+                            <div class="alert-title">Amount due for Prelims is ₱4,500.00, due September 28, 2026</div>
+                            <a href="statement-of-accounts.html" class="alert-link">- view statement of accounts</a>
+                        </div>
+                        <div class="notif-item">
+                            <div class="alert-title">Attendance Warning: 3 absences recorded in Applications Development (ITCS 311L)</div>
+                            <a href="attendance.html" class="alert-link">- view attendance</a>
+                        </div>
+                        <div class="notif-item">
+                            <div class="alert-title">Advisory: Faculty Evaluation for Midterms is now ongoing and required</div>
+                            <a href="evaluation-of-faculty.html" class="alert-link">- view evaluation</a>
+                        </div>
+                        <div class="notif-item">
+                            <div class="alert-title">Advisory: Clearance application for graduating students opens next month</div>
+                            <a href="#" class="alert-link">- view details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="user-wrapper">
+                <div class="user-profile-badge" id="userBadge" tabindex="0" role="button" aria-haspopup="true" aria-expanded="false">
+                    <img src="res/user icon.png" class="user-avatar-img" alt="User Icon">
+                    <div class="user-meta">
+                        <span class="user-name">Diwata Pares</span>
+                    </div>
+                    <span class="user-caret">&#9662;</span>
+                </div>
+                <div class="user-dropdown" id="userDropdown">
+                    <a href="personal-details.html" class="user-dropdown-item">👤 Personal Details</a>
+                    <a href="index.html" class="user-dropdown-item">🚪 Logout</a>
+                </div>
             </div>
         </div>
     </header>
@@ -556,12 +517,9 @@
                 <a href="attendance.html" class="nav-item">📌 Attendance</a>
                 <a href="statement-of-accounts.html" class="nav-item">💳 Statement of Accounts</a>
                 <a href="grades.html" class="nav-item">📊 Grades</a>
-                <a href="evaluation-of-faculty.html" class="nav-item">📝 Evaluation of Faculty</a>
                 <a href="transcript-of-records.html" class="nav-item">📋 Transcript of Records</a>
                 <a href="curriculum-checklist.html" class="nav-item">✅ Curriculum Checklist</a>
                 <a href="medical-record.html" class="nav-item">🏥 Medical Record</a>
-                <a href="personal-details.html" class="nav-item">👤 Personal Details</a>
-                <a href="https://samcis.slu.edu.ph/searchjournalperiodical/" target="_blank" class="nav-item">📖 Journal/Periodical</a>
                 <a href="downloadables-about-islu.html" class="nav-item active">ℹ️ Downloadables / About iSLU</a>
             </div>
         </aside>
@@ -747,6 +705,66 @@
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
     <script>
+        const notifBtn = document.getElementById('notifBtn');
+        const notifDropdown = document.getElementById('notifDropdown');
+        const userBadge = document.getElementById('userBadge');
+        const userDropdown = document.getElementById('userDropdown');
+
+        function closeUserMenu() {
+            if (userDropdown && userBadge) {
+                userDropdown.classList.remove('open');
+                userBadge.setAttribute('aria-expanded', 'false');
+            }
+        }
+
+        if (userBadge && userDropdown) {
+            const toggleUserMenu = () => {
+                if (notifDropdown) {
+                    notifDropdown.classList.remove('open');
+                    if (notifBtn) notifBtn.setAttribute('aria-expanded', 'false');
+                }
+                const open = userDropdown.classList.toggle('open');
+                userBadge.setAttribute('aria-expanded', open);
+            };
+            userBadge.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleUserMenu();
+            });
+            userBadge.addEventListener('keydown', (e) => {
+                if (e.target === userBadge && (e.key === 'Enter' || e.key === ' ')) {
+                    e.preventDefault();
+                    toggleUserMenu();
+                }
+            });
+            document.addEventListener('click', (e) => {
+                if (!userDropdown.contains(e.target)) closeUserMenu();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeUserMenu();
+            });
+        }
+
+        if (notifBtn && notifDropdown) {
+            notifBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                closeUserMenu();
+                const open = notifDropdown.classList.toggle('open');
+                notifBtn.setAttribute('aria-expanded', open);
+            });
+            document.addEventListener('click', (e) => {
+                if (!notifDropdown.contains(e.target)) {
+                    notifDropdown.classList.remove('open');
+                    notifBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    notifDropdown.classList.remove('open');
+                    notifBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+        }
+
         const menuToggle = document.getElementById('menuToggle');
         const sidebar = document.querySelector('aside');
         const overlay = document.getElementById('sidebarOverlay');
@@ -776,10 +794,7 @@
         });
 
         backToTopBtn.addEventListener('click', () => {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         });
     </script>
 </body>

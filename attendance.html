@@ -73,12 +73,68 @@
             display: flex;
             align-items: center;
             gap: 12px;
+            background: none;
+            padding: 6px 8px;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            outline: none;
+            min-width: 0;
+            cursor: pointer;
+        }
+
+        .user-wrapper {
+            position: relative;
+        }
+
+        .user-caret {
+            color: #93c5fd;
+            font-size: 12px;
+            transition: transform 0.2s;
+        }
+
+        .user-profile-badge[aria-expanded="true"] .user-caret {
+            transform: rotate(180deg);
+        }
+
+        .user-dropdown {
+            display: none;
+            position: absolute;
+            top: calc(100% + 4px);
+            right: 0;
+            min-width: 100%;
+            width: max-content;
             background: #081628;
-            padding: 6px 16px;
-            border-radius: 4px;
             border: 1px solid #1e3a8a;
-            min-width: 250px;
-            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
+            border-radius: 4px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            z-index: 200;
+            overflow: hidden;
+        }
+
+        .user-dropdown.open {
+            display: block;
+        }
+
+        .user-dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 16px;
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 12px;
+            white-space: nowrap;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .user-dropdown-item + .user-dropdown-item {
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .user-dropdown-item:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
         }
 
         .user-avatar-img {
@@ -103,15 +159,117 @@
             letter-spacing: 0.5px;
         }
 
-        .logout-link {
-            font-size: 11px;
-            color: #93c5fd;
-            text-decoration: none;
-            margin-top: 2px;
+        /* --- NOTIFICATION BELL + DROPDOWN --- */
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
         }
 
-        .logout-link:hover {
+        .notif-wrapper {
+            position: relative;
+        }
+
+        .notif-bell-btn {
+            position: relative;
+            background: none;
+            border: none;
+            outline: none;
+            box-shadow: none;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .notif-bell-btn:focus-visible {
+            outline: 2px solid var(--gold-accent);
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+
+        .notif-badge {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 5px;
+            border-radius: 9px;
+            background: #dc2626;
             color: #ffffff;
+            font-size: 10.5px;
+            font-weight: bold;
+            line-height: 18px;
+            text-align: center;
+            border: 2px solid var(--navy-primary);
+            box-sizing: content-box;
+        }
+
+        .notif-dropdown {
+            display: none;
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            width: 380px;
+            max-width: calc(100vw - 24px);
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+            z-index: 200;
+            color: #111827;
+            overflow: hidden;
+        }
+
+        .notif-dropdown.open {
+            display: block;
+        }
+
+        .notif-dropdown-header {
+            background-color: var(--navy-primary);
+            color: var(--gold-accent);
+            padding: 10px 14px;
+            font-size: 14px;
+            font-weight: 300;
+            text-shadow: 0 0 8px rgba(255, 204, 0, 0.5);
+            border-bottom: 2px solid var(--gold-accent);
+        }
+
+        .notif-list {
+            max-height: 360px;
+            overflow-y: auto;
+        }
+
+        .notif-item {
+            padding: 10px 14px;
+            border-bottom: 1px dashed #cbd5e1;
+        }
+
+        .notif-item:last-child {
+            border-bottom: none;
+        }
+
+        .alert-title {
+            font-size: 12.5px;
+            font-weight: bold;
+            color: #111827;
+            line-height: 1.3;
+            margin-bottom: 3px;
+        }
+
+        .alert-link {
+            font-size: 11.5px;
+            font-style: italic;
+            color: #dc2626;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .alert-link:hover {
             text-decoration: underline;
         }
 
@@ -306,7 +464,8 @@
         .col-remarks { width: 20%; }
         .col-type { width: 12%; text-align: center; }
 
-        .attendance-table th.col-check, .attendance-table td.col-check {
+        .attendance-table th.col-check, .attendance-table td.col-check,
+        .attendance-table th.col-type, .attendance-table td.col-type {
             text-align: center;
         }
 
@@ -317,23 +476,26 @@
             gap: 4px;
         }
 
+        /* 3rd / 5th absence marker: plain red text, shown before the checkbox */
         .threshold-badge {
-            background-color: #dc2626;
-            color: #ffffff;
-            font-size: 8px;
+            order: -1;
+            color: #dc2626;
+            font-size: 10px;
             font-weight: bold;
-            padding: 2px 3px;
-            border-radius: 3px;
             flex-shrink: 0;
             text-align: center;
         }
 
+        /* Invisible spacer so every checkbox stays aligned */
         .threshold-placeholder {
+            order: -1;
             visibility: hidden;
-            font-size: 8px;
-            padding: 2px 3px;
+            font-size: 10px;
+            font-weight: bold;
             flex-shrink: 0;
         }
+
+        .cb-ghost { visibility: hidden; }
 
         .badge-absent {
             background-color: #fee2e2;
@@ -380,6 +542,104 @@
             background-color: #16386d;
         }
 
+
+        /* --- ATTENDANCE RATE PER SUBJECT --- */
+        .attendance-summary {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            grid-template-areas:
+                "label value"
+                "bar bar"
+                "detail detail";
+            align-items: center;
+            gap: 6px 12px;
+            padding: 12px 14px;
+            background: #f8fafc;
+            border-bottom: 1px solid #cbd5e1;
+            font-size: 11.5px;
+            color: #475569;
+        }
+
+        .summary-label {
+            grid-area: label;
+            font-weight: bold;
+            color: #1e293b;
+        }
+
+        .rate-bar {
+            grid-area: bar;
+            width: 100%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .rate-fill {
+            height: 100%;
+            width: 0;
+            border-radius: 5px;
+            background: #16a34a;
+            transition: width 0.4s ease;
+        }
+
+        .rate-fill.rate-fair { background: #d97706; }
+        .rate-fill.rate-low { background: #dc2626; }
+
+        .rate-value {
+            grid-area: value;
+            font-size: 14px;
+            font-weight: bold;
+            color: #16a34a;
+            text-align: right;
+        }
+
+        .rate-value.rate-fair { color: #b45309; }
+        .rate-value.rate-low { color: #dc2626; }
+
+        .rate-detail {
+            grid-area: detail;
+            font-size: 11px;
+            color: #64748b;
+        }
+
+        /* --- DROPPED NOTES --- */
+        .notes-body {
+            padding: 14px;
+        }
+
+        .notes-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+
+        .notes-table th {
+            background-color: #f8fafc;
+            color: #1e293b;
+            padding: 10px 12px;
+            border-bottom: 1px solid #cbd5e1;
+            text-align: left;
+        }
+
+        .notes-table td {
+            padding: 8px 12px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #1e293b;
+        }
+
+        .notes-table th:first-child, .notes-table td:first-child {
+            width: 25%;
+            text-align: center;
+        }
+
+        .notes-footnote {
+            margin-top: 10px;
+            font-size: 11.5px;
+            font-style: italic;
+            color: #475569;
+        }
+
         footer {
             text-align: center;
             padding: 14px;
@@ -389,6 +649,198 @@
             border-top: 1px solid #cbd5e1;
             flex-shrink: 0;
             margin-top: auto;
+        }
+
+        /* --- EXPLANATION MODAL --- */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 300;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        body.modal-open {
+            overflow: hidden;
+        }
+
+        .modal-box {
+            background: #f8fafc;
+            width: 520px;
+            max-width: 100%;
+            max-height: 100%;
+            overflow-y: auto;
+            border: 1px solid #1e3a8a;
+            border-radius: 4px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+        }
+
+        .modal-title-bar {
+            background-color: var(--navy-primary);
+            color: var(--gold-accent);
+            padding: 12px 14px;
+            font-size: 14px;
+            font-weight: 300;
+            text-shadow: 0 0 8px rgba(255, 204, 0, 0.5);
+            border-bottom: 2px solid var(--gold-accent);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
+
+        .modal-close-btn {
+            background: #2563eb;
+            color: #ffffff;
+            border: 1px solid #1d4ed8;
+            border-radius: 3px;
+            width: 22px;
+            height: 22px;
+            font-size: 12px;
+            line-height: 1;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .modal-close-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .modal-content {
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .modal-section {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .modal-section-bar {
+            background-color: var(--navy-primary);
+            color: var(--gold-accent);
+            padding: 10px 14px;
+            font-size: 13.5px;
+            font-weight: 300;
+            text-shadow: 0 0 8px rgba(255, 204, 0, 0.5);
+            border-bottom: 2px solid var(--gold-accent);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .modal-dates-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+
+        .modal-dates-table th {
+            background: #f1f5f9;
+            text-align: left;
+            padding: 10px 14px;
+            border-bottom: 1px solid #cbd5e1;
+            color: #1e293b;
+        }
+
+        .modal-dates-table td {
+            padding: 7px 14px;
+            border-bottom: 1px solid #eef2f7;
+            color: #1e293b;
+        }
+
+        .modal-dates-table tr:nth-child(even) td {
+            background: #f8fafc;
+        }
+
+        .modal-reason-body {
+            padding: 22px 24px 0 24px;
+        }
+
+        .modal-reason-body textarea {
+            width: 100%;
+            height: 120px;
+            resize: vertical;
+            padding: 8px 10px;
+            font-size: 12.5px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            outline: none;
+        }
+
+        .modal-reason-body textarea:focus {
+            border-color: var(--light-blue);
+            box-shadow: 0 0 0 2px rgba(25, 115, 194, 0.2);
+        }
+
+        .modal-error {
+            color: #dc2626;
+            font-size: 11.5px;
+            min-height: 16px;
+            margin-top: 6px;
+        }
+
+        .modal-footer-bar {
+            background: #e2e8f0;
+            margin: 6px 14px 14px 14px;
+            padding: 12px 14px;
+            border-radius: 3px;
+        }
+
+        .modal-submit-btn {
+            background: linear-gradient(to bottom, #4a90d9, #2f6fb0);
+            color: #ffffff;
+            border: 1px solid #1f5a96;
+            border-radius: 4px;
+            padding: 6px 16px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .modal-submit-btn:hover {
+            background: linear-gradient(to bottom, #3f84cc, #285f9b);
+        }
+
+        .select-hint {
+            color: #dc2626;
+            font-size: 11px;
+            margin-left: 10px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: var(--navy-primary);
+            color: var(--gold-accent);
+            padding: 10px 18px;
+            border-radius: 4px;
+            font-size: 12.5px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s, transform 0.25s;
+            z-index: 400;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
         }
 
         /* --- MOBILE RESPONSIVE MEDIA QUERY --- */
@@ -424,11 +876,24 @@
                 width: 24px;
                 height: 24px;
             }
+            .user-dropdown {
+                left: auto;
+                min-width: 100%;
+                width: max-content;
+            }
+            .user-dropdown-item {
+                padding: 10px 12px;
+            }
             .user-name {
                 font-size: 11px;
             }
-            .logout-link {
-                font-size: 9.5px;
+            .header-right {
+                gap: 10px;
+            }
+            .notif-bell-btn {
+                width: 36px;
+                height: 36px;
+                font-size: 17px;
             }
             .main-wrapper {
                 padding: 10px !important;
@@ -447,64 +912,96 @@
     <header>
         <div style="display: flex; align-items: center;">
             <button class="mobile-menu-toggle" id="menuToggle" aria-label="Toggle Navigation">&#9776;</button>
-            <div class="header-brand-container">
-                <img src="res/header pic.png" class="header-logo-img" alt="SLU Portal">
+            <div class="header-brand-container"><img src="res/header pic.png" class="header-logo-img" alt="SLU Portal"></div>
+        </div>
+        <div class="header-right">
+        <div class="notif-wrapper">
+            <button class="notif-bell-btn" id="notifBtn" aria-label="Notifications" aria-haspopup="true" aria-expanded="false">
+                🔔<span class="notif-badge">4</span>
+            </button>
+            <div class="notif-dropdown" id="notifDropdown">
+                <div class="notif-dropdown-header">🔔 Notifications & Alerts</div>
+                <div class="notif-list">
+                    <div class="notif-item">
+                        <div class="alert-title">Amount due for Prelims is ₱4,500.00, due September 28, 2026</div>
+                        <a href="statement-of-accounts.html" class="alert-link">- view statement of accounts</a>
+                    </div>
+                    <div class="notif-item">
+                        <div class="alert-title">Attendance Warning: 6 absences recorded in UX Concepts and Design (ITE 14)</div>
+                        <a href="attendance.html" class="alert-link">- view attendance</a>
+                    </div>
+                    <div class="notif-item">
+                        <div class="alert-title">Advisory: Faculty Evaluation for Midterms is now ongoing and required</div>
+                        <a href="evaluation-of-faculty.html" class="alert-link">- view evaluation</a>
+                    </div>
+                    <div class="notif-item">
+                        <div class="alert-title">Advisory: Clearance application for graduating students opens next month</div>
+                        <a href="#" class="alert-link">- view details</a>
+                    </div>
+                </div>
             </div>
         </div>
-
-        <div class="user-profile-badge">
-            <img src="res/user icon.png" class="user-avatar-img" alt="User Icon">
-            <div class="user-meta">
-                <span class="user-name">Diwata Pares</span>
-                <a href="index.html" class="logout-link">Logout</a>
+        <div class="user-wrapper">
+            <div class="user-profile-badge" id="userBadge" tabindex="0" role="button" aria-haspopup="true" aria-expanded="false">
+                <img src="res/user icon.png" class="user-avatar-img" alt="User Icon">
+                <div class="user-meta">
+                    <span class="user-name">Diwata Pares</span>
+                </div>
+                <span class="user-caret">&#9662;</span>
             </div>
+            <div class="user-dropdown" id="userDropdown">
+                <a href="personal-details.html" class="user-dropdown-item">👤 Personal Details</a>
+                <a href="index.html" class="user-dropdown-item">🚪 Logout</a>
+            </div>
+        </div>
         </div>
     </header>
 
+
     <div class="page-body">
         <aside>
-            <div class="term-selector-box">
-                <span class="term-text">FIRST SEMESTER, 2026-2027</span>
-            </div>
-
+            <div class="term-selector-box"><span class="term-text">FIRST SEMESTER, 2026-2027</span></div>
             <div class="sidebar-menu">
                 <a href="dashboard.html" class="nav-item">🏠 Home</a>
                 <a href="schedule.html" class="nav-item">📅 Schedule</a>
                 <a href="attendance.html" class="nav-item active">📌 Attendance</a>
                 <a href="statement-of-accounts.html" class="nav-item">💳 Statement of Accounts</a>
                 <a href="grades.html" class="nav-item">📊 Grades</a>
-                <a href="evaluation-of-faculty.html" class="nav-item">📝 Evaluation of Faculty</a>
                 <a href="transcript-of-records.html" class="nav-item">📋 Transcript of Records</a>
                 <a href="curriculum-checklist.html" class="nav-item">✅ Curriculum Checklist</a>
                 <a href="medical-record.html" class="nav-item">🏥 Medical Record</a>
-                <a href="personal-details.html" class="nav-item">👤 Personal Details</a>
-                <a href="https://samcis.slu.edu.ph/searchjournalperiodical/" target="_blank" class="nav-item">📖 Journal/Periodical</a>
                 <a href="downloadables-about-islu.html" class="nav-item">ℹ️ Downloadables / About iSLU</a>
             </div>
         </aside>
+
 
         <div class="main-wrapper">
             <div class="metrics-grid">
                 <div class="metric-card">
                     <span class="metric-title">Total Absences</span>
-                    <span class="metric-value">8 Recorded</span>
+                    <span class="metric-value" id="totalAbsences">8 Recorded</span>
                 </div>
                 <div class="metric-card">
                     <span class="metric-title">Total Late / Tardy</span>
-                    <span class="metric-value">2 Recorded</span>
+                    <span class="metric-value" id="totalLate">4 Recorded</span>
                 </div>
                 <div class="metric-card">
                     <span class="metric-title">Clearance Status</span>
                     <span class="metric-value" style="color: #b91c1c;">
-                        IT 411 Dropped (<a href="https://tinyurl.com/OSACLR" target="_blank" class="clearance-link">File Clearance</a>)
+                        <a href="https://tinyurl.com/OSACLR" target="_blank" class="clearance-link">File Clearance</a>
                     </span>
                 </div>
             </div>
 
-            <!-- Subject 1: IT 411 -->
-            <div class="attendance-card">
+            <div class="attendance-card" data-meetings="16">
                 <div class="card-header-bar">
-                    <span>📌</span> 9812 - IT 411 (SYSTEMS INTEGRATION AND ARCHITECTURE)
+                    <span>📌</span> 9660 - IT 412 (IT RESOURCE MANAGEMENT)
+                </div>
+                <div class="attendance-summary">
+                    <span class="summary-label">Attendance Rate</span>
+                    <div class="rate-bar" role="progressbar" aria-label="Attendance rate" aria-valuemin="0" aria-valuemax="100"><div class="rate-fill"></div></div>
+                    <span class="rate-value"></span>
+                    <span class="rate-detail"></span>
                 </div>
                 <div class="attendance-table-wrapper">
                     <table class="attendance-table">
@@ -534,11 +1031,11 @@
                                         <span class="threshold-placeholder">3rd</span>
                                     </div>
                                 </td>
-                                <td class="col-date">AUG-20-2026</td>
-                                <td class="col-dropped">-</td>
-                                <td class="col-claimed">-</td>
-                                <td class="col-remarks">PLDT WIFI was weak</td>
-                                <td class="col-type"><span class="badge-absent">Absent</span></td>
+                                <td class="col-date">SEP-04-2026</td>
+                                <td class="col-dropped"></td>
+                                <td class="col-claimed"></td>
+                                <td class="col-remarks"></td>
+                                <td class="col-type"><span class="badge-late">Late</span></td>
                             </tr>
                             <tr>
                                 <td class="col-check">
@@ -547,63 +1044,29 @@
                                         <span class="threshold-placeholder">3rd</span>
                                     </div>
                                 </td>
-                                <td class="col-date">SEP-03-2026</td>
-                                <td class="col-dropped">-</td>
-                                <td class="col-claimed">-</td>
-                                <td class="col-remarks">Internet downtime</td>
-                                <td class="col-type"><span class="badge-absent">Absent</span></td>
-                            </tr>
-                            <tr>
-                                <td class="col-check">
-                                    <div class="row-action-cell">
-                                        <input type="checkbox">
-                                        <span class="threshold-badge">3rd</span>
-                                    </div>
-                                </td>
-                                <td class="col-date">SEP-17-2026</td>
-                                <td class="col-dropped">SEP-17-2026</td>
-                                <td class="col-claimed">SEP-24-2026</td>
-                                <td class="col-remarks">Fever and flu</td>
-                                <td class="col-type"><span class="badge-absent">Absent</span></td>
-                            </tr>
-                            <tr>
-                                <td class="col-check">
-                                    <div class="row-action-cell">
-                                        <input type="checkbox">
-                                        <span class="threshold-placeholder">3rd</span>
-                                    </div>
-                                </td>
-                                <td class="col-date">OCT-01-2026</td>
-                                <td class="col-dropped">-</td>
-                                <td class="col-claimed">-</td>
-                                <td class="col-remarks">Severe headache</td>
-                                <td class="col-type"><span class="badge-absent">Absent</span></td>
-                            </tr>
-                            <tr>
-                                <td class="col-check">
-                                    <div class="row-action-cell">
-                                        <input type="checkbox">
-                                        <span class="threshold-badge">5th</span>
-                                    </div>
-                                </td>
-                                <td class="col-date">OCT-15-2026</td>
-                                <td class="col-dropped">-</td>
-                                <td class="col-claimed">-</td>
-                                <td class="col-remarks">Family emergency</td>
+                                <td class="col-date">OCT-16-2026</td>
+                                <td class="col-dropped"></td>
+                                <td class="col-claimed"></td>
+                                <td class="col-remarks"></td>
                                 <td class="col-type"><span class="badge-absent">Absent</span></td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
                 <div class="table-action-footer">
-                    <button class="submit-reason-btn">Submit Explanation for Selected</button>
+                    <button class="submit-reason-btn">✏️ Apply Reason of absence/tardy from the selected date/s</button>
                 </div>
             </div>
 
-            <!-- Subject 2: IT 412 -->
-            <div class="attendance-card">
+            <div class="attendance-card" data-meetings="16">
                 <div class="card-header-bar">
-                    <span>📌</span> 9815 - IT 412 (INFORMATION ASSURANCE AND SECURITY)
+                    <span>📌</span> 9661 - FOR LANG 1 (FOREIGN LANGUAGE 1)
+                </div>
+                <div class="attendance-summary">
+                    <span class="summary-label">Attendance Rate</span>
+                    <div class="rate-bar" role="progressbar" aria-label="Attendance rate" aria-valuemin="0" aria-valuemax="100"><div class="rate-fill"></div></div>
+                    <span class="rate-value"></span>
+                    <span class="rate-detail"></span>
                 </div>
                 <div class="attendance-table-wrapper">
                     <table class="attendance-table">
@@ -633,10 +1096,23 @@
                                         <span class="threshold-placeholder">3rd</span>
                                     </div>
                                 </td>
-                                <td class="col-date">AUG-22-2026</td>
-                                <td class="col-dropped">-</td>
-                                <td class="col-claimed">-</td>
-                                <td class="col-remarks">Migraine</td>
+                                <td class="col-date">SEP-08-2026</td>
+                                <td class="col-dropped"></td>
+                                <td class="col-claimed"></td>
+                                <td class="col-remarks"></td>
+                                <td class="col-type"><span class="badge-late">Late</span></td>
+                            </tr>
+                            <tr>
+                                <td class="col-check">
+                                    <div class="row-action-cell">
+                                        <input type="checkbox">
+                                        <span class="threshold-placeholder">3rd</span>
+                                    </div>
+                                </td>
+                                <td class="col-date">OCT-15-2026</td>
+                                <td class="col-dropped"></td>
+                                <td class="col-claimed"></td>
+                                <td class="col-remarks"></td>
                                 <td class="col-type"><span class="badge-absent">Absent</span></td>
                             </tr>
                             <tr>
@@ -646,17 +1122,171 @@
                                         <span class="threshold-placeholder">3rd</span>
                                     </div>
                                 </td>
-                                <td class="col-date">SEP-15-2026</td>
-                                <td class="col-dropped">-</td>
-                                <td class="col-claimed">-</td>
-                                <td class="col-remarks">Late arrival due to traffic</td>
+                                <td class="col-date">NOV-19-2026</td>
+                                <td class="col-dropped"></td>
+                                <td class="col-claimed"></td>
+                                <td class="col-remarks"></td>
                                 <td class="col-type"><span class="badge-late">Late</span></td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
                 <div class="table-action-footer">
-                    <button class="submit-reason-btn">Submit Explanation for Selected</button>
+                    <button class="submit-reason-btn">✏️ Apply Reason of absence/tardy from the selected date/s</button>
+                </div>
+            </div>
+
+            <div class="attendance-card" data-meetings="16">
+                <div class="card-header-bar">
+                    <span>📌</span> 9662 - ITE 14 (UX CONCEPTS AND DESIGN)
+                </div>
+                <div class="attendance-summary">
+                    <span class="summary-label">Attendance Rate</span>
+                    <div class="rate-bar" role="progressbar" aria-label="Attendance rate" aria-valuemin="0" aria-valuemax="100"><div class="rate-fill"></div></div>
+                    <span class="rate-value"></span>
+                    <span class="rate-detail"></span>
+                </div>
+                <div class="attendance-table-wrapper">
+                    <table class="attendance-table">
+                        <colgroup>
+                            <col class="col-check">
+                            <col class="col-date">
+                            <col class="col-dropped">
+                            <col class="col-claimed">
+                            <col class="col-remarks">
+                            <col class="col-type">
+                        </colgroup>
+                        <thead>
+                            <tr>
+                                <th class="col-check"></th>
+                                <th class="col-date">Date</th>
+                                <th class="col-dropped">Dropped</th>
+                                <th class="col-claimed">Claimed</th>
+                                <th class="col-remarks">Remarks</th>
+                                <th class="col-type">Type</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="col-check">
+                                    <div class="row-action-cell">
+                                        <input type="checkbox" class="cb-ghost" disabled tabindex="-1" aria-hidden="true">
+                                        <span class="threshold-placeholder">3rd</span>
+                                    </div>
+                                </td>
+                                <td class="col-date">AUG-26-2026</td>
+                                <td class="col-dropped">OCT-16-2026</td>
+                                <td class="col-claimed">NOV-06-2026</td>
+                                <td class="col-remarks">Woke up late</td>
+                                <td class="col-type"><span class="badge-late">Late</span></td>
+                            </tr>
+                            <tr>
+                                <td class="col-check">
+                                    <div class="row-action-cell">
+                                        <input type="checkbox" class="cb-ghost" disabled tabindex="-1" aria-hidden="true">
+                                        <span class="threshold-placeholder">3rd</span>
+                                    </div>
+                                </td>
+                                <td class="col-date">SEP-02-2026</td>
+                                <td class="col-dropped">OCT-16-2026</td>
+                                <td class="col-claimed">NOV-06-2026</td>
+                                <td class="col-remarks">Woke up late</td>
+                                <td class="col-type"><span class="badge-absent">Absent</span></td>
+                            </tr>
+                            <tr>
+                                <td class="col-check">
+                                    <div class="row-action-cell">
+                                        <input type="checkbox" class="cb-ghost" disabled tabindex="-1" aria-hidden="true">
+                                        <span class="threshold-placeholder">3rd</span>
+                                    </div>
+                                </td>
+                                <td class="col-date">OCT-07-2026</td>
+                                <td class="col-dropped">OCT-16-2026</td>
+                                <td class="col-claimed">NOV-06-2026</td>
+                                <td class="col-remarks">Woke up late</td>
+                                <td class="col-type"><span class="badge-absent">Absent</span></td>
+                            </tr>
+                            <tr>
+                                <td class="col-check">
+                                    <div class="row-action-cell">
+                                        <input type="checkbox" class="cb-ghost" disabled tabindex="-1" aria-hidden="true">
+                                        <span class="threshold-badge">3rd</span>
+                                    </div>
+                                </td>
+                                <td class="col-date">OCT-12-2026</td>
+                                <td class="col-dropped">OCT-16-2026</td>
+                                <td class="col-claimed">NOV-06-2026</td>
+                                <td class="col-remarks">Severe Flu</td>
+                                <td class="col-type"><span class="badge-absent">Absent</span></td>
+                            </tr>
+                            <tr>
+                                <td class="col-check">
+                                    <div class="row-action-cell">
+                                        <input type="checkbox" class="cb-ghost" disabled tabindex="-1" aria-hidden="true">
+                                        <span class="threshold-placeholder">3rd</span>
+                                    </div>
+                                </td>
+                                <td class="col-date">OCT-14-2026</td>
+                                <td class="col-dropped">OCT-16-2026</td>
+                                <td class="col-claimed">NOV-06-2026</td>
+                                <td class="col-remarks">Severe Flu</td>
+                                <td class="col-type"><span class="badge-absent">Absent</span></td>
+                            </tr>
+                            <tr>
+                                <td class="col-check">
+                                    <div class="row-action-cell">
+                                        <input type="checkbox" class="cb-ghost" disabled tabindex="-1" aria-hidden="true">
+                                        <span class="threshold-badge">5th</span>
+                                    </div>
+                                </td>
+                                <td class="col-date">OCT-16-2026</td>
+                                <td class="col-dropped">OCT-16-2026</td>
+                                <td class="col-claimed">NOV-06-2026</td>
+                                <td class="col-remarks">Severe Flu</td>
+                                <td class="col-type"><span class="badge-absent">Absent</span></td>
+                            </tr>
+                            <tr>
+                                <td class="col-check">
+                                    <div class="row-action-cell">
+                                        <input type="checkbox">
+                                        <span class="threshold-placeholder">3rd</span>
+                                    </div>
+                                </td>
+                                <td class="col-date">OCT-19-2026</td>
+                                <td class="col-dropped"></td>
+                                <td class="col-claimed"></td>
+                                <td class="col-remarks">Severe Flu</td>
+                                <td class="col-type"><span class="badge-absent">Absent</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="table-action-footer">
+                    <button class="submit-reason-btn">✏️ Apply Reason of absence/tardy from the selected date/s</button>
+                </div>
+            </div>
+
+            <div class="attendance-card">
+                <div class="card-header-bar">
+                    <span>📝</span> Notes on Dropped
+                </div>
+                <div class="notes-body">
+                    <table class="notes-table">
+                        <thead>
+                            <tr>
+                                <th>Number of Meetings Per Week</th>
+                                <th>Number of Absences to Cause Submission of Classcard to the Student Affairs Office</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1</td><td>1<sup>st</sup>, 3<sup>rd</sup>, 4<sup>th</sup>, and 5<sup>th</sup></td></tr>
+                            <tr><td>2</td><td>3<sup>rd</sup>, 5<sup>th</sup>, 7<sup>th</sup>, and 8<sup>th</sup></td></tr>
+                            <tr><td>3</td><td>(*), 5<sup>th</sup>, 8<sup>th</sup>, 11<sup>th</sup>, and 12<sup>th</sup></td></tr>
+                            <tr><td>4</td><td>(*), 5<sup>th</sup>, 9<sup>th</sup>, 12<sup>th</sup>, 14<sup>th</sup>, and 15<sup>th</sup></td></tr>
+                            <tr><td>5</td><td>(*), 5<sup>th</sup>, 10<sup>th</sup>, 15<sup>th</sup>, 18<sup>th</sup>, and 19<sup>th</sup></td></tr>
+                        </tbody>
+                    </table>
+                    <p class="notes-footnote">(*) Means after the 3<sup>rd</sup> consecutive absence</p>
                 </div>
             </div>
 
@@ -665,9 +1295,216 @@
             </footer>
         </div>
     </div>
+    <div class="modal-backdrop" id="reasonModal" role="dialog" aria-modal="true" aria-labelledby="reasonModalTitle">
+        <div class="modal-box">
+            <div class="modal-title-bar">
+                <span id="reasonModalTitle">Reason/s of absences/tardiness in class: (<span id="modalClassCode"></span>)</span>
+                <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Close">&#10006;</button>
+            </div>
+            <div class="modal-content">
+                <div class="modal-section">
+                    <div class="modal-section-bar"><span>📅</span> Selected Dates of absences/tardiness</div>
+                    <table class="modal-dates-table">
+                        <thead><tr><th>Dates</th></tr></thead>
+                        <tbody id="modalDatesBody"></tbody>
+                    </table>
+                </div>
+                <div class="modal-section">
+                    <div class="modal-section-bar"><span>💬</span> Enter your reason</div>
+                    <div class="modal-reason-body">
+                        <textarea id="modalReason" aria-label="Enter your reason"></textarea>
+                        <div class="modal-error" id="modalError"></div>
+                    </div>
+                    <div class="modal-footer-bar">
+                        <button type="button" class="modal-submit-btn" id="modalSubmitBtn">💾 Submit</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="toast" id="toast"></div>
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
     <script>
+        // --- Explanation modal ---
+        const reasonModal = document.getElementById('reasonModal');
+        const modalDatesBody = document.getElementById('modalDatesBody');
+        const modalClassCode = document.getElementById('modalClassCode');
+        const modalReason = document.getElementById('modalReason');
+        const modalError = document.getElementById('modalError');
+        const toast = document.getElementById('toast');
+        let activeCard = null;
+
+        const MONTHS = { JAN: 0, FEB: 1, MAR: 2, APR: 3, MAY: 4, JUN: 5, JUL: 6, AUG: 7, SEP: 8, OCT: 9, NOV: 10, DEC: 11 };
+
+        // "AUG-20-2026" -> "August 20, 2026, Thursday"
+        function formatDate(str) {
+            const [mon, day, year] = str.trim().split('-');
+            if (!(mon.toUpperCase() in MONTHS)) return str;
+            const d = new Date(Number(year), MONTHS[mon.toUpperCase()], Number(day));
+            const month = d.toLocaleDateString('en-US', { month: 'long' });
+            const weekday = d.toLocaleDateString('en-US', { weekday: 'long' });
+            return month + ' ' + d.getDate() + ', ' + d.getFullYear() + ', ' + weekday;
+        }
+
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2800);
+        }
+
+        function closeModal() {
+            reasonModal.classList.remove('open');
+            document.body.classList.remove('modal-open');
+            activeCard = null;
+        }
+
+        document.querySelectorAll('.submit-reason-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const card = btn.closest('.attendance-card');
+                const checked = card.querySelectorAll('tbody input[type="checkbox"]:checked');
+
+                // remove any previous hint
+                const oldHint = btn.parentElement.querySelector('.select-hint');
+                if (oldHint) oldHint.remove();
+
+                if (checked.length === 0) {
+                    const hint = document.createElement('span');
+                    hint.className = 'select-hint';
+                    hint.textContent = 'Select at least one date first.';
+                    btn.parentElement.appendChild(hint);
+                    setTimeout(() => hint.remove(), 3000);
+                    return;
+                }
+
+                activeCard = card;
+                const headerText = card.querySelector('.card-header-bar').textContent.trim();
+                modalClassCode.textContent = headerText.replace('📌', '').trim().split(' - ')[0];
+
+                modalDatesBody.innerHTML = '';
+                checked.forEach(cb => {
+                    const dateText = cb.closest('tr').querySelector('.col-date').textContent;
+                    const tr = document.createElement('tr');
+                    const td = document.createElement('td');
+                    td.textContent = formatDate(dateText);
+                    tr.appendChild(td);
+                    modalDatesBody.appendChild(tr);
+                });
+
+                modalReason.value = '';
+                modalError.textContent = '';
+                reasonModal.classList.add('open');
+                document.body.classList.add('modal-open');
+                modalReason.focus();
+            });
+        });
+
+        document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+        reasonModal.addEventListener('click', (e) => { if (e.target === reasonModal) closeModal(); });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && reasonModal.classList.contains('open')) closeModal();
+        });
+
+        document.getElementById('modalSubmitBtn').addEventListener('click', () => {
+            if (!modalReason.value.trim()) {
+                modalError.textContent = 'Please enter your reason.';
+                modalReason.focus();
+                return;
+            }
+            if (activeCard) {
+                activeCard.querySelectorAll('tbody input[type="checkbox"]:checked').forEach(cb => { cb.checked = false; });
+            }
+            closeModal();
+            showToast('Explanation submitted.');
+        });
+
+        // Keep the summary cards in sync with the rows in the tables below
+        const absentCount = document.querySelectorAll('.attendance-table .badge-absent').length;
+        const lateCount = document.querySelectorAll('.attendance-table .badge-late').length;
+        document.getElementById('totalAbsences').textContent = absentCount + ' Recorded';
+        document.getElementById('totalLate').textContent = lateCount + ' Recorded';
+
+        // Attendance rate per subject: (meetings held - absences) / meetings held.
+        // Meetings held so far come from each card's data-meetings attribute.
+        // Late/tardy records still count as attended.
+        document.querySelectorAll('.attendance-card[data-meetings]').forEach(card => {
+            const held = Number(card.dataset.meetings);
+            const absences = card.querySelectorAll('.badge-absent').length;
+            const attended = Math.max(held - absences, 0);
+            const pct = held > 0 ? (attended / held) * 100 : 100;
+            const level = pct >= 90 ? '' : (pct >= 80 ? 'rate-fair' : 'rate-low');
+
+            const fill = card.querySelector('.rate-fill');
+            const value = card.querySelector('.rate-value');
+            const bar = card.querySelector('.rate-bar');
+            fill.style.width = pct.toFixed(1) + '%';
+            if (level) { fill.classList.add(level); value.classList.add(level); }
+            value.textContent = pct.toFixed(1) + '%';
+            bar.setAttribute('aria-valuenow', pct.toFixed(1));
+            card.querySelector('.rate-detail').textContent =
+                attended + ' of ' + held + ' meetings attended (' + absences + ' absent)';
+        });
+
+        const notifBtn = document.getElementById('notifBtn');
+        const notifDropdown = document.getElementById('notifDropdown');
+        const userBadge = document.getElementById('userBadge');
+        const userDropdown = document.getElementById('userDropdown');
+
+        function closeUserMenu() {
+            if (userDropdown && userBadge) {
+                userDropdown.classList.remove('open');
+                userBadge.setAttribute('aria-expanded', 'false');
+            }
+        }
+
+        if (userBadge && userDropdown) {
+            const toggleUserMenu = () => {
+                if (notifDropdown) {
+                    notifDropdown.classList.remove('open');
+                    if (notifBtn) notifBtn.setAttribute('aria-expanded', 'false');
+                }
+                const open = userDropdown.classList.toggle('open');
+                userBadge.setAttribute('aria-expanded', open);
+            };
+            userBadge.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleUserMenu();
+            });
+            userBadge.addEventListener('keydown', (e) => {
+                if (e.target === userBadge && (e.key === 'Enter' || e.key === ' ')) {
+                    e.preventDefault();
+                    toggleUserMenu();
+                }
+            });
+            document.addEventListener('click', (e) => {
+                if (!userDropdown.contains(e.target)) closeUserMenu();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeUserMenu();
+            });
+        }
+
+        if (notifBtn && notifDropdown) {
+            notifBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                closeUserMenu();
+                const open = notifDropdown.classList.toggle('open');
+                notifBtn.setAttribute('aria-expanded', open);
+            });
+            document.addEventListener('click', (e) => {
+                if (!notifDropdown.contains(e.target)) {
+                    notifDropdown.classList.remove('open');
+                    notifBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    notifDropdown.classList.remove('open');
+                    notifBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+        }
+
         const menuToggle = document.getElementById('menuToggle');
         const sidebar = document.querySelector('aside');
         const overlay = document.getElementById('sidebarOverlay');

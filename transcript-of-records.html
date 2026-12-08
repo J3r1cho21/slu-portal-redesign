@@ -11,30 +11,16 @@
             --light-blue: #1973c2;
             --gold-accent: #ffcc00;
         }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: Arial, Helvetica, sans-serif;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
         body {
             background-color: #f0f2f5;
-            background-image: 
-                radial-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px),
-                linear-gradient(to bottom, #f5f7fa, #e4e7eb);
+            background-image: radial-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px), linear-gradient(to bottom, #f5f7fa, #e4e7eb);
             background-size: 4px 4px, 100% 100%;
             height: 100vh;
             display: flex;
             flex-direction: column;
             overflow: hidden;
         }
-
         header {
             background-color: var(--navy-primary);
             color: #ffffff;
@@ -76,12 +62,68 @@
             display: flex;
             align-items: center;
             gap: 12px;
+            background: none;
+            padding: 6px 8px;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            outline: none;
+            min-width: 0;
+            cursor: pointer;
+        }
+
+        .user-wrapper {
+            position: relative;
+        }
+
+        .user-caret {
+            color: #93c5fd;
+            font-size: 12px;
+            transition: transform 0.2s;
+        }
+
+        .user-profile-badge[aria-expanded="true"] .user-caret {
+            transform: rotate(180deg);
+        }
+
+        .user-dropdown {
+            display: none;
+            position: absolute;
+            top: calc(100% + 4px);
+            right: 0;
+            min-width: 100%;
+            width: max-content;
             background: #081628;
-            padding: 6px 16px;
-            border-radius: 4px;
             border: 1px solid #1e3a8a;
-            min-width: 250px;
-            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
+            border-radius: 4px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            z-index: 200;
+            overflow: hidden;
+        }
+
+        .user-dropdown.open {
+            display: block;
+        }
+
+        .user-dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 16px;
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 12px;
+            white-space: nowrap;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .user-dropdown-item + .user-dropdown-item {
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .user-dropdown-item:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
         }
 
         .user-avatar-img {
@@ -106,24 +148,121 @@
             letter-spacing: 0.5px;
         }
 
-        .logout-link {
-            font-size: 11px;
-            color: #93c5fd;
-            text-decoration: none;
-            margin-top: 2px;
-        }
-
-        .logout-link:hover {
-            color: #ffffff;
-            text-decoration: underline;
-        }
-
-        .page-body {
+        /* --- NOTIFICATION BELL + DROPDOWN --- */
+        .header-right {
             display: flex;
-            flex: 1;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .notif-wrapper {
+            position: relative;
+        }
+
+        .notif-bell-btn {
+            position: relative;
+            background: none;
+            border: none;
+            outline: none;
+            box-shadow: none;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .notif-bell-btn:focus-visible {
+            outline: 2px solid var(--gold-accent);
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+
+        .notif-badge {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 5px;
+            border-radius: 9px;
+            background: #dc2626;
+            color: #ffffff;
+            font-size: 10.5px;
+            font-weight: bold;
+            line-height: 18px;
+            text-align: center;
+            border: 2px solid var(--navy-primary);
+            box-sizing: content-box;
+        }
+
+        .notif-dropdown {
+            display: none;
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            width: 380px;
+            max-width: calc(100vw - 24px);
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+            z-index: 200;
+            color: #111827;
             overflow: hidden;
         }
 
+        .notif-dropdown.open {
+            display: block;
+        }
+
+        .notif-dropdown-header {
+            background-color: var(--navy-primary);
+            color: var(--gold-accent);
+            padding: 10px 14px;
+            font-size: 14px;
+            font-weight: 300;
+            text-shadow: 0 0 8px rgba(255, 204, 0, 0.5);
+            border-bottom: 2px solid var(--gold-accent);
+        }
+
+        .notif-list {
+            max-height: 360px;
+            overflow-y: auto;
+        }
+
+        .notif-item {
+            padding: 10px 14px;
+            border-bottom: 1px dashed #cbd5e1;
+        }
+
+        .notif-item:last-child {
+            border-bottom: none;
+        }
+
+        .alert-title {
+            font-size: 12.5px;
+            font-weight: bold;
+            color: #111827;
+            line-height: 1.3;
+            margin-bottom: 3px;
+        }
+
+        .alert-link {
+            font-size: 11.5px;
+            font-style: italic;
+            color: #dc2626;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .alert-link:hover {
+            text-decoration: underline;
+        }
+
+        .page-body { display: flex; flex: 1; overflow: hidden; }
         aside {
             width: 260px;
             background-color: var(--navy-primary);
@@ -134,52 +273,12 @@
             flex-shrink: 0;
             transition: left 0.3s ease-in-out;
         }
-
-        .term-selector-box {
-            background-color: #071624;
-            margin: 16px 14px 14px 14px;
-            padding: 10px 12px;
-            border-radius: 4px;
-            text-align: center;
-            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .term-text {
-            color: #ffffff;
-            font-size: 11px;
-            font-weight: bold;
-            letter-spacing: 0.3px;
-        }
-
-        .sidebar-menu {
-            flex: 1;
-            overflow-y: auto;
-            padding: 4px 0;
-        }
-
-        .nav-item {
-            padding: 10px 16px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: #cbd5e1;
-            text-decoration: none;
-            font-size: 12px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-            transition: background 0.2s, color 0.2s;
-        }
-
-        .nav-item:hover, .nav-item.active {
-            background-color: rgba(255, 255, 255, 0.08);
-            color: #ffffff;
-        }
-
-        .nav-item.active {
-            border-left: 4px solid var(--gold-accent);
-            padding-left: 12px;
-        }
-
+        .term-selector-box { background-color: #071624; margin: 16px 14px 14px 14px; padding: 10px 12px; border-radius: 4px; text-align: center; box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6); border: 1px solid rgba(255, 255, 255, 0.05); }
+        .term-text { color: #ffffff; font-size: 11px; font-weight: bold; letter-spacing: 0.3px; }
+        .sidebar-menu { flex: 1; overflow-y: auto; padding: 4px 0; }
+        .nav-item { padding: 10px 16px; display: flex; align-items: center; gap: 10px; color: #cbd5e1; text-decoration: none; font-size: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.04); transition: background 0.2s, color 0.2s; }
+        .nav-item:hover, .nav-item.active { background-color: rgba(255, 255, 255, 0.08); color: #ffffff; }
+        .nav-item.active { border-left: 4px solid var(--gold-accent); padding-left: 12px; }
         .sidebar-overlay {
             display: none;
             position: fixed;
@@ -187,139 +286,38 @@
             background: rgba(0, 0, 0, 0.5);
             z-index: 99;
         }
-
-        .main-wrapper {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            overflow-y: auto;
-            scroll-behavior: smooth;
-            padding: 20px;
-            min-width: 0;
-        }
-
-        .portal-card {
-            background: #ffffff;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-            margin-bottom: 20px;
-            overflow: hidden;
-            flex-shrink: 0;
-        }
-
-        .card-header-bar {
-            background-color: var(--navy-primary);
-            color: var(--gold-accent);
-            padding: 10px 14px;
-            font-weight: 300;
-            font-size: 14px;
-            text-shadow: 0 0 8px rgba(255, 204, 0, 0.5);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            border-bottom: 2px solid var(--gold-accent);
-        }
-
-        .table-wrapper {
-            width: 100%;
-            overflow-x: hidden;
-        }
-
-        .tor-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 11.5px;
-            table-layout: auto;
-        }
-
-        .tor-table th {
-            background-color: #f8fafc;
-            color: #1e293b;
-            text-align: left;
-            padding: 10px 10px;
-            border-bottom: 1px solid #cbd5e1;
-            font-weight: bold;
-        }
-
-        .tor-table td {
-            padding: 10px 10px;
-            border-bottom: 1px solid #e2e8f0;
-            color: #1e293b;
-            vertical-align: middle;
-        }
-
-        .semester-header-row {
-            background-color: #f1f5f9;
-            font-weight: bold;
-            color: var(--navy-primary);
-            font-size: 11.5px;
-            padding: 8px 10px;
-            border-top: 1px solid #cbd5e1;
-            border-bottom: 1px solid #cbd5e1;
-        }
-
-        .text-center { text-align: center; }
-        .grade-num {
-            font-weight: bold;
-            color: var(--navy-primary);
-        }
-
-        .in-progress-badge {
-            color: #64748b;
-            font-style: italic;
-            font-size: 9px;
-            background: #f1f5f9;
-            padding: 3px 6px;
-            border-radius: 4px;
-            display: inline-block;
-            white-space: nowrap;
-        }
+        html { scroll-behavior: smooth; }
+        .main-wrapper { flex: 1; display: flex; flex-direction: column; overflow-y: auto; scroll-behavior: smooth; padding: 20px; min-width: 0; }
+        .portal-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-bottom: 20px; overflow: hidden; flex-shrink: 0; }
+        .card-header-bar { background-color: var(--navy-primary); color: var(--gold-accent); padding: 10px 14px; font-weight: 300; font-size: 14px; text-shadow: 0 0 8px rgba(255, 204, 0, 0.5); display: flex; align-items: center; gap: 8px; border-bottom: 2px solid var(--gold-accent); }
+        .table-wrapper { width: 100%; overflow-x: hidden; }
+        .tor-table { width: 100%; border-collapse: collapse; font-size: 11.5px; table-layout: auto; }
+        .tor-table th { background-color: #f8fafc; color: #1e293b; text-align: left; padding: 10px 10px; border-bottom: 1px solid #cbd5e1; font-weight: bold; }
+        .tor-table td { padding: 10px 10px; border-bottom: 1px solid #e2e8f0; color: #1e293b; vertical-align: middle; }
+        .semester-header-row { background-color: #f1f5f9; font-weight: bold; color: var(--navy-primary); font-size: 11.5px; padding: 8px 10px; border-top: 1px solid #cbd5e1; border-bottom: 1px solid #cbd5e1; }
+        .text-center, .tor-table th.text-center, .tor-table td.text-center { text-align: center; }
+        .grade-num { font-weight: bold; color: var(--navy-primary); }
+        .grade-failed { color: #dc2626; }
+        .remark-passed { font-weight: bold; color: #15803d; }
+        .remark-failed { font-weight: bold; color: #dc2626; }
+        .gwa-row td { background-color: #e8eef7; font-weight: bold; color: var(--navy-primary); border-bottom: 2px solid #cbd5e1; }
+        .gwa-row .gwa-label { text-align: right; }
+        .in-progress-badge { color: #64748b; font-style: italic; font-size: 9px; background: #f1f5f9; padding: 3px 6px; border-radius: 4px; display: inline-block; white-space: nowrap; }
 
         /* --- FLOATING BACK TO TOP BUTTON --- */
         .back-to-top-btn {
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            background-color: var(--navy-primary);
-            color: var(--gold-accent);
-            border: 2px solid var(--gold-accent);
-            border-radius: 30px;
-            padding: 10px 16px;
-            font-size: 12px;
-            font-weight: bold;
-            cursor: pointer;
+            position: fixed; bottom: 24px; right: 24px;
+            background-color: var(--navy-primary); color: var(--gold-accent);
+            border: 2px solid var(--gold-accent); border-radius: 30px;
+            padding: 10px 16px; font-size: 12px; font-weight: bold; cursor: pointer;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            z-index: 90;
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(10px);
+            display: flex; align-items: center; gap: 6px; z-index: 90;
+            opacity: 0; visibility: hidden; transform: translateY(10px);
             transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease, background-color 0.2s;
         }
-
-        .back-to-top-btn.visible {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
-        }
-
-        .back-to-top-btn:hover {
-            background-color: var(--navy-dark);
-        }
-
-        footer {
-            text-align: center;
-            padding: 14px;
-            font-size: 11px;
-            color: #64748b;
-            background: #ffffff;
-            border-top: 1px solid #cbd5e1;
-            flex-shrink: 0;
-            margin-top: auto;
-        }
+        .back-to-top-btn.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+        .back-to-top-btn:hover { background-color: var(--navy-dark); }
+        footer { text-align: center; padding: 14px; font-size: 11px; color: #64748b; background: #ffffff; border-top: 1px solid #cbd5e1; flex-shrink: 0; margin-top: auto; }
 
         /* --- MOBILE RESPONSIVE FIT-TO-WINDOW --- */
         @media (max-width: 900px) {
@@ -354,11 +352,24 @@
                 width: 24px;
                 height: 24px;
             }
+            .user-dropdown {
+                left: auto;
+                min-width: 100%;
+                width: max-content;
+            }
+            .user-dropdown-item {
+                padding: 10px 12px;
+            }
             .user-name {
                 font-size: 11px;
             }
-            .logout-link {
-                font-size: 9.5px;
+            .header-right {
+                gap: 10px;
+            }
+            .notif-bell-btn {
+                width: 36px;
+                height: 36px;
+                font-size: 17px;
             }
             .main-wrapper {
                 padding: 10px;
@@ -388,46 +399,68 @@
     </style>
 </head>
 <body>
-
     <header>
         <div style="display: flex; align-items: center;">
             <button class="mobile-menu-toggle" id="menuToggle" aria-label="Toggle Navigation">&#9776;</button>
-            <div class="header-brand-container">
-                <img src="res/header pic.png" class="header-logo-img" alt="SLU Portal">
+            <div class="header-brand-container"><img src="res/header pic.png" class="header-logo-img" alt="SLU Portal"></div>
+        </div>
+        <div class="header-right">
+        <div class="notif-wrapper">
+            <button class="notif-bell-btn" id="notifBtn" aria-label="Notifications" aria-haspopup="true" aria-expanded="false">
+                🔔<span class="notif-badge">4</span>
+            </button>
+            <div class="notif-dropdown" id="notifDropdown">
+                <div class="notif-dropdown-header">🔔 Notifications & Alerts</div>
+                <div class="notif-list">
+                    <div class="notif-item">
+                        <div class="alert-title">Amount due for Prelims is ₱4,500.00, due September 28, 2026</div>
+                        <a href="statement-of-accounts.html" class="alert-link">- view statement of accounts</a>
+                    </div>
+                    <div class="notif-item">
+                        <div class="alert-title">Attendance Warning: 3 absences recorded in Applications Development (ITCS 311L)</div>
+                        <a href="attendance.html" class="alert-link">- view attendance</a>
+                    </div>
+                    <div class="notif-item">
+                        <div class="alert-title">Advisory: Faculty Evaluation for Midterms is now ongoing and required</div>
+                        <a href="evaluation-of-faculty.html" class="alert-link">- view evaluation</a>
+                    </div>
+                    <div class="notif-item">
+                        <div class="alert-title">Advisory: Clearance application for graduating students opens next month</div>
+                        <a href="#" class="alert-link">- view details</a>
+                    </div>
+                </div>
             </div>
         </div>
-
-        <div class="user-profile-badge">
-            <img src="res/user icon.png" class="user-avatar-img" alt="User Icon">
-            <div class="user-meta">
-                <span class="user-name">Student Name</span>
-                <a href="index.html" class="logout-link">Logout</a>
+        <div class="user-wrapper">
+            <div class="user-profile-badge" id="userBadge" tabindex="0" role="button" aria-haspopup="true" aria-expanded="false">
+                <img src="res/user icon.png" class="user-avatar-img" alt="User Icon">
+                <div class="user-meta">
+                    <span class="user-name">Diwata Pares</span>
+                </div>
+                <span class="user-caret">&#9662;</span>
             </div>
+            <div class="user-dropdown" id="userDropdown">
+                <a href="personal-details.html" class="user-dropdown-item">👤 Personal Details</a>
+                <a href="index.html" class="user-dropdown-item">🚪 Logout</a>
+            </div>
+        </div>
         </div>
     </header>
-
     <div class="page-body">
         <aside>
-            <div class="term-selector-box">
-                <span class="term-text">FIRST SEMESTER, 2026-2027</span>
-            </div>
-
-             <div class="sidebar-menu">
+            <div class="term-selector-box"><span class="term-text">FIRST SEMESTER, 2026-2027</span></div>
+            <div class="sidebar-menu">
                 <a href="dashboard.html" class="nav-item">🏠 Home</a>
                 <a href="schedule.html" class="nav-item">📅 Schedule</a>
                 <a href="attendance.html" class="nav-item">📌 Attendance</a>
                 <a href="statement-of-accounts.html" class="nav-item">💳 Statement of Accounts</a>
                 <a href="grades.html" class="nav-item">📊 Grades</a>
-                <a href="evaluation-of-faculty.html" class="nav-item">📝 Evaluation of Faculty</a>
                 <a href="transcript-of-records.html" class="nav-item active">📋 Transcript of Records</a>
                 <a href="curriculum-checklist.html" class="nav-item">✅ Curriculum Checklist</a>
                 <a href="medical-record.html" class="nav-item">🏥 Medical Record</a>
-                <a href="personal-details.html" class="nav-item">👤 Personal Details</a>
-                <a href="https://samcis.slu.edu.ph/searchjournalperiodical/" target="_blank" class="nav-item">📖 Journal/Periodical</a>
                 <a href="downloadables-about-islu.html" class="nav-item">ℹ️ Downloadables / About iSLU</a>
             </div>
         </aside>
-
         <div class="main-wrapper" id="mainWrapper">
             <div class="portal-card">
                 <div class="card-header-bar">
@@ -437,106 +470,108 @@
                     <table class="tor-table">
                         <thead>
                             <tr>
-                                <th style="width: 20%;">Course Number</th>
-                                <th style="width: 60%;">Descriptive Title</th>
+                                <th style="width: 18%;">Course Number</th>
+                                <th style="width: 52%;">Descriptive Title</th>
                                 <th style="width: 10%;" class="text-center">Grade</th>
                                 <th style="width: 10%;" class="text-center">Units</th>
+                                <th style="width: 10%;" class="text-center">Remarks</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <!-- FIRST SEMESTER, 2023-2024 -->
-                            <tr><td colspan="4" class="semester-header-row">FIRST SEMESTER, 2023-2024</td></tr>
-                            <tr><td>CFE 101</td><td>GOD'S JOURNEY WITH HIS PEOPLE</td><td class="text-center"><span class="grade-num">88</span></td><td class="text-center">3</td></tr>
-                            <tr><td>FIT HW</td><td>PHYSICAL ACTIVITY TOWARDS HEALTH AND FITNESS (HEALTH AND WELLNESS)</td><td class="text-center"><span class="grade-num">92</span></td><td class="text-center">2</td></tr>
-                            <tr><td>GART</td><td>ART APPRECIATION</td><td class="text-center"><span class="grade-num">85</span></td><td class="text-center">3</td></tr>
-                            <tr><td>GHIST</td><td>READINGS IN PHILIPPINE HISTORY</td><td class="text-center"><span class="grade-num">89</span></td><td class="text-center">3</td></tr>
-                            <tr><td>GSELF</td><td>UNDERSTANDING THE SELF</td><td class="text-center"><span class="grade-num">91</span></td><td class="text-center">3</td></tr>
-                            <tr><td>IT 111</td><td>INTRODUCTION TO COMPUTING (LEC)</td><td class="text-center"><span class="grade-num">84</span></td><td class="text-center">2</td></tr>
-                            <tr><td>IT 111L</td><td>INTRODUCTION TO COMPUTING (LAB)</td><td class="text-center"><span class="grade-num">86</span></td><td class="text-center">1</td></tr>
-                            <tr><td>IT 112</td><td>COMPUTER PROGRAMMING 1 (LEC)</td><td class="text-center"><span class="grade-num">87</span></td><td class="text-center">2</td></tr>
-                            <tr><td>IT 112L</td><td>COMPUTER PROGRAMMING 1 (LAB)</td><td class="text-center"><span class="grade-num">90</span></td><td class="text-center">1</td></tr>
-                            <tr><td>IT 113</td><td>DISCRETE MATHEMATICS</td><td class="text-center"><span class="grade-num">83</span></td><td class="text-center">3</td></tr>
-
-                            <!-- SECOND SEMESTER, 2023-2024 -->
-                            <tr><td colspan="4" class="semester-header-row">SECOND SEMESTER, 2023-2024</td></tr>
-                            <tr><td>CFE 102</td><td>CHRISTIAN MORALITY IN OUR TIMES</td><td class="text-center"><span class="grade-num">90</span></td><td class="text-center">3</td></tr>
-                            <tr><td>FIT CS</td><td>PHYSICAL ACTIVITY TOWARDS HEALTH AND FITNESS (COMBATIVE SPORTS)</td><td class="text-center"><span class="grade-num">87</span></td><td class="text-center">2</td></tr>
-                            <tr><td>GCWORLD</td><td>THE CONTEMPORARY WORLD</td><td class="text-center"><span class="grade-num">85</span></td><td class="text-center">3</td></tr>
-                            <tr><td>GMATH</td><td>MATHEMATICS IN THE MODERN WORLD</td><td class="text-center"><span class="grade-num">88</span></td><td class="text-center">3</td></tr>
-                            <tr><td>GPCOM</td><td>PURPOSIVE COMMUNICATION</td><td class="text-center"><span class="grade-num">86</span></td><td class="text-center">3</td></tr>
-                            <tr><td>IT 121</td><td>INFORMATION SYSTEM FUNDAMENTALS</td><td class="text-center"><span class="grade-num">79</span></td><td class="text-center">3</td></tr>
-
-                            <!-- SHORT TERM, 2024 -->
-                            <tr><td colspan="4" class="semester-header-row">SHORT TERM, 2024</td></tr>
-                            <tr><td>GRIZAL</td><td>THE LIFE AND WORKS OF RIZAL</td><td class="text-center"><span class="grade-num">91</span></td><td class="text-center">3</td></tr>
-                            <tr><td>IT 131</td><td>COMPUTER ARCHITECTURE</td><td class="text-center"><span class="grade-num">89</span></td><td class="text-center">2</td></tr>
-                            <tr><td>IT 131L</td><td>COMPUTER ARCHITECTURE (LAB)</td><td class="text-center"><span class="grade-num">92</span></td><td class="text-center">1</td></tr>
-
-                            <!-- FIRST SEMESTER, 2024-2025 -->
-                            <tr><td colspan="4" class="semester-header-row">FIRST SEMESTER, 2024-2025</td></tr>
-                            <tr><td>CFE 103</td><td>CATHOLIC FOUNDATION OF MISSION</td><td class="text-center"><span class="grade-num">86</span></td><td class="text-center">3</td></tr>
-                            <tr><td>FIT OA</td><td>PHYSICAL ACTIVITY TOWARDS HEALTH AND FITNESS (OUTDOOR AND ADVENTURE ACTIVITIES)</td><td class="text-center"><span class="grade-num">94</span></td><td class="text-center">2</td></tr>
-                            <tr><td>GENVI</td><td>ENVIRONMENTAL SCIENCE</td><td class="text-center"><span class="grade-num">85</span></td><td class="text-center">3</td></tr>
-                            <tr><td>GSTS</td><td>SCIENCE, TECHNOLOGY, AND SOCIETY</td><td class="text-center"><span class="grade-num">87</span></td><td class="text-center">3</td></tr>
-                            <tr><td>IT 211</td><td>REQUIREMENTS ANALYSIS AND MODELING</td><td class="text-center"><span class="grade-num">82</span></td><td class="text-center">3</td></tr>
-                            <tr><td>IT 212</td><td>DATA STRUCTURES (LEC)</td><td class="text-center"><span class="grade-num">84</span></td><td class="text-center">2</td></tr>
-                            <tr><td>IT 212L</td><td>DATA STRUCTURES (LAB)</td><td class="text-center"><span class="grade-num">85</span></td><td class="text-center">1</td></tr>
-                            <tr><td>IT 213</td><td>NETWORK FUNDAMENTALS (LEC)</td><td class="text-center"><span class="grade-num">80</span></td><td class="text-center">2</td></tr>
-                            <tr><td>IT 213L</td><td>NETWORK FUNDAMENTALS (LAB)</td><td class="text-center"><span class="grade-num">83</span></td><td class="text-center">1</td></tr>
-                            <tr><td>NSTP-CWTS 1</td><td>FOUNDATIONS OF SERVICE</td><td class="text-center"><span class="grade-num">95</span></td><td class="text-center">3</td></tr>
-
-                            <!-- SECOND SEMESTER, 2024-2025 -->
-                            <tr><td colspan="4" class="semester-header-row">SECOND SEMESTER, 2024-2025</td></tr>
-                            <tr><td>CFE 104</td><td>CICM MISSIONARY IDENTITY</td><td class="text-center"><span class="grade-num">88</span></td><td class="text-center">3</td></tr>
-                            <tr><td>FIT AQ</td><td>PHYSICAL ACTIVITY TOWARDS HEALTH AND FITNESS (AQUATICS)</td><td class="text-center"><span class="grade-num">92</span></td><td class="text-center">2</td></tr>
-                            <tr><td>GENTREP</td><td>THE ENTREPRENEURIAL MIND</td><td class="text-center"><span class="grade-num">84</span></td><td class="text-center">3</td></tr>
-                            <tr><td>GRVA</td><td>READING VISUAL ART</td><td class="text-center"><span class="grade-num">90</span></td><td class="text-center">3</td></tr>
-                            <tr><td>IT 122</td><td>COMPUTER PROGRAMMING 2</td><td class="text-center"><span class="grade-num">81</span></td><td class="text-center">2</td></tr>
-                            <tr><td>IT 122L</td><td>COMPUTER PROGRAMMING 2 (LAB)</td><td class="text-center"><span class="grade-num">83</span></td><td class="text-center">1</td></tr>
-                            <tr><td>IT 123</td><td>PLATFORM TECHNOLOGIES</td><td class="text-center"><span class="grade-num">86</span></td><td class="text-center">2</td></tr>
-                            <tr><td>IT 123L</td><td>PLATFORM TECHNOLOGIES (LAB)</td><td class="text-center"><span class="grade-num">89</span></td><td class="text-center">1</td></tr>
-                            <tr><td>NSTP-CWTS 2</td><td>SOCIAL AWARENESS AND EMPOWERMENT FOR SERVICE</td><td class="text-center"><span class="grade-num">94</span></td><td class="text-center">3</td></tr>
-
-                            <!-- SHORT TERM, 2025 -->
-                            <tr><td colspan="4" class="semester-header-row">SHORT TERM, 2025</td></tr>
-                            <tr><td>CS 314</td><td>SOCIAL AND PERSONAL DEVELOPMENT IN THE ICT WORKPLACE</td><td class="text-center"><span class="grade-num">87</span></td><td class="text-center">3</td></tr>
-                            <tr><td>CS 315</td><td>TECHNOLOGY-ASSISTED PRESENTATION AND COMMUNICATION</td><td class="text-center"><span class="grade-num">85</span></td><td class="text-center">3</td></tr>
-                            <tr><td>GETHICS</td><td>ETHICS</td><td class="text-center"><span class="grade-num">88</span></td><td class="text-center">3</td></tr>
-
-                            <!-- FIRST SEMESTER, 2025-2026 -->
-                            <tr><td colspan="4" class="semester-header-row">FIRST SEMESTER, 2025-2026</td></tr>
-                            <tr><td>CFE 105A</td><td>CICM IN ACTION: JUSTICE, PEACE, INTEGRITY OF CREATION, INDIGENOUS PEOPLES & INTERRELIGIOUS DIALOGUE</td><td class="text-center"><span class="grade-num">91</span></td><td class="text-center">1.5</td></tr>
-                            <tr><td>IT 312</td><td>WEB TECHNOLOGIES (LEC)</td><td class="text-center"><span class="grade-num">82</span></td><td class="text-center">2</td></tr>
-                            <tr><td>IT 312L</td><td>WEB TECHNOLOGIES (LAB)</td><td class="text-center"><span class="grade-num">85</span></td><td class="text-center">1</td></tr>
-                            <tr><td>IT 314</td><td>SOCIAL AND PROFESSIONAL ISSUES IN INFORMATION TECHNOLOGY</td><td class="text-center"><span class="grade-num">86</span></td><td class="text-center">3</td></tr>
-                            <tr><td>IT 315</td><td>TECHNOPRENEURSHIP</td><td class="text-center"><span class="grade-num">84</span></td><td class="text-center">3</td></tr>
-                            <tr><td>ITE 15</td><td>IT SECURITY MANAGEMENT</td><td class="text-center"><span class="grade-num">89</span></td><td class="text-center">3</td></tr>
-
-                            <!-- SECOND SEMESTER, 2025-2026 -->
-                            <tr><td colspan="4" class="semester-header-row">SECOND SEMESTER, 2025-2026</td></tr>
-                            <tr><td>CFE 105B</td><td>CICM IN ACTION: ENVIRONMENTAL PLANNING & MANAGEMENT, AND DISASTER RISK REDUCTION MANAGEMENT</td><td class="text-center"><span class="grade-num">93</span></td><td class="text-center">1.5</td></tr>
-                            <tr><td>IT 221</td><td>INFORMATION MANAGEMENT (LEC)</td><td class="text-center"><span class="grade-num">80</span></td><td class="text-center">2</td></tr>
-                            <tr><td>IT 221L</td><td>INFORMATION MANAGEMENT (LAB)</td><td class="text-center"><span class="grade-num">82</span></td><td class="text-center">1</td></tr>
-                            <tr><td>IT 222</td><td>INTEGRATIVE TECHNOLOGIES (LEC)</td><td class="text-center"><span class="grade-num">78</span></td><td class="text-center">2</td></tr>
-                            <tr><td>IT 222L</td><td>INTEGRATIVE TECHNOLOGIES (LAB)</td><td class="text-center"><span class="grade-num">81</span></td><td class="text-center">1</td></tr>
-                            <tr><td>IT 223</td><td>HUMAN COMPUTER INTERACTION</td><td class="text-center"><span class="grade-num">85</span></td><td class="text-center">3</td></tr>
-                            <tr><td>ITE 28</td><td>SPECIAL TOPICS 1</td><td class="text-center"><span class="grade-num">90</span></td><td class="text-center">3</td></tr>
-
-                            <!-- SHORT TERM, 2026 -->
-                            <tr><td colspan="4" class="semester-header-row">SHORT TERM, 2026</td></tr>
-                            <tr><td>IT 331</td><td>INFORMATION ASSURANCE AND SECURITY</td><td class="text-center"><span class="grade-num">87</span></td><td class="text-center">3</td></tr>
-                            <tr><td>ITE 17</td><td>DATA MINING (LEC)</td><td class="text-center"><span class="grade-num">89</span></td><td class="text-center">2</td></tr>
-                            <tr><td>ITE 17L</td><td>DATA MINING (LAB)</td><td class="text-center"><span class="grade-num">92</span></td><td class="text-center">1</td></tr>
-
-                            <!-- FIRST SEMESTER, 2026-2027 -->
-                            <tr><td colspan="4" class="semester-header-row">FIRST SEMESTER, 2026-2027</td></tr>
-                            <tr><td>CFE 106A</td><td>EMBRACING THE CICM MISSION</td><td class="text-center"><span class="in-progress-badge">In Progress</span></td><td class="text-center">3</td></tr>
-                            <tr><td>FOR LANG 1</td><td>FOREIGN LANGUAGE 1</td><td class="text-center"><span class="in-progress-badge">In Progress</span></td><td class="text-center">3</td></tr>
-                            <tr><td>IT 311</td><td>APPLICATIONS DEVELOPMENT (LEC)</td><td class="text-center"><span class="in-progress-badge">In Progress</span></td><td class="text-center">2</td></tr>
-                            <tr><td>IT 311L</td><td>APPLICATIONS DEVELOPMENT (LAB)</td><td class="text-center"><span class="in-progress-badge">In Progress</span></td><td class="text-center">1</td></tr>
-                            <tr><td>IT 313</td><td>SOFTWARE ENGINEERING</td><td class="text-center"><span class="in-progress-badge">In Progress</span></td><td class="text-center">3</td></tr>
-                            <tr><td>ITE 14</td><td>UX CONCEPTS AND DESIGN</td><td class="text-center"><span class="in-progress-badge">In Progress</span></td><td class="text-center">3</td></tr>
-                            <tr><td>ITE 30</td><td>INFORMATION TECHNOLOGY CERTIFICATION REVIEW</td><td class="text-center"><span class="in-progress-badge">In Progress</span></td><td class="text-center">3</td></tr>
+                            <tr><td colspan="5" class="semester-header-row">FIRST SEMESTER, 2023-2024</td></tr>
+                            <tr><td>CFE 101</td><td>GOD'S JOURNEY WITH HIS PEOPLE</td><td class="text-center"><span class="grade-num">88</span></td><td class="text-center">3</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>FIT HW</td><td>PHYSICAL ACTIVITY TOWARDS HEALTH AND FITNESS (HEALTH AND WELLNESS)</td><td class="text-center"><span class="grade-num">92</span></td><td class="text-center">2</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>GART</td><td>ART APPRECIATION</td><td class="text-center"><span class="grade-num">85</span></td><td class="text-center">3</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>GHIST</td><td>READINGS IN PHILIPPINE HISTORY</td><td class="text-center"><span class="grade-num">89</span></td><td class="text-center">3</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>GSELF</td><td>UNDERSTANDING THE SELF</td><td class="text-center"><span class="grade-num">91</span></td><td class="text-center">3</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>IT 111</td><td>INTRODUCTION TO COMPUTING (LEC)</td><td class="text-center"><span class="grade-num">84</span></td><td class="text-center">2</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>IT 111L</td><td>INTRODUCTION TO COMPUTING (LAB)</td><td class="text-center"><span class="grade-num">86</span></td><td class="text-center">1</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>IT 112</td><td>COMPUTER PROGRAMMING 1 (LEC)</td><td class="text-center"><span class="grade-num">87</span></td><td class="text-center">2</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>IT 112L</td><td>COMPUTER PROGRAMMING 1 (LAB)</td><td class="text-center"><span class="grade-num">90</span></td><td class="text-center">1</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>IT 113</td><td>DISCRETE MATHEMATICS</td><td class="text-center"><span class="grade-num">83</span></td><td class="text-center">3</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr class="gwa-row"><td colspan="2" class="gwa-label">GWA - FIRST SEMESTER, 2023-2024</td><td class="text-center"><span class="grade-num">87.39</span></td><td class="text-center">23</td><td></td></tr>
+                            <tr><td colspan="5" class="semester-header-row">SECOND SEMESTER, 2023-2024</td></tr>
+                            <tr><td>CFE 102</td><td>CHRISTIAN MORALITY IN OUR TIMES</td><td class="text-center"><span class="grade-num">90</span></td><td class="text-center">3</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>FIT CS</td><td>PHYSICAL ACTIVITY TOWARDS HEALTH AND FITNESS (COMBATIVE SPORTS)</td><td class="text-center"><span class="grade-num">87</span></td><td class="text-center">2</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>GCWORLD</td><td>THE CONTEMPORARY WORLD</td><td class="text-center"><span class="grade-num">85</span></td><td class="text-center">3</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>GMATH</td><td>MATHEMATICS IN THE MODERN WORLD</td><td class="text-center"><span class="grade-num">88</span></td><td class="text-center">3</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>GPCOM</td><td>PURPOSIVE COMMUNICATION</td><td class="text-center"><span class="grade-num">86</span></td><td class="text-center">3</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>IT 121</td><td>INFORMATION SYSTEM FUNDAMENTALS</td><td class="text-center"><span class="grade-num">79</span></td><td class="text-center">3</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>IT 122</td><td>COMPUTER PROGRAMMING 2</td><td class="text-center"><span class="grade-num">81</span></td><td class="text-center">2</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>IT 122L</td><td>COMPUTER PROGRAMMING 2 (LAB)</td><td class="text-center"><span class="grade-num">83</span></td><td class="text-center">1</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>IT 123</td><td>PLATFORM TECHNOLOGIES</td><td class="text-center"><span class="grade-num">86</span></td><td class="text-center">2</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>IT 123L</td><td>PLATFORM TECHNOLOGIES (LAB)</td><td class="text-center"><span class="grade-num">89</span></td><td class="text-center">1</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td colspan="5" class="semester-header-row">SHORT TERM, 2024</td></tr>
+                            <tr><td>GRIZAL</td><td>THE LIFE AND WORKS OF RIZAL</td><td class="text-center"><span class="grade-num">91</span></td><td class="text-center">3</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>IT 131</td><td>COMPUTER ARCHITECTURE</td><td class="text-center"><span class="grade-num">89</span></td><td class="text-center">2</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>IT 131L</td><td>COMPUTER ARCHITECTURE (LAB)</td><td class="text-center"><span class="grade-num">92</span></td><td class="text-center">1</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr class="gwa-row"><td colspan="2" class="gwa-label">GWA - SECOND SEMESTER, 2023-2024 + SHORT TERM, 2024</td><td class="text-center"><span class="grade-num">86.45</span></td><td class="text-center">29</td><td></td></tr>
+                            <tr><td colspan="5" class="semester-header-row">FIRST SEMESTER, 2024-2025</td></tr>
+                            <tr><td>CFE 103</td><td>CATHOLIC FOUNDATION OF MISSION</td><td class="text-center"><span class="grade-num">86</span></td><td class="text-center">3</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>FIT OA</td><td>PHYSICAL ACTIVITY TOWARDS HEALTH AND FITNESS (OUTDOOR AND ADVENTURE ACTIVITIES)</td><td class="text-center"><span class="grade-num">94</span></td><td class="text-center">2</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>GENVI</td><td>ENVIRONMENTAL SCIENCE</td><td class="text-center"><span class="grade-num">85</span></td><td class="text-center">3</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>GSTS</td><td>SCIENCE, TECHNOLOGY, AND SOCIETY</td><td class="text-center"><span class="grade-num">87</span></td><td class="text-center">3</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>IT 211</td><td>REQUIREMENTS ANALYSIS AND MODELING</td><td class="text-center"><span class="grade-num">82</span></td><td class="text-center">3</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>IT 212</td><td>DATA STRUCTURES (LEC)</td><td class="text-center"><span class="grade-num">84</span></td><td class="text-center">2</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>IT 212L</td><td>DATA STRUCTURES (LAB)</td><td class="text-center"><span class="grade-num">85</span></td><td class="text-center">1</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>IT 213</td><td>NETWORK FUNDAMENTALS (LEC)</td><td class="text-center"><span class="grade-num">80</span></td><td class="text-center">2</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>IT 213L</td><td>NETWORK FUNDAMENTALS (LAB)</td><td class="text-center"><span class="grade-num">83</span></td><td class="text-center">1</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>NSTP-CWTS 1</td><td>FOUNDATIONS OF SERVICE</td><td class="text-center"><span class="grade-num">95</span></td><td class="text-center">3</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr class="gwa-row"><td colspan="2" class="gwa-label">GWA - FIRST SEMESTER, 2024-2025</td><td class="text-center"><span class="grade-num">86.48</span></td><td class="text-center">23</td><td></td></tr>
+                            <tr><td colspan="5" class="semester-header-row">SECOND SEMESTER, 2024-2025</td></tr>
+                            <tr><td>CFE 104</td><td>CICM MISSIONARY IDENTITY</td><td class="text-center"><span class="grade-num">88</span></td><td class="text-center">3</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>FIT AQ</td><td>PHYSICAL ACTIVITY TOWARDS HEALTH AND FITNESS (AQUATICS)</td><td class="text-center"><span class="grade-num">92</span></td><td class="text-center">2</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>GENTREP</td><td>THE ENTREPRENEURIAL MIND</td><td class="text-center"><span class="grade-num">84</span></td><td class="text-center">3</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>GRVA</td><td>READING VISUAL ART</td><td class="text-center"><span class="grade-num">90</span></td><td class="text-center">3</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>IT 221</td><td>INFORMATION MANAGEMENT (LEC)</td><td class="text-center"><span class="grade-num">80</span></td><td class="text-center">2</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>IT 221L</td><td>INFORMATION MANAGEMENT (LAB)</td><td class="text-center"><span class="grade-num">82</span></td><td class="text-center">1</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>IT 222</td><td>INTEGRATIVE TECHNOLOGIES (LEC)</td><td class="text-center"><span class="grade-num grade-failed">73</span></td><td class="text-center">2</td><td class="text-center"><span class="remark-failed">Failed</span></td></tr>
+                            <tr><td>IT 222L</td><td>INTEGRATIVE TECHNOLOGIES (LAB)</td><td class="text-center"><span class="grade-num">81</span></td><td class="text-center">1</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>IT 223</td><td>HUMAN COMPUTER INTERACTION</td><td class="text-center"><span class="grade-num">85</span></td><td class="text-center">3</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>NSTP-CWTS 2</td><td>SOCIAL AWARENESS AND EMPOWERMENT FOR SERVICE</td><td class="text-center"><span class="grade-num">94</span></td><td class="text-center">3</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td colspan="5" class="semester-header-row">SHORT TERM, 2025</td></tr>
+                            <tr><td>CS 314</td><td>SOCIAL AND PERSONAL DEVELOPMENT IN THE ICT WORKPLACE</td><td class="text-center"><span class="grade-num">87</span></td><td class="text-center">3</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>CS 315</td><td>TECHNOLOGY-ASSISTED PRESENTATION AND COMMUNICATION</td><td class="text-center"><span class="grade-num">85</span></td><td class="text-center">3</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>GETHICS</td><td>ETHICS</td><td class="text-center"><span class="grade-num">88</span></td><td class="text-center">3</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr class="gwa-row"><td colspan="2" class="gwa-label">GWA - SECOND SEMESTER, 2024-2025 + SHORT TERM, 2025</td><td class="text-center"><span class="grade-num">86.12</span></td><td class="text-center">32</td><td></td></tr>
+                            <tr><td colspan="5" class="semester-header-row">FIRST SEMESTER, 2025-2026</td></tr>
+                            <tr><td>CFE 105A</td><td>CICM IN ACTION: JUSTICE, PEACE, INTEGRITY OF CREATION, INDIGENOUS PEOPLES &amp; INTERRELIGIOUS DIALOGUE</td><td class="text-center"><span class="grade-num">91</span></td><td class="text-center">1.5</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>IT 311</td><td>APPLICATIONS DEVELOPMENT (LEC)</td><td class="text-center"><span class="grade-num">85</span></td><td class="text-center">2</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>IT 311L</td><td>APPLICATIONS DEVELOPMENT (LAB)</td><td class="text-center"><span class="grade-num">88</span></td><td class="text-center">1</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>IT 312</td><td>WEB TECHNOLOGIES (LEC)</td><td class="text-center"><span class="grade-num">82</span></td><td class="text-center">2</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>IT 312L</td><td>WEB TECHNOLOGIES (LAB)</td><td class="text-center"><span class="grade-num">85</span></td><td class="text-center">1</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>IT 313</td><td>SOFTWARE ENGINEERING</td><td class="text-center"><span class="grade-num">84</span></td><td class="text-center">3</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>IT 314</td><td>SOCIAL AND PROFESSIONAL ISSUES IN INFORMATION TECHNOLOGY</td><td class="text-center"><span class="grade-num">86</span></td><td class="text-center">3</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>IT 315</td><td>TECHNOPRENEURSHIP</td><td class="text-center"><span class="grade-num">84</span></td><td class="text-center">3</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>ITE 15</td><td>IT SECURITY MANAGEMENT (Elective)</td><td class="text-center"><span class="grade-num">89</span></td><td class="text-center">3</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>ITE 23</td><td>ELECTRONIC COMMERCE (Elective)</td><td class="text-center"><span class="grade-num">88</span></td><td class="text-center">3</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>ITE 30</td><td>INFORMATION TECHNOLOGY CERTIFICATION REVIEW (Elective)</td><td class="text-center"><span class="grade-num">87</span></td><td class="text-center">3</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr class="gwa-row"><td colspan="2" class="gwa-label">GWA - FIRST SEMESTER, 2025-2026</td><td class="text-center"><span class="grade-num">86.18</span></td><td class="text-center">25.5</td><td></td></tr>
+                            <tr><td colspan="5" class="semester-header-row">SECOND SEMESTER, 2025-2026</td></tr>
+                            <tr><td>CFE 105B</td><td>CICM IN ACTION: ENVIRONMENTAL PLANNING &amp; MANAGEMENT, AND DISASTER RISK REDUCTION MANAGEMENT</td><td class="text-center"><span class="grade-num">93</span></td><td class="text-center">1.5</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>IT 321</td><td>IT PROJECT 1</td><td class="text-center"><span class="grade-num">86</span></td><td class="text-center">3</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>IT 322</td><td>DATA ANALYTICS (LEC)</td><td class="text-center"><span class="grade-num">84</span></td><td class="text-center">2</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>IT 322L</td><td>DATA ANALYTICS (LAB)</td><td class="text-center"><span class="grade-num">87</span></td><td class="text-center">1</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>IT 323</td><td>SYSTEM ADMINISTRATION AND MAINTENANCE (LEC)</td><td class="text-center"><span class="grade-num">82</span></td><td class="text-center">2</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>IT 323L</td><td>SYSTEM ADMINISTRATION AND MAINTENANCE (LAB)</td><td class="text-center"><span class="grade-num">85</span></td><td class="text-center">1</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>IT 324</td><td>SYSTEM INTEGRATION AND ARCHITECTURE</td><td class="text-center"><span class="grade-num">83</span></td><td class="text-center">3</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>IT 325</td><td>FIELD TRIPS AND SEMINARS</td><td class="text-center"><span class="grade-num">90</span></td><td class="text-center">3</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>ITE 26</td><td>CURRENT TRENDS 1 (Elective)</td><td class="text-center"><span class="grade-num">86</span></td><td class="text-center">3</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>ITE 27</td><td>CURRENT TRENDS 2 (Elective)</td><td class="text-center"><span class="grade-num">88</span></td><td class="text-center">3</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>ITE 29</td><td>SPECIAL TOPICS 2 (Elective)</td><td class="text-center"><span class="grade-num">85</span></td><td class="text-center">3</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td colspan="5" class="semester-header-row">SHORT TERM, 2026</td></tr>
+                            <tr><td>IT 331</td><td>INFORMATION ASSURANCE AND SECURITY</td><td class="text-center"><span class="grade-num">87</span></td><td class="text-center">3</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>ITE 17</td><td>DATA MINING (LEC)</td><td class="text-center"><span class="grade-num">89</span></td><td class="text-center">2</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr><td>ITE 17L</td><td>DATA MINING (LAB)</td><td class="text-center"><span class="grade-num">92</span></td><td class="text-center">1</td><td class="text-center"><span class="remark-passed">Passed</span></td></tr>
+                            <tr class="gwa-row"><td colspan="2" class="gwa-label">GWA - SECOND SEMESTER, 2025-2026 + SHORT TERM, 2026</td><td class="text-center"><span class="grade-num">86.62</span></td><td class="text-center">31.5</td><td></td></tr>
+                            <tr><td colspan="5" class="semester-header-row">FIRST SEMESTER, 2026-2027</td></tr>
+                            <tr><td>CFE 106A</td><td>EMBRACING THE CICM MISSION</td><td class="text-center"><span class="in-progress-badge">In Progress</span></td><td class="text-center">1.5</td><td class="text-center"><span class="in-progress-badge">In Progress</span></td></tr>
+                            <tr><td>FOR LANG 1</td><td>FOREIGN LANGUAGE 1</td><td class="text-center"><span class="in-progress-badge">In Progress</span></td><td class="text-center">3</td><td class="text-center"><span class="in-progress-badge">In Progress</span></td></tr>
+                            <tr><td>IT 411</td><td>IT PROJECT 2</td><td class="text-center"><span class="in-progress-badge">In Progress</span></td><td class="text-center">3</td><td class="text-center"><span class="in-progress-badge">In Progress</span></td></tr>
+                            <tr><td>IT 412</td><td>IT RESOURCE MANAGEMENT</td><td class="text-center"><span class="in-progress-badge">In Progress</span></td><td class="text-center">3</td><td class="text-center"><span class="in-progress-badge">In Progress</span></td></tr>
+                            <tr><td>ITE 14</td><td>UX CONCEPTS AND DESIGN (Elective)</td><td class="text-center"><span class="in-progress-badge">In Progress</span></td><td class="text-center">3</td><td class="text-center"><span class="in-progress-badge">In Progress</span></td></tr>
+                            <tr><td>ITE 28</td><td>SPECIAL TOPICS 1 (Elective)</td><td class="text-center"><span class="in-progress-badge">In Progress</span></td><td class="text-center">3</td><td class="text-center"><span class="in-progress-badge">In Progress</span></td></tr>
+                            <tr class="gwa-row"><td colspan="2" class="gwa-label">GWA - FIRST SEMESTER, 2026-2027</td><td class="text-center"><span class="in-progress-badge">In Progress</span></td><td class="text-center">16.5</td><td></td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -556,6 +591,68 @@
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
     <script>
+
+        const notifBtn = document.getElementById('notifBtn');
+        const notifDropdown = document.getElementById('notifDropdown');
+        const userBadge = document.getElementById('userBadge');
+        const userDropdown = document.getElementById('userDropdown');
+
+        function closeUserMenu() {
+            if (userDropdown && userBadge) {
+                userDropdown.classList.remove('open');
+                userBadge.setAttribute('aria-expanded', 'false');
+            }
+        }
+
+        if (userBadge && userDropdown) {
+            const toggleUserMenu = () => {
+                if (notifDropdown) {
+                    notifDropdown.classList.remove('open');
+                    if (notifBtn) notifBtn.setAttribute('aria-expanded', 'false');
+                }
+                const open = userDropdown.classList.toggle('open');
+                userBadge.setAttribute('aria-expanded', open);
+            };
+            userBadge.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleUserMenu();
+            });
+            userBadge.addEventListener('keydown', (e) => {
+                if (e.target === userBadge && (e.key === 'Enter' || e.key === ' ')) {
+                    e.preventDefault();
+                    toggleUserMenu();
+                }
+            });
+            document.addEventListener('click', (e) => {
+                if (!userDropdown.contains(e.target)) closeUserMenu();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeUserMenu();
+            });
+        }
+
+        if (notifBtn && notifDropdown) {
+            notifBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                closeUserMenu();
+                const open = notifDropdown.classList.toggle('open');
+                notifBtn.setAttribute('aria-expanded', open);
+            });
+            document.addEventListener('click', (e) => {
+                if (!notifDropdown.contains(e.target)) {
+                    notifDropdown.classList.remove('open');
+                    notifBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    notifDropdown.classList.remove('open');
+                    notifBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+        }
+
+
         const menuToggle = document.getElementById('menuToggle');
         const sidebar = document.querySelector('aside');
         const overlay = document.getElementById('sidebarOverlay');
@@ -579,23 +676,15 @@
 
         function toggleBackToTop() {
             const scrollPos = Math.max(window.scrollY || 0, mainWrapper ? mainWrapper.scrollTop : 0);
-            if (scrollPos > 200) {
-                backToTopBtn.classList.add('visible');
-            } else {
-                backToTopBtn.classList.remove('visible');
-            }
+            backToTopBtn.classList.toggle('visible', scrollPos > 200);
         }
 
         window.addEventListener('scroll', toggleBackToTop);
-        if (mainWrapper) {
-            mainWrapper.addEventListener('scroll', toggleBackToTop);
-        }
+        if (mainWrapper) mainWrapper.addEventListener('scroll', toggleBackToTop);
 
         backToTopBtn.addEventListener('click', () => {
             window.scrollTo({ top: 0, behavior: 'smooth' });
-            if (mainWrapper) {
-                mainWrapper.scrollTo({ top: 0, behavior: 'smooth' });
-            }
+            if (mainWrapper) mainWrapper.scrollTo({ top: 0, behavior: 'smooth' });
         });
     </script>
 </body>

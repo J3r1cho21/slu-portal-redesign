@@ -156,6 +156,350 @@
             text-decoration: underline;
         }
 
+        /* --- FORGOT PASSWORD MODAL --- */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            overflow-y: auto;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 860px;
+            background: #fafafa;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+            overflow: visible;
+        }
+
+        .modal-header {
+            background-color: #0e284f;
+            color: #ffcc00;
+            padding: 14px 16px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.25);
+        }
+
+        .modal-header span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-size: 20px;
+            line-height: 1;
+            cursor: pointer;
+            padding: 0 4px;
+        }
+
+        .modal-close:hover {
+            color: #ffcc00;
+        }
+
+        .modal-brand {
+            background-color: #0e284f;
+            border-bottom: 4px solid #1973c2;
+            border-radius: 4px 4px 0 0;
+            padding: 10px 24px;
+            display: flex;
+            align-items: center;
+            height: 56px;
+        }
+
+        .modal-brand img {
+            height: 44px;
+            object-fit: contain;
+        }
+
+        .modal-content {
+            display: flex;
+        }
+
+        .modal-tabs {
+            width: 180px;
+            background: #ffffff;
+            border-right: 1px solid #e2e8f0;
+            flex-shrink: 0;
+        }
+
+        .modal-tab {
+            background: #eeeeee;
+            padding: 14px 16px;
+            font-size: 12px;
+            color: #334155;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .modal-main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .modal-row {
+            display: flex;
+            align-items: center;
+            padding: 18px 24px;
+            border-bottom: 1px solid #e2e8f0;
+            background: #fafafa;
+        }
+
+        .modal-label {
+            width: 156px;
+            font-size: 12px;
+            color: #1e293b;
+            flex-shrink: 0;
+        }
+
+        .modal-label em {
+            color: #dc2626;
+            font-style: normal;
+        }
+
+        .modal-fields {
+            display: flex;
+            gap: 4px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .modal-input {
+            flex: 1;
+            min-width: 0;
+            padding: 8px 6px;
+            border: 1px solid #cbd5e1;
+            border-radius: 3px;
+            font-size: 13px;
+            color: #334155;
+            background: #ffffff;
+        }
+
+        .modal-input.dob {
+            background: #f0f0f0;
+        }
+
+        .dp-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .dp-wrap .modal-input {
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .dp {
+            display: none;
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            width: 232px;
+            background: #12306a;
+            border-radius: 6px;
+            padding: 8px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            z-index: 50;
+        }
+
+        .dp.open {
+            display: block;
+        }
+
+        .dp-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            margin-bottom: 8px;
+        }
+
+        .dp-nav {
+            width: 22px;
+            height: 24px;
+            border: none;
+            border-radius: 3px;
+            background: #2f7fd1;
+            color: #ffffff;
+            font-size: 10px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .dp-nav:hover {
+            background: #4a95e3;
+        }
+
+        .dp-head select {
+            font-size: 12px;
+            padding: 3px 2px;
+            border: 1px solid #888888;
+            border-radius: 3px;
+            background: #ffffff;
+            color: #111111;
+            min-width: 0;
+        }
+
+        .dp-dow, .dp-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+        }
+
+        .dp-dow div {
+            color: #ffffff;
+            font-size: 11px;
+            text-align: center;
+            padding: 4px 0;
+        }
+
+        .dp-grid {
+            gap: 1px;
+            background: #8a90ad;
+            border: 1px solid #8a90ad;
+        }
+
+        .dp-day {
+            background: #e8e9f5;
+            color: #222222;
+            font-size: 12px;
+            height: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .dp-day:hover {
+            background: #c9cdea;
+        }
+
+        .dp-day.out {
+            background: #b9b9b9;
+        }
+
+        .dp-day.sel {
+            background: #4d7fc4;
+            color: #ffffff;
+        }
+
+        .modal-footer {
+            background: #d4d4d4;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .modal-btn {
+            padding: 6px 12px;
+            font-size: 12px;
+            border-radius: 3px;
+            border: 1px solid #c4c4c4;
+            background: #e9e9e9;
+            color: #888888;
+            cursor: default;
+            margin-right: 4px;
+        }
+
+        .modal-btn.submit {
+            background: linear-gradient(to bottom, #5b9bd5, #3a7bbf);
+            border: 1px solid #2e6aa8;
+            color: #ffffff;
+            cursor: pointer;
+            margin-right: 0;
+            padding: 7px 12px;
+        }
+
+        .modal-btn.submit:hover {
+            background: linear-gradient(to bottom, #3a7bbf, #2e6aa8);
+        }
+
+        /* --- SUCCESS MODAL --- */
+        .success-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 1100;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .success-overlay.open {
+            display: flex;
+        }
+
+        .success-box {
+            width: 100%;
+            max-width: 370px;
+            background: #ffffff;
+            border-radius: 6px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+            overflow: hidden;
+        }
+
+        .success-header {
+            background: #00b000;
+            color: #ffffff;
+            padding: 14px 20px;
+            font-size: 17px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .success-close {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: none;
+            background: #e5e5e5;
+            color: #111111;
+            font-size: 15px;
+            font-weight: bold;
+            line-height: 26px;
+            text-align: center;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .success-close:hover {
+            background: #ffffff;
+        }
+
+        .success-body {
+            padding: 22px 20px 26px 20px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #666666;
+        }
+
+        .success-body strong {
+            color: #444444;
+        }
+
         /* --- MOBILE RESPONSIVE MEDIA QUERY --- */
         @media (max-width: 600px) {
             body {
@@ -183,6 +527,29 @@
                 width: 100%;
                 max-width: 360px;
                 padding: 18px 20px;
+            }
+            .modal-content {
+                flex-direction: column;
+            }
+            .modal-tabs {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid #e2e8f0;
+            }
+            .modal-row {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+                padding: 14px 16px;
+            }
+            .modal-label {
+                width: auto;
+            }
+            .modal-fields {
+                flex-direction: column;
+            }
+            .modal-footer {
+                padding: 12px 16px;
             }
         }
     </style>
@@ -217,11 +584,207 @@
             </form>
 
             <div class="card-footer">
-                <a href="#">Forgot Password?</a>
+                <a href="#" id="forgotLink">Forgot Password?</a>
                 <a href="#">- Account Request</a>
             </div>
         </div>
     </div>
+
+    <!-- Forgot Password Modal -->
+    <div class="modal-overlay" id="forgotModal" aria-hidden="true">
+        <div class="modal-box" role="dialog" aria-modal="true">
+            <div class="modal-brand"><img src="res/header pic.png" alt="SLU Portal"></div>
+            <div class="modal-content">
+                <div class="modal-main">
+                    <form id="forgotForm">
+                        <div class="modal-row">
+                            <div class="modal-label">Name: <em>*</em></div>
+                            <div class="modal-fields">
+                                <input type="text" class="modal-input" placeholder="LAST NAME" required>
+                                <input type="text" class="modal-input" placeholder="FIRST NAME" required>
+                                <input type="text" class="modal-input" placeholder="MIDDLE NAME">
+                            </div>
+                        </div>
+                        <div class="modal-row">
+                            <div class="modal-label">Date of Birth: <em>*</em></div>
+                            <div class="modal-fields">
+                                <div class="dp-wrap">
+                                    <input type="text" class="modal-input dob" id="dobInput" placeholder="Date of Birth" readonly>
+                                    <div class="dp" id="dp"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="submit" class="modal-btn submit">Submit</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="success-overlay" id="successModal" aria-hidden="true">
+        <div class="success-box" role="alertdialog" aria-modal="true" aria-labelledby="successTitle">
+            <div class="success-header">
+                <span id="successTitle">Success</span>
+                <button type="button" class="success-close" id="successClose" aria-label="Close">&times;</button>
+            </div>
+            <div class="success-body">
+                Please check <strong>diwatapares99@gmail.com</strong> for your login credentials
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const forgotLink = document.getElementById('forgotLink');
+        const forgotModal = document.getElementById('forgotModal');
+        const forgotForm = document.getElementById('forgotForm');
+
+        function openForgot() {
+            forgotModal.classList.add('open');
+            forgotModal.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeForgot() {
+            forgotModal.classList.remove('open');
+            forgotModal.setAttribute('aria-hidden', 'true');
+            closeDp();
+        }
+
+        forgotLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            openForgot();
+        });
+        forgotModal.addEventListener('click', (e) => {
+            if (e.target === forgotModal) closeForgot();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeForgot();
+        });
+        forgotForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (!dobInput.value) {
+                openDp();
+                return;
+            }
+            forgotForm.reset();
+            dpSelected = null;
+            closeForgot();
+            openSuccess();
+        });
+
+        /* --- SUCCESS MODAL --- */
+        const successModal = document.getElementById('successModal');
+        const successClose = document.getElementById('successClose');
+
+        function openSuccess() {
+            successModal.classList.add('open');
+            successModal.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeSuccess() {
+            successModal.classList.remove('open');
+            successModal.setAttribute('aria-hidden', 'true');
+        }
+
+        successClose.addEventListener('click', closeSuccess);
+        successModal.addEventListener('click', (e) => {
+            if (e.target === successModal) closeSuccess();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeSuccess();
+        });
+
+        /* --- DATEPICKER --- */
+        const dobInput = document.getElementById('dobInput');
+        const dp = document.getElementById('dp');
+        const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const MIN_YEAR = 1940;
+        const MAX_YEAR = new Date().getFullYear();
+        let dpYear = MAX_YEAR - 18;
+        let dpMonth = 0;
+        let dpSelected = null;
+
+        function openDp() {
+            if (dpSelected) {
+                dpYear = dpSelected.getFullYear();
+                dpMonth = dpSelected.getMonth();
+            }
+            renderDp();
+            dp.classList.add('open');
+        }
+
+        function closeDp() {
+            dp.classList.remove('open');
+        }
+
+        function renderDp() {
+            const first = new Date(dpYear, dpMonth, 1).getDay();
+            const days = new Date(dpYear, dpMonth + 1, 0).getDate();
+            const rows = Math.ceil((first + days) / 7);
+            let monthOpts = '';
+            MONTHS.forEach((m, i) => {
+                monthOpts += '<option value="' + i + '"' + (i === dpMonth ? ' selected' : '') + '>' + m + '</option>';
+            });
+            let yearOpts = '';
+            for (let y = MAX_YEAR; y >= MIN_YEAR; y--) {
+                yearOpts += '<option value="' + y + '"' + (y === dpYear ? ' selected' : '') + '>' + y + '</option>';
+            }
+            let cells = '';
+            for (let i = 0; i < rows * 7; i++) {
+                const d = new Date(dpYear, dpMonth, 1 - first + i);
+                const out = d.getMonth() !== dpMonth;
+                const sel = dpSelected && d.getTime() === dpSelected.getTime();
+                cells += '<div class="dp-day' + (out ? ' out' : '') + (sel ? ' sel' : '') +
+                         '" data-t="' + d.getTime() + '">' + d.getDate() + '</div>';
+            }
+            dp.innerHTML =
+                '<div class="dp-head">' +
+                    '<button type="button" class="dp-nav" data-nav="-1">&#9664;</button>' +
+                    '<select id="dpMonth">' + monthOpts + '</select>' +
+                    '<select id="dpYear">' + yearOpts + '</select>' +
+                    '<button type="button" class="dp-nav" data-nav="1">&#9654;</button>' +
+                '</div>' +
+                '<div class="dp-dow"><div>Su</div><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div></div>' +
+                '<div class="dp-grid">' + cells + '</div>';
+        }
+
+        dobInput.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (dp.classList.contains('open')) closeDp(); else openDp();
+        });
+
+        dp.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const nav = e.target.closest('[data-nav]');
+            if (nav) {
+                dpMonth += Number(nav.dataset.nav);
+                if (dpMonth < 0) { dpMonth = 11; dpYear--; }
+                if (dpMonth > 11) { dpMonth = 0; dpYear++; }
+                if (dpYear < MIN_YEAR) { dpYear = MIN_YEAR; dpMonth = 0; }
+                if (dpYear > MAX_YEAR) { dpYear = MAX_YEAR; dpMonth = 11; }
+                renderDp();
+                return;
+            }
+            const day = e.target.closest('.dp-day');
+            if (day) {
+                dpSelected = new Date(Number(day.dataset.t));
+                const mm = String(dpSelected.getMonth() + 1).padStart(2, '0');
+                const dd = String(dpSelected.getDate()).padStart(2, '0');
+                dobInput.value = mm + '/' + dd + '/' + dpSelected.getFullYear();
+                closeDp();
+            }
+        });
+
+        dp.addEventListener('change', (e) => {
+            if (e.target.id === 'dpMonth') dpMonth = Number(e.target.value);
+            if (e.target.id === 'dpYear') dpYear = Number(e.target.value);
+            renderDp();
+        });
+
+        document.addEventListener('click', closeDp);
+    </script>
 
 </body>
 </html>

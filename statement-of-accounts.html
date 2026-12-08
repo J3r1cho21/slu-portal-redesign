@@ -33,8 +33,19 @@
             flex-shrink: 0;
             z-index: 10;
         }
-        .header-brand-container { height: 36px; overflow: hidden; display: flex; align-items: center; }
-        .header-logo-img { height: 44px; object-fit: contain; }
+
+        .header-brand-container {
+            height: 36px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+
+        .header-logo-img {
+            height: 44px;
+            object-fit: contain;
+        }
+
         .mobile-menu-toggle {
             display: none;
             background: transparent;
@@ -46,39 +57,268 @@
             cursor: pointer;
             margin-right: 12px;
         }
+
         .user-profile-badge {
             display: flex;
             align-items: center;
             gap: 12px;
-            background: #081628;
-            padding: 6px 16px;
-            border-radius: 4px;
-            border: 1px solid #1e3a8a;
-            min-width: 250px;
-            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
+            background: none;
+            padding: 6px 8px;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            outline: none;
+            min-width: 0;
+            cursor: pointer;
         }
-        .user-avatar-img { width: 32px; height: 32px; object-fit: contain; border-radius: 3px; }
-        .user-meta { display: flex; flex-direction: column; text-align: left; flex: 1; }
-        .user-name { font-size: 13px; font-weight: 300; color: var(--gold-accent); text-shadow: 0 0 8px rgba(255, 204, 0, 0.5); letter-spacing: 0.5px; }
-        .logout-link { font-size: 11px; color: #93c5fd; text-decoration: none; margin-top: 2px; }
-        .logout-link:hover { color: #ffffff; text-decoration: underline; }
+
+        .user-wrapper {
+            position: relative;
+        }
+
+        .user-caret {
+            color: #93c5fd;
+            font-size: 12px;
+            transition: transform 0.2s;
+        }
+
+        .user-profile-badge[aria-expanded="true"] .user-caret {
+            transform: rotate(180deg);
+        }
+
+        .user-dropdown {
+            display: none;
+            position: absolute;
+            top: calc(100% + 4px);
+            right: 0;
+            min-width: 100%;
+            width: max-content;
+            background: #081628;
+            border: 1px solid #1e3a8a;
+            border-radius: 4px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            z-index: 200;
+            overflow: hidden;
+        }
+
+        .user-dropdown.open {
+            display: block;
+        }
+
+        .user-dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 16px;
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 12px;
+            white-space: nowrap;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .user-dropdown-item + .user-dropdown-item {
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .user-dropdown-item:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+        }
+
+        .user-avatar-img {
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+            border-radius: 3px;
+        }
+
+        .user-meta {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            flex: 1;
+        }
+
+        .user-name {
+            font-size: 13px;
+            font-weight: 300;
+            color: var(--gold-accent);
+            text-shadow: 0 0 8px rgba(255, 204, 0, 0.5);
+            letter-spacing: 0.5px;
+        }
+
+        /* --- NOTIFICATION BELL + DROPDOWN --- */
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .notif-wrapper {
+            position: relative;
+        }
+
+        .notif-bell-btn {
+            position: relative;
+            background: none;
+            border: none;
+            outline: none;
+            box-shadow: none;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .notif-bell-btn:focus-visible {
+            outline: 2px solid var(--gold-accent);
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+
+        .notif-badge {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 5px;
+            border-radius: 9px;
+            background: #dc2626;
+            color: #ffffff;
+            font-size: 10.5px;
+            font-weight: bold;
+            line-height: 18px;
+            text-align: center;
+            border: 2px solid var(--navy-primary);
+            box-sizing: content-box;
+        }
+
+        .notif-dropdown {
+            display: none;
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            width: 380px;
+            max-width: calc(100vw - 24px);
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+            z-index: 200;
+            color: #111827;
+            overflow: hidden;
+        }
+
+        .notif-dropdown.open {
+            display: block;
+        }
+
+        .notif-dropdown-header {
+            background-color: var(--navy-primary);
+            color: var(--gold-accent);
+            padding: 10px 14px;
+            font-size: 14px;
+            font-weight: 300;
+            text-shadow: 0 0 8px rgba(255, 204, 0, 0.5);
+            border-bottom: 2px solid var(--gold-accent);
+        }
+
+        .notif-list {
+            max-height: 360px;
+            overflow-y: auto;
+        }
+
+        .notif-item {
+            padding: 10px 14px;
+            border-bottom: 1px dashed #cbd5e1;
+        }
+
+        .notif-item:last-child {
+            border-bottom: none;
+        }
+
+        .alert-title {
+            font-size: 12.5px;
+            font-weight: bold;
+            color: #111827;
+            line-height: 1.3;
+            margin-bottom: 3px;
+        }
+
+        .alert-link {
+            font-size: 11.5px;
+            font-style: italic;
+            color: #dc2626;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .alert-link:hover {
+            text-decoration: underline;
+        }
+
         .page-body { display: flex; flex: 1; overflow: hidden; }
-        aside { 
-            width: 260px; 
-            background-color: var(--navy-primary); 
-            color: #ffffff; 
-            display: flex; 
-            flex-direction: column; 
-            border-right: 2px solid #071624; 
-            flex-shrink: 0; 
+        aside {
+            width: 260px;
+            background-color: var(--navy-primary);
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            border-right: 2px solid #071624;
+            flex-shrink: 0;
             transition: left 0.3s ease-in-out;
         }
-        .term-selector-box { background-color: #071624; margin: 16px 14px 14px 14px; padding: 10px 12px; border-radius: 4px; text-align: center; box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6); border: 1px solid rgba(255, 255, 255, 0.05); }
-        .term-text { color: #ffffff; font-size: 11px; font-weight: bold; letter-spacing: 0.3px; }
-        .sidebar-menu { flex: 1; overflow-y: auto; padding: 4px 0; }
-        .nav-item { padding: 10px 16px; display: flex; align-items: center; gap: 10px; color: #cbd5e1; text-decoration: none; font-size: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.04); transition: background 0.2s, color 0.2s; }
-        .nav-item:hover, .nav-item.active { background-color: rgba(255, 255, 255, 0.08); color: #ffffff; }
-        .nav-item.active { border-left: 4px solid var(--gold-accent); padding-left: 12px; }
+
+        .term-selector-box {
+            background-color: #071624;
+            margin: 16px 14px 14px 14px;
+            padding: 10px 12px;
+            border-radius: 4px;
+            text-align: center;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .term-text {
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 0.3px;
+        }
+
+        .sidebar-menu {
+            flex: 1;
+            overflow-y: auto;
+            padding: 4px 0;
+        }
+
+        .nav-item {
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+        }
+
+        .nav-item.active {
+            border-left: 4px solid var(--gold-accent);
+            padding-left: 12px;
+        }
+
         .sidebar-overlay {
             display: none;
             position: fixed;
@@ -86,27 +326,26 @@
             background: rgba(0, 0, 0, 0.5);
             z-index: 99;
         }
+
         .main-wrapper { flex: 1; display: flex; flex-direction: column; overflow-y: auto; padding: 20px; min-width: 0; }
         .top-section-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; margin-bottom: 20px; flex-shrink: 0; }
         @media (max-width: 1100px) { .top-section-grid { grid-template-columns: 1fr; } }
         .summary-dashboard-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); display: flex; flex-direction: column; overflow: hidden; }
         .card-header-bar { background-color: var(--navy-primary); color: var(--gold-accent); padding: 10px 14px; font-weight: 300; font-size: 14px; text-shadow: 0 0 8px rgba(255, 204, 0, 0.5); display: flex; align-items: center; gap: 8px; border-bottom: 2px solid var(--gold-accent); }
         .summary-card-body { padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; flex: 1; justify-content: space-between; }
-        .student-mini-badge { display: inline-flex; align-items: center; gap: 10px; background: #f8fafc; border: 1px solid #cbd5e1; padding: 6px 12px; border-radius: 4px; width: fit-content; }
-        .student-mini-avatar { width: 24px; height: 24px; object-fit: contain; }
-        .student-mini-text { font-size: 11.5px; color: #1e293b; font-weight: bold; }
         .balance-display-group { display: flex; flex-direction: column; gap: 4px; }
-        .balance-label { font-size: 12px; font-weight: bold; color: #475569; }
-        .balance-amount-primary { font-size: 26px; font-weight: bold; color: #b91c1c; letter-spacing: -0.5px; white-space: nowrap; }
-        .balance-amount-secondary { font-size: 20px; font-weight: bold; color: #0e284f; white-space: nowrap; }
+        .balance-label { font-size: 15px; font-weight: bold; color: #475569; }
+        .balance-amount-primary { font-size: 38px; font-weight: bold; color: #b91c1c; letter-spacing: -0.5px; white-space: nowrap; }
+        .balance-amount-secondary { font-size: 30px; font-weight: bold; color: #0e284f; white-space: nowrap; }
         .balance-divider { border-bottom: 1px dashed #cbd5e1; margin: 4px 0; }
         .status-alert-box { background-color: #fef2f2; border-left: 4px solid #dc2626; padding: 10px 12px; border-radius: 4px; font-size: 11px; color: #991b1b; line-height: 1.4; }
         .status-alert-box strong { color: #7f1d1d; }
         .payment-channels-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); display: flex; flex-direction: column; overflow: hidden; }
         .payment-channels-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
         .channels-subtitle { font-size: 11.5px; color: #334155; font-weight: bold; line-height: 1.3; margin-bottom: 2px; }
-        .gateway-btn { display: flex; align-items: center; justify-content: center; padding: 8px 12px; border-radius: 5px; text-decoration: none; border: 1px solid rgba(0,0,0,0.15); box-shadow: 0 2px 4px rgba(0,0,0,0.08); transition: transform 0.1s, box-shadow 0.1s; font-weight: bold; font-size: 12px; }
+        .gateway-btn { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 12px; border-radius: 5px; text-decoration: none; border: 1px solid rgba(0,0,0,0.15); box-shadow: 0 2px 4px rgba(0,0,0,0.08); transition: transform 0.1s, box-shadow 0.1s; font-weight: bold; font-size: 12px; }
         .gateway-btn:hover { transform: translateY(-1px); box-shadow: 0 3px 6px rgba(0,0,0,0.12); }
+        .gateway-logo { height: 20px; width: auto; max-width: 110px; object-fit: contain; flex-shrink: 0; }
         .btn-unionbank { background: linear-gradient(to bottom, #ff6600, #e65c00); color: #ffffff; }
         .btn-dragonpay { background: #ffffff; color: #1e293b; border: 1px solid #cbd5e1; }
         .btn-bpi { background: linear-gradient(to bottom, #b91c1c, #991b1b); color: #ffffff; }
@@ -119,14 +358,183 @@
         .accounts-table td { padding: 14px 16px; border-bottom: 1px solid #e2e8f0; color: #1e293b; vertical-align: middle; word-wrap: break-word; }
         .accounts-table tr:hover { background-color: #f8fafc; }
         .text-right { text-align: right !important; white-space: nowrap !important; }
-        .type-badge { display: inline-block; font-size: 9.5px; font-weight: bold; padding: 2px 6px; border-radius: 4px; margin-bottom: 3px; }
-        .badge-charge { background: #e2e8f0; color: #334155; }
-        .badge-payment { background: #dcfce7; color: #166534; }
         .item-title { font-weight: bold; color: #0f172a; font-size: 12px; }
         .item-subtitle { font-size: 10.5px; color: #64748b; font-family: monospace; margin-top: 2px; }
+        .col-details .item-subtitle { margin-top: 0; font-size: 11px; }
+        .mode-badge { display: inline-block; font-size: 10px; font-weight: bold; padding: 3px 8px; border-radius: 4px; }
+        .mode-online { background: #e0f2fe; color: #0369a1; }
+        .mode-onsite { background: #ede9fe; color: #5b21b6; }
+        .channel-tag { display: inline-block; background: #f1f5f9; color: #334155; font-size: 9.5px; font-weight: bold; padding: 2px 6px; border-radius: 4px; margin-bottom: 3px; }
+        .fee-section-row td { background: #f8fafc; font-weight: bold; color: #0e284f; padding-top: 16px; padding-bottom: 8px; border-bottom: 1px solid #cbd5e1; }
+        .fee-subtotal-row td { font-weight: bold; color: #1e293b; background: #f8fafc; border-top: 1px dashed #cbd5e1; }
+        .fee-total-row td { font-weight: bold; font-size: 13px; color: #0e284f; background: #f1f5f9; border-top: 2px solid #cbd5e1; }
         .amount-charge { font-weight: bold; color: #1e293b; white-space: nowrap !important; }
         .amount-credit { font-weight: bold; color: #16a34a; white-space: nowrap !important; }
         footer { text-align: center; padding: 14px; font-size: 11px; color: #64748b; background: #ffffff; border-top: 1px solid #cbd5e1; flex-shrink: 0; margin-top: auto; }
+
+        /* --- DRAGON PAY MODAL --- */
+        .dp-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 300;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+        }
+
+        .dp-backdrop.open {
+            display: flex;
+        }
+
+        .dp-box {
+            background: #fafafa;
+            width: 500px;
+            max-width: 100%;
+            max-height: 100%;
+            overflow-y: auto;
+            border: 1px solid #1e3a8a;
+            border-radius: 4px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+        }
+
+        .dp-title-bar {
+            background-color: var(--navy-primary);
+            color: var(--gold-accent);
+            padding: 14px 14px;
+            font-size: 14px;
+            font-weight: 300;
+            text-shadow: 0 0 8px rgba(255, 204, 0, 0.5);
+            border-bottom: 2px solid var(--gold-accent);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
+
+        .dp-close-btn {
+            background: #2563eb;
+            color: #ffffff;
+            border: 1px solid #1d4ed8;
+            border-radius: 3px;
+            width: 22px;
+            height: 22px;
+            font-size: 12px;
+            line-height: 1;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .dp-close-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .dp-section-bar {
+            background: linear-gradient(to bottom, #f5f5f5, #e6e6e6);
+            color: #334155;
+            padding: 14px 22px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #d4d4d8;
+        }
+
+        .dp-section-body {
+            padding: 20px 96px;
+        }
+
+        .dp-amount-input,
+        .dp-total-display {
+            width: 100%;
+            height: 50px;
+            text-align: center;
+            font-size: 26px;
+            color: #0e284f;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            background: #ffffff;
+        }
+
+        .dp-amount-input {
+            outline: none;
+        }
+
+        .dp-amount-input:focus {
+            border-color: var(--light-blue);
+            box-shadow: 0 0 0 2px rgba(25, 115, 194, 0.2);
+        }
+
+        .dp-total-display {
+            background: #efefef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dp-channel-select {
+            width: 100%;
+            height: 32px;
+            margin-top: 18px;
+            padding: 0 8px;
+            font-size: 13px;
+            color: #1e293b;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            background: #ffffff;
+        }
+
+        .dp-note {
+            padding: 0 22px 18px 22px;
+            font-size: 11.5px;
+            line-height: 1.5;
+            color: #1e293b;
+        }
+
+        .dp-note .dp-note-label {
+            color: #dc2626;
+            font-weight: bold;
+            font-style: normal;
+        }
+
+        .dp-note em {
+            font-style: italic;
+        }
+
+        .dp-error {
+            color: #dc2626;
+            font-size: 11.5px;
+            text-align: center;
+            min-height: 16px;
+            padding: 0 22px 8px 22px;
+        }
+
+        .dp-footer-bar {
+            background: #e9e9e9;
+            border-top: 1px solid #d4d4d8;
+            padding: 12px 14px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .dp-proceed-btn {
+            background: linear-gradient(to bottom, #ffffff, #ececec);
+            color: #1e293b;
+            border: 1px solid #c4c4c4;
+            border-radius: 4px;
+            padding: 7px 16px;
+            font-size: 12.5px;
+            cursor: pointer;
+        }
+
+        .dp-proceed-btn:hover {
+            background: linear-gradient(to bottom, #f6f6f6, #e0e0e0);
+        }
 
         /* --- MOBILE RESPONSIVE MEDIA QUERY & OVERLAY --- */
         @media (max-width: 900px) {
@@ -149,7 +557,7 @@
                 display: block;
             }
             header {
-                padding: 8px 14px;
+                padding: 8px 12px;
             }
             .user-profile-badge {
                 min-width: unset;
@@ -161,11 +569,24 @@
                 width: 24px;
                 height: 24px;
             }
+            .user-dropdown {
+                left: auto;
+                min-width: 100%;
+                width: max-content;
+            }
+            .user-dropdown-item {
+                padding: 10px 12px;
+            }
             .user-name {
                 font-size: 11px;
             }
-            .logout-link {
-                font-size: 9.5px;
+            .header-right {
+                gap: 10px;
+            }
+            .notif-bell-btn {
+                width: 36px;
+                height: 36px;
+                font-size: 17px;
             }
             .main-wrapper {
                 padding: 12px;
@@ -184,6 +605,9 @@
             .accounts-table th, .accounts-table td {
                 padding: 10px 12px;
             }
+            .dp-section-body {
+                padding: 18px 24px;
+            }
         }
     </style>
 </head>
@@ -193,14 +617,50 @@
             <button class="mobile-menu-toggle" id="menuToggle" aria-label="Toggle Navigation">&#9776;</button>
             <div class="header-brand-container"><img src="res/header pic.png" class="header-logo-img" alt="SLU Portal"></div>
         </div>
-        <div class="user-profile-badge">
-            <img src="res/user icon.png" class="user-avatar-img" alt="User Icon">
-            <div class="user-meta">
-                <span class="user-name">Diwata Pares</span>
-                <a href="index.html" class="logout-link">Logout</a>
+        <div class="header-right">
+        <div class="notif-wrapper">
+            <button class="notif-bell-btn" id="notifBtn" aria-label="Notifications" aria-haspopup="true" aria-expanded="false">
+                🔔<span class="notif-badge">4</span>
+            </button>
+            <div class="notif-dropdown" id="notifDropdown">
+                <div class="notif-dropdown-header">🔔 Notifications & Alerts</div>
+                <div class="notif-list">
+                    <div class="notif-item">
+                        <div class="alert-title">Amount due for Prelims is ₱4,500.00, due September 28, 2026</div>
+                        <a href="statement-of-accounts.html" class="alert-link">- view statement of accounts</a>
+                    </div>
+                    <div class="notif-item">
+                        <div class="alert-title">Attendance Warning: 3 absences recorded in Applications Development (ITCS 311L)</div>
+                        <a href="attendance.html" class="alert-link">- view attendance</a>
+                    </div>
+                    <div class="notif-item">
+                        <div class="alert-title">Advisory: Faculty Evaluation for Midterms is now ongoing and required</div>
+                        <a href="evaluation-of-faculty.html" class="alert-link">- view evaluation</a>
+                    </div>
+                    <div class="notif-item">
+                        <div class="alert-title">Advisory: Clearance application for graduating students opens next month</div>
+                        <a href="#" class="alert-link">- view details</a>
+                    </div>
+                </div>
             </div>
         </div>
+        <div class="user-wrapper">
+            <div class="user-profile-badge" id="userBadge" tabindex="0" role="button" aria-haspopup="true" aria-expanded="false">
+                <img src="res/user icon.png" class="user-avatar-img" alt="User Icon">
+                <div class="user-meta">
+                    <span class="user-name">Diwata Pares</span>
+                </div>
+                <span class="user-caret">&#9662;</span>
+            </div>
+            <div class="user-dropdown" id="userDropdown">
+                <a href="personal-details.html" class="user-dropdown-item">👤 Personal Details</a>
+                <a href="index.html" class="user-dropdown-item">🚪 Logout</a>
+            </div>
+        </div>
+        </div>
     </header>
+
+
     <div class="page-body">
         <aside>
             <div class="term-selector-box"><span class="term-text">FIRST SEMESTER, 2026-2027</span></div>
@@ -210,32 +670,27 @@
                 <a href="attendance.html" class="nav-item">📌 Attendance</a>
                 <a href="statement-of-accounts.html" class="nav-item active">💳 Statement of Accounts</a>
                 <a href="grades.html" class="nav-item">📊 Grades</a>
-                <a href="evaluation-of-faculty.html" class="nav-item">📝 Evaluation of Faculty</a>
                 <a href="transcript-of-records.html" class="nav-item">📋 Transcript of Records</a>
                 <a href="curriculum-checklist.html" class="nav-item">✅ Curriculum Checklist</a>
                 <a href="medical-record.html" class="nav-item">🏥 Medical Record</a>
-                <a href="personal-details.html" class="nav-item">👤 Personal Details</a>
-                <a href="https://samcis.slu.edu.ph/searchjournalperiodical/" target="_blank" class="nav-item">📖 Journal/Periodical</a>
                 <a href="downloadables-about-islu.html" class="nav-item">ℹ️ Downloadables / About iSLU</a>
             </div>
         </aside>
+
+
         <div class="main-wrapper">
             <div class="top-section-grid">
                 <div class="summary-dashboard-card">
                     <div class="card-header-bar"><span>💳</span> Statement of Accounts Summary</div>
                     <div class="summary-card-body">
-                        <div class="student-mini-badge">
-                            <img src="res/user icon.png" class="student-mini-avatar" alt="User">
-                            <span class="student-mini-text">2244749 | BSIT 4 &nbsp;&bull;&nbsp; Diwata Pares</span>
-                        </div>
                         <div class="balance-display-group">
                             <span class="balance-label">Your amount due for MID-TERM is:</span>
-                            <div class="balance-amount-primary">₱ 5,900.00</div>
+                            <div class="balance-amount-primary">₱ 4,674.00</div>
                         </div>
                         <div class="balance-divider"></div>
                         <div class="balance-display-group">
                             <span class="balance-label">Your remaining balance as of November 13, 2026 is:</span>
-                            <div class="balance-amount-secondary">₱ 11,789.00</div>
+                            <div class="balance-amount-secondary">₱ 4,674.00</div>
                         </div>
                         <div class="status-alert-box">
                             <strong>MID-TERM STATUS: NOT PAID.</strong> Please pay before mid-term exams. Ignore if you're SLU Dependent or Full TOP Scholar.<br>
@@ -247,11 +702,11 @@
                     <div class="card-header-bar"><span>🛒</span> Online Payment Channels</div>
                     <div class="payment-channels-body">
                         <div class="channels-subtitle">Tuition fees can be paid via the available online payment channels:</div>
-                        <a href="https://www.unionbankph.com" target="_blank" class="gateway-btn btn-unionbank"><span>🟠 UnionBank UPay Online</span></a>
-                        <a href="https://www.dragonpay.ph" target="_blank" class="gateway-btn btn-dragonpay"><span style="color: #ea580c; font-weight: bold;">🔥 dragonpay</span> <span style="font-size: 10px; color: #475569; font-weight: normal;">Payment Gateway</span></a>
-                        <a href="https://www.bpi.com.ph" target="_blank" class="gateway-btn btn-bpi"><span>🏛️ BPI Online</span></a>
-                        <a href="https://www.bdo.com.ph" target="_blank" class="gateway-btn btn-bdo"><span>🏦 BDO Online</span></a>
-                        <a href="https://bukas.ph" target="_blank" class="gateway-btn btn-bukas"><span>🌊 Bukas <span style="font-weight: normal; font-size: 10px; color: #0284c7;">Tuition Installment Plans</span></span></a>
+                        <a href="https://www.unionbankph.com" target="_blank" class="gateway-btn btn-unionbank"><img src="res/UNION_Bank.png" class="gateway-logo" alt=""></a>
+                        <a href="https://www.dragonpay.ph" target="_blank" class="gateway-btn btn-dragonpay" id="dragonpayBtn"><img src="res/Dragonpay.png" class="gateway-logo" alt="dragonpay"></a>
+                        <a href="https://www.bpi.com.ph" target="_blank" class="gateway-btn btn-bpi"><img src="res/BPI.png" class="gateway-logo" alt=""></a>
+                        <a href="https://www.bdo.com.ph" target="_blank" class="gateway-btn btn-bdo"><img src="res/BDO.png" class="gateway-logo" alt=""></a>
+                        <a href="https://app.bukas.ph/register" target="_blank" class="gateway-btn btn-bukas"><img src="res/BUKAS.png" class="gateway-logo" alt="Bukas"></a>
                     </div>
                 </div>
             </div>
@@ -260,114 +715,173 @@
                 <div class="table-wrapper">
                     <table class="accounts-table">
                         <colgroup>
-                            <col style="width: 20%;">
-                            <col style="width: 60%;">
-                            <col style="width: 20%;">
+                            <col style="width: 70%;">
+                            <col style="width: 30%;">
                         </colgroup>
                         <thead>
                             <tr>
-                                <th>Date</th>
-                                <th>Transaction Description</th>
+                                <th>Description</th>
                                 <th class="text-right">Amount (PHP)</th>
                             </tr>
                         </thead>
                         <tbody>
+                            <tr class="fee-section-row"><td colspan="2">Tuition Fees</td></tr>
                             <tr>
-                                <td>-</td>
-                                <td><span class="type-badge badge-charge">BALANCE</span><div class="item-title">Beginning Balance</div></td>
+                                <td>Tuition for Professional Subject (Units: <strong>12</strong>)</td>
+                                <td class="text-right amount-charge">₱ 14,004.00</td>
+                            </tr>
+                            <tr>
+                                <td>Tuition for General Education (Units: <strong>4.5</strong>)</td>
+                                <td class="text-right amount-charge">₱ 3,690.00</td>
+                            </tr>
+                            <tr>
+                                <td>Laboratory Fees</td>
                                 <td class="text-right amount-charge">₱ 0.00</td>
                             </tr>
+                            <tr class="fee-section-row"><td colspan="2">Entrance Fees / Miscellaneous Fees</td></tr>
                             <tr>
-                                <td>08/07/2026</td>
-                                <td><span class="type-badge badge-payment">CREDIT / ADJUSTMENT</span><div class="item-title">Payment / Discount Application</div><div class="item-subtitle">DSAM1260806-BLDAUNPFGSS (JV100040)</div></td>
-                                <td class="text-right amount-credit">(8,755.00)</td>
+                                <td>Athletic Fee - 2nd Year Up</td>
+                                <td class="text-right amount-charge">₱ 381.00</td>
                             </tr>
                             <tr>
-                                <td>09/16/2026</td>
-                                <td><span class="type-badge badge-charge">FEE</span><div class="item-title">Tuition Fee (@820.00 / unit)</div></td>
-                                <td class="text-right amount-charge">3,690.00</td>
+                                <td>Cultural Fee - 2nd Yr Up</td>
+                                <td class="text-right amount-charge">₱ 140.00</td>
                             </tr>
                             <tr>
-                                <td>09/16/2026</td>
-                                <td><span class="type-badge badge-charge">FEE</span><div class="item-title">Tuition Fee (@1,167.00 / unit)</div></td>
-                                <td class="text-right amount-charge">7,002.00</td>
+                                <td>Dental Fee - 2nd Yr Up</td>
+                                <td class="text-right amount-charge">₱ 138.00</td>
                             </tr>
                             <tr>
-                                <td>09/16/2026</td>
-                                <td><span class="type-badge badge-charge">FEE</span><div class="item-title">Tuition Fee (@1,167.00 / unit)</div></td>
-                                <td class="text-right amount-charge">7,002.00</td>
+                                <td>Guidance &amp; Student Service 2up</td>
+                                <td class="text-right amount-charge">₱ 824.00</td>
                             </tr>
                             <tr>
-                                <td>09/16/2026</td>
-                                <td><span class="type-badge badge-charge">FEE</span><div class="item-title">Other Miscellaneous Fees</div></td>
-                                <td class="text-right amount-charge">7,948.00</td>
+                                <td>Kasama/Ssc</td>
+                                <td class="text-right amount-charge">₱ 20.00</td>
                             </tr>
                             <tr>
-                                <td>09/26/2026</td>
-                                <td><span class="type-badge badge-charge">FEE</span><div class="item-title">Lab / Internship / Other Fee(s)</div></td>
-                                <td class="text-right amount-charge">7,100.00</td>
+                                <td>Library Fee - Year 3,4,5</td>
+                                <td class="text-right amount-charge">₱ 1,676.00</td>
                             </tr>
                             <tr>
-                                <td>09/23/2026</td>
-                                <td><span class="type-badge badge-charge">FEE</span><div class="item-title">Linkages IT/CS Fee</div><div class="item-subtitle">JV100518</div></td>
-                                <td class="text-right amount-charge">822.00</td>
+                                <td>Medical - Yr 2 &amp; Up</td>
+                                <td class="text-right amount-charge">₱ 528.00</td>
                             </tr>
                             <tr>
-                                <td>10/23/2026</td>
-                                <td><span class="type-badge badge-payment">CREDIT / PAYMENT</span><div class="item-title">Payment Applied</div><div class="item-subtitle">DSAM261014-BYD4X66GEH76 (JV101076)</div></td>
-                                <td class="text-right amount-credit">(13,020.00)</td>
+                                <td>Registration Fee 2nd Yr Up</td>
+                                <td class="text-right amount-charge">₱ 1,479.00</td>
                             </tr>
-                            <tr style="background-color: #f8fafc; font-weight: bold; border-top: 2px solid #cbd5e1;">
-                                <td>-</td>
-                                <td><div class="item-title" style="font-size: 13px; color: #0e284f;">ENDING BALANCE</div></td>
-                                <td class="text-right amount-charge" style="font-size: 14px; color: #b91c1c;">₱ 11,789.00</td>
+                            <tr>
+                                <td>White &amp; Blue</td>
+                                <td class="text-right amount-charge">₱ 30.00</td>
+                            </tr>
+                            <tr class="fee-subtotal-row">
+                                <td>Total</td>
+                                <td class="text-right">₱ 5,216.00</td>
+                            </tr>
+                            <tr class="fee-section-row"><td colspan="2">Others</td></tr>
+                            <tr>
+                                <td>Activity Fee 2nd Yr Up</td>
+                                <td class="text-right amount-charge">₱ 84.00</td>
+                            </tr>
+                            <tr>
+                                <td>Audio Visual &amp; It Dev Fee 2 Up</td>
+                                <td class="text-right amount-charge">₱ 462.00</td>
+                            </tr>
+                            <tr>
+                                <td>Ict Educ/Admn Srvcs Sem 1-2</td>
+                                <td class="text-right amount-charge">₱ 719.00</td>
+                            </tr>
+                            <tr>
+                                <td>Insurance Fee</td>
+                                <td class="text-right amount-charge">₱ 100.00</td>
+                            </tr>
+                            <tr>
+                                <td>Internationalization Fee</td>
+                                <td class="text-right amount-charge">₱ 159.00</td>
+                            </tr>
+                            <tr>
+                                <td>Linkages It/Cs 2nd Yr Up</td>
+                                <td class="text-right amount-charge">₱ 822.00</td>
+                            </tr>
+                            <tr>
+                                <td>Open Laboratory Fee</td>
+                                <td class="text-right amount-charge">₱ 392.00</td>
+                            </tr>
+                            <tr>
+                                <td>Recollection Fee</td>
+                                <td class="text-right amount-charge">₱ 379.00</td>
+                            </tr>
+                            <tr>
+                                <td>Research Dev'T Fee 2 Up</td>
+                                <td class="text-right amount-charge">₱ 168.00</td>
+                            </tr>
+                            <tr>
+                                <td>Talged Stud Serv Fee Sem 1-2</td>
+                                <td class="text-right amount-charge">₱ 50.00</td>
+                            </tr>
+                            <tr>
+                                <td>Water Systems Fee 2up Sem 1-2</td>
+                                <td class="text-right amount-charge">₱ 204.00</td>
+                            </tr>
+                            <tr class="fee-subtotal-row">
+                                <td>Total</td>
+                                <td class="text-right">₱ 3,539.00</td>
+                            </tr>
+                            <tr class="fee-total-row">
+                                <td>TOTAL CHARGES</td>
+                                <td class="text-right">₱ 26,449.00</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
             </div>
             <div class="account-card">
-                <div class="card-header-bar"><span>📃</span> Online Payment Transactions History</div>
+                <div class="card-header-bar"><span>📃</span> Payment History</div>
                 <div class="table-wrapper">
                     <table class="accounts-table">
                         <colgroup>
-                            <col style="width: 22%;">
-                            <col style="width: 18%;">
-                            <col style="width: 40%;">
+                            <col style="width: 15%;">
+                            <col style="width: 10%;">
+                            <col style="width: 28%;">
+                            <col style="width: 27%;">
                             <col style="width: 20%;">
                         </colgroup>
                         <thead>
                             <tr>
-                                <th>Date & Time</th>
-                                <th>Channel</th>
-                                <th>Reference & Validation Details</th>
-                                <th class="text-right">Amount Paid</th>
+                                <th>Date &amp; Time</th>
+                                <th>Type</th>
+                                <th>Transaction Description</th>
+                                <th>Details</th>
+                                <th class="text-right">Amount (PHP)</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td>01/10/2026 <span style="color: #64748b; font-size: 10px; display: block; margin-top: 2px;">07:55 AM</span></td>
-                                <td><span style="background: #e0f2fe; color: #0369a1; padding: 3px 8px; border-radius: 4px; font-weight: bold; font-size: 10px; display: inline-block;">INSTAPAY</span></td>
-                                <td><div class="item-title">Auto Validated at Branch MARIBANK</div><div class="item-subtitle">Ref: 260110990001518 #IXGYN4NBS/</div></td>
-                                <td class="text-right amount-credit">₱ 20,471.00</td>
+                                <td>08/07/2026 <span style="color: #64748b; font-size: 10px; display: block; margin-top: 2px;">10:30 AM</span></td>
+                                <td><span class="mode-badge mode-online">Online</span></td>
+                                <td><div class="item-title">Payment via Dragonpay</div></td>
+                                <td class="col-details"><span class="channel-tag">DRAGONPAY</span><div class="item-subtitle">Ref: DSAM1260806-BLDAUNPFGSS (JV100040)</div></td>
+                                <td class="text-right amount-credit">(8,755.00)</td>
                             </tr>
                             <tr>
-                                <td>06/02/2026 <span style="color: #64748b; font-size: 10px; display: block; margin-top: 2px;">08:05 PM</span></td>
-                                <td><span style="background: #e0f2fe; color: #0369a1; padding: 3px 8px; border-radius: 4px; font-weight: bold; font-size: 10px; display: inline-block;">INSTAPAY</span></td>
-                                <td><div class="item-title">Auto Validated at Branch MARIBANK</div><div class="item-subtitle">Ref: 2606029900019523 #BLWXBLTZTJMB</div></td>
-                                <td class="text-right amount-credit">₱ 14,943.00</td>
+                                <td>10/23/2026 <span style="color: #64748b; font-size: 10px; display: block; margin-top: 2px;">02:15 PM</span></td>
+                                <td><span class="mode-badge mode-onsite">Onsite</span></td>
+                                <td><div class="item-title">Payment Applied</div></td>
+                                <td class="col-details"><span class="item-subtitle">DSAM261014-BYD4X66GEH76 (JV101076)</span></td>
+                                <td class="text-right amount-credit">(13,020.00)</td>
                             </tr>
-                            <tr>
-                                <td>06/09/2026 <span style="color: #64748b; font-size: 10px; display: block; margin-top: 2px;">04:49 PM</span></td>
-                                <td><span style="background: #e0f2fe; color: #0369a1; padding: 3px 8px; border-radius: 4px; font-weight: bold; font-size: 10px; display: inline-block;">INSTAPAY</span></td>
-                                <td><div class="item-title">Auto Validated at Branch MARIBANK</div><div class="item-subtitle">Ref: 2606099900012035 #BJQP3GUXAHN1</div></td>
-                                <td class="text-right amount-credit">₱ 12,893.00</td>
+                            <tr style="background-color: #f1f5f9; font-weight: bold; border-top: 2px solid #cbd5e1;">
+                                <td colspan="4"><div class="item-title" style="font-size: 13px; color: #0e284f;">TOTAL PAYMENTS</div></td>
+                                <td class="text-right amount-credit">(₱ 21,775.00)</td>
                             </tr>
-                            <tr>
-                                <td>07/27/2026 <span style="color: #64748b; font-size: 10px; display: block; margin-top: 2px;">02:13 PM</span></td>
-                                <td><span style="background: #e0f2fe; color: #0369a1; padding: 3px 8px; border-radius: 4px; font-weight: bold; font-size: 10px; display: inline-block;">INSTAPAY</span></td>
-                                <td><div class="item-title">Auto Validated at Branch MARIBANK</div><div class="item-subtitle">Ref: 260727990011073 #BZPKJUSD1RF5</div></td>
-                                <td class="text-right amount-credit">₱ 7,002.00</td>
+                            <tr style="background-color: #f8fafc;">
+                                <td colspan="4"><div class="item-title">Total Charges (this semester)</div></td>
+                                <td class="text-right amount-charge">₱ 26,449.00</td>
+                            </tr>
+                            <tr style="background-color: #f8fafc; font-weight: bold; border-top: 2px solid #cbd5e1;">
+                                <td colspan="4"><div class="item-title" style="font-size: 13px; color: #0e284f;">ENDING BALANCE</div></td>
+                                <td class="text-right amount-charge" style="font-size: 14px; color: #b91c1c;">₱ 4,674.00</td>
                             </tr>
                         </tbody>
                     </table>
@@ -376,9 +890,179 @@
             <footer>Copyright © 2026 Saint Louis University Inc. All rights reserved.</footer>
         </div>
     </div>
+
+    <!-- Dragon Pay modal -->
+    <div class="dp-backdrop" id="dpModal" role="dialog" aria-modal="true" aria-labelledby="dpModalTitle">
+        <div class="dp-box">
+            <div class="dp-title-bar">
+                <span id="dpModalTitle">Payment through Dragon Pay</span>
+                <button type="button" class="dp-close-btn" id="dpCloseBtn" aria-label="Close">&#10006;</button>
+            </div>
+
+            <div class="dp-section-bar">Amount to pay</div>
+            <div class="dp-section-body">
+                <input type="number" class="dp-amount-input" id="dpAmount" min="0.01" step="0.01" value="4674.00" aria-label="Amount to pay">
+                <select class="dp-channel-select" id="dpChannel" aria-label="Payment channel"></select>
+            </div>
+            <p class="dp-note">
+                <span class="dp-note-label">Note</span>: <em>There will be a <strong style="font-family: Georgia, serif;">twenty five pesos (P 25.00)</strong> service charge for using dragon pay. An additional fee will be charged depending on the payment channel.</em>
+            </p>
+
+            <div class="dp-section-bar">Amount to pay + charges</div>
+            <div class="dp-section-body">
+                <div class="dp-total-display" id="dpTotal" aria-live="polite">0.00</div>
+            </div>
+            <div class="dp-error" id="dpError"></div>
+
+            <div class="dp-footer-bar">
+                <button type="button" class="dp-proceed-btn" id="dpProceedBtn">Proceed</button>
+            </div>
+        </div>
+    </div>
+
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
     <script>
+        // --- Dragon Pay modal ---
+        const DRAGONPAY_URL = 'https://www.dragonpay.ph';
+        const SERVICE_CHARGE = 25.00;
+        // Additional fee per payment channel (edit these to match the real rates)
+        const CHANNELS = [
+            { label: 'Billease Installments***', fee: 1.50 },
+            { label: 'GCash', fee: 10.00 },
+            { label: 'Maya', fee: 10.00 },
+            { label: 'Online Banking', fee: 15.00 },
+            { label: 'Over-the-Counter Banks', fee: 20.00 },
+            { label: 'Over-the-Counter Non-Bank', fee: 30.00 }
+        ];
+
+        const dragonpayBtn = document.getElementById('dragonpayBtn');
+        const dpModal = document.getElementById('dpModal');
+        const dpAmount = document.getElementById('dpAmount');
+        const dpChannel = document.getElementById('dpChannel');
+        const dpTotal = document.getElementById('dpTotal');
+        const dpError = document.getElementById('dpError');
+
+        CHANNELS.forEach((c, i) => {
+            const opt = document.createElement('option');
+            opt.value = i;
+            opt.textContent = c.label;
+            dpChannel.appendChild(opt);
+        });
+
+        function formatPeso(n) {
+            return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function updateDpTotal() {
+            const amount = parseFloat(dpAmount.value);
+            if (!(amount > 0)) {
+                dpTotal.textContent = '0.00';
+                return;
+            }
+            const fee = CHANNELS[Number(dpChannel.value)].fee;
+            dpTotal.textContent = formatPeso(amount + SERVICE_CHARGE + fee);
+        }
+
+        function openDpModal() {
+            dpError.textContent = '';
+            updateDpTotal();
+            dpModal.classList.add('open');
+            dpAmount.focus();
+            dpAmount.select();
+        }
+
+        function closeDpModal() {
+            dpModal.classList.remove('open');
+        }
+
+        if (dragonpayBtn) {
+            dragonpayBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                openDpModal();
+            });
+        }
+
+        dpAmount.addEventListener('input', () => { dpError.textContent = ''; updateDpTotal(); });
+        dpChannel.addEventListener('change', updateDpTotal);
+        document.getElementById('dpCloseBtn').addEventListener('click', closeDpModal);
+        dpModal.addEventListener('click', (e) => { if (e.target === dpModal) closeDpModal(); });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && dpModal.classList.contains('open')) closeDpModal();
+        });
+
+        document.getElementById('dpProceedBtn').addEventListener('click', () => {
+            const amount = parseFloat(dpAmount.value);
+            if (!(amount > 0)) {
+                dpError.textContent = 'Enter an amount greater than zero.';
+                dpAmount.focus();
+                return;
+            }
+            closeDpModal();
+            window.open(DRAGONPAY_URL, '_blank', 'noopener');
+        });
+
+        // --- Header menus ---
+        const notifBtn = document.getElementById('notifBtn');
+        const notifDropdown = document.getElementById('notifDropdown');
+        const userBadge = document.getElementById('userBadge');
+        const userDropdown = document.getElementById('userDropdown');
+
+        function closeUserMenu() {
+            if (userDropdown && userBadge) {
+                userDropdown.classList.remove('open');
+                userBadge.setAttribute('aria-expanded', 'false');
+            }
+        }
+
+        if (userBadge && userDropdown) {
+            const toggleUserMenu = () => {
+                if (notifDropdown) {
+                    notifDropdown.classList.remove('open');
+                    if (notifBtn) notifBtn.setAttribute('aria-expanded', 'false');
+                }
+                const open = userDropdown.classList.toggle('open');
+                userBadge.setAttribute('aria-expanded', open);
+            };
+            userBadge.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleUserMenu();
+            });
+            userBadge.addEventListener('keydown', (e) => {
+                if (e.target === userBadge && (e.key === 'Enter' || e.key === ' ')) {
+                    e.preventDefault();
+                    toggleUserMenu();
+                }
+            });
+            document.addEventListener('click', (e) => {
+                if (!userDropdown.contains(e.target)) closeUserMenu();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeUserMenu();
+            });
+        }
+
+        if (notifBtn && notifDropdown) {
+            notifBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                closeUserMenu();
+                const open = notifDropdown.classList.toggle('open');
+                notifBtn.setAttribute('aria-expanded', open);
+            });
+            document.addEventListener('click', (e) => {
+                if (!notifDropdown.contains(e.target)) {
+                    notifDropdown.classList.remove('open');
+                    notifBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    notifDropdown.classList.remove('open');
+                    notifBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+        }
+
         const menuToggle = document.getElementById('menuToggle');
         const sidebar = document.querySelector('aside');
         const overlay = document.getElementById('sidebarOverlay');

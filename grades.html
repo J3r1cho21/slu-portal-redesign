@@ -33,8 +33,19 @@
             flex-shrink: 0;
             z-index: 10;
         }
-        .header-brand-container { height: 36px; overflow: hidden; display: flex; align-items: center; }
-        .header-logo-img { height: 44px; object-fit: contain; }
+
+        .header-brand-container {
+            height: 36px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+
+        .header-logo-img {
+            height: 44px;
+            object-fit: contain;
+        }
+
         .mobile-menu-toggle {
             display: none;
             background: transparent;
@@ -46,31 +57,220 @@
             cursor: pointer;
             margin-right: 12px;
         }
+
         .user-profile-badge {
             display: flex;
             align-items: center;
             gap: 12px;
-            background: #081628;
-            padding: 6px 16px;
-            border-radius: 4px;
-            border: 1px solid #1e3a8a;
-            min-width: 250px;
-            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
+            background: none;
+            padding: 6px 8px;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            outline: none;
+            min-width: 0;
+            cursor: pointer;
         }
-        .user-avatar-img { width: 32px; height: 32px; object-fit: contain; border-radius: 3px; }
-        .user-meta { display: flex; flex-direction: column; text-align: left; flex: 1; }
-        .user-name { font-size: 13px; font-weight: 300; color: var(--gold-accent); text-shadow: 0 0 8px rgba(255, 204, 0, 0.5); letter-spacing: 0.5px; }
-        .logout-link { font-size: 11px; color: #93c5fd; text-decoration: none; margin-top: 2px; }
-        .logout-link:hover { color: #ffffff; text-decoration: underline; }
+
+        .user-wrapper {
+            position: relative;
+        }
+
+        .user-caret {
+            color: #93c5fd;
+            font-size: 12px;
+            transition: transform 0.2s;
+        }
+
+        .user-profile-badge[aria-expanded="true"] .user-caret {
+            transform: rotate(180deg);
+        }
+
+        .user-dropdown {
+            display: none;
+            position: absolute;
+            top: calc(100% + 4px);
+            right: 0;
+            min-width: 100%;
+            width: max-content;
+            background: #081628;
+            border: 1px solid #1e3a8a;
+            border-radius: 4px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            z-index: 200;
+            overflow: hidden;
+        }
+
+        .user-dropdown.open {
+            display: block;
+        }
+
+        .user-dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 16px;
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 12px;
+            white-space: nowrap;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .user-dropdown-item + .user-dropdown-item {
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .user-dropdown-item:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+        }
+
+        .user-avatar-img {
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+            border-radius: 3px;
+        }
+
+        .user-meta {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            flex: 1;
+        }
+
+        .user-name {
+            font-size: 13px;
+            font-weight: 300;
+            color: var(--gold-accent);
+            text-shadow: 0 0 8px rgba(255, 204, 0, 0.5);
+            letter-spacing: 0.5px;
+        }
+
+        /* --- NOTIFICATION BELL + DROPDOWN --- */
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .notif-wrapper {
+            position: relative;
+        }
+
+        .notif-bell-btn {
+            position: relative;
+            background: none;
+            border: none;
+            outline: none;
+            box-shadow: none;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .notif-bell-btn:focus-visible {
+            outline: 2px solid var(--gold-accent);
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+
+        .notif-badge {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 5px;
+            border-radius: 9px;
+            background: #dc2626;
+            color: #ffffff;
+            font-size: 10.5px;
+            font-weight: bold;
+            line-height: 18px;
+            text-align: center;
+            border: 2px solid var(--navy-primary);
+            box-sizing: content-box;
+        }
+
+        .notif-dropdown {
+            display: none;
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            width: 380px;
+            max-width: calc(100vw - 24px);
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+            z-index: 200;
+            color: #111827;
+            overflow: hidden;
+        }
+
+        .notif-dropdown.open {
+            display: block;
+        }
+
+        .notif-dropdown-header {
+            background-color: var(--navy-primary);
+            color: var(--gold-accent);
+            padding: 10px 14px;
+            font-size: 14px;
+            font-weight: 300;
+            text-shadow: 0 0 8px rgba(255, 204, 0, 0.5);
+            border-bottom: 2px solid var(--gold-accent);
+        }
+
+        .notif-list {
+            max-height: 360px;
+            overflow-y: auto;
+        }
+
+        .notif-item {
+            padding: 10px 14px;
+            border-bottom: 1px dashed #cbd5e1;
+        }
+
+        .notif-item:last-child {
+            border-bottom: none;
+        }
+
+        .alert-title {
+            font-size: 12.5px;
+            font-weight: bold;
+            color: #111827;
+            line-height: 1.3;
+            margin-bottom: 3px;
+        }
+
+        .alert-link {
+            font-size: 11.5px;
+            font-style: italic;
+            color: #dc2626;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .alert-link:hover {
+            text-decoration: underline;
+        }
+
         .page-body { display: flex; flex: 1; overflow: hidden; }
-        aside { 
-            width: 260px; 
-            background-color: var(--navy-primary); 
-            color: #ffffff; 
-            display: flex; 
-            flex-direction: column; 
-            border-right: 2px solid #071624; 
-            flex-shrink: 0; 
+        aside {
+            width: 260px;
+            background-color: var(--navy-primary);
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            border-right: 2px solid #071624;
+            flex-shrink: 0;
             transition: left 0.3s ease-in-out;
         }
         .term-selector-box { background-color: #071624; margin: 16px 14px 14px 14px; padding: 10px 12px; border-radius: 4px; text-align: center; box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6); border: 1px solid rgba(255, 255, 255, 0.05); }
@@ -91,23 +291,63 @@
         .metric-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 14px 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); display: flex; flex-direction: column; justify-content: center; }
         .metric-title { font-size: 11px; font-weight: bold; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; }
         .metric-value { font-size: 14px; font-weight: bold; color: var(--navy-primary); margin-top: 4px; }
+        .metric-note { font-size: 10.5px; color: #64748b; margin-top: 3px; }
         .portal-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-bottom: 20px; overflow: hidden; flex-shrink: 0; }
         .card-header-bar { background-color: var(--navy-primary); color: var(--gold-accent); padding: 10px 14px; font-weight: 300; font-size: 14px; text-shadow: 0 0 8px rgba(255, 204, 0, 0.5); display: flex; align-items: center; gap: 8px; border-bottom: 2px solid var(--gold-accent); }
         .table-wrapper { width: 100%; overflow-x: hidden; }
-        .grades-table { width: 100%; border-collapse: collapse; font-size: 11.5px; table-layout: auto; }
+        .grades-table { width: 100%; border-collapse: collapse; font-size: 11.5px; table-layout: fixed; }
         .grades-table th { background-color: #f8fafc; color: #1e293b; text-align: left; padding: 10px 10px; border-bottom: 1px solid #cbd5e1; font-weight: bold; }
         .grades-table td { padding: 10px 10px; border-bottom: 1px solid #e2e8f0; color: #1e293b; vertical-align: middle; }
         .grades-table tr:hover { background-color: #f8fafc; }
-        .text-center { text-align: center; }
+        .text-center, .grades-table th.text-center, .grades-table td.text-center { text-align: center; }
         .grade-badge-pending { color: #64748b; font-style: italic; font-size: 9.5px; background: #f1f5f9; padding: 3px 6px; border-radius: 4px; display: inline-block; white-space: nowrap; }
         .grade-num { font-weight: bold; color: var(--navy-primary); }
         .info-btn { background: none; border: none; color: var(--light-blue); cursor: pointer; font-size: 14px; transition: opacity 0.2s; }
         .info-btn:hover { opacity: 0.8; }
+        .eval-note { display: block; text-align: center; font-style: italic; color: #475569; font-size: 11px; line-height: 1.4; }
+        .eval-note a { display: block; margin-top: 2px; color: var(--light-blue); text-decoration: none; white-space: nowrap; }
+        .eval-done { font-weight: bold; font-size: 11px; color: #16a34a; }
+        .eval-view { display: block; margin-top: 2px; font-size: 11px; font-style: italic; color: var(--light-blue); text-decoration: none; }
+        .eval-view:hover { text-decoration: underline; }
+        .eval-note a:hover { text-decoration: underline; }
+        .weight-tip { position: relative; display: inline-block; }
+        .weight-tooltip {
+            display: none;
+            position: absolute;
+            right: calc(100% + 6px);
+            top: 50%;
+            transform: translateY(-50%);
+            background: #000000;
+            color: #ffffff;
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-size: 10.5px;
+            line-height: 1.4;
+            text-align: left;
+            white-space: nowrap;
+            z-index: 20;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+            pointer-events: none;
+        }
+        .weight-tooltip div { display: block; }
+        .weight-tooltip .wt-total { margin-top: 3px; padding-top: 3px; border-top: 1px solid #4b5563; font-weight: bold; }
+        .weight-tooltip::after {
+            content: "";
+            position: absolute;
+            left: 100%;
+            top: 50%;
+            margin-top: -5px;
+            border: 5px solid transparent;
+            border-left-color: #000000;
+        }
+        .weight-tip:hover .weight-tooltip,
+        .weight-tip:focus-within .weight-tooltip { display: block; }
         .notice-banner { background-color: #fef3c7; border-left: 4px solid #d97706; color: #92400e; padding: 12px 16px; border-radius: 4px; font-size: 11.5px; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
         .legend-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px; padding: 16px; background: #ffffff; font-size: 11px; }
         @media (max-width: 900px) { .legend-grid { grid-template-columns: 1fr; } }
         .legend-column h4 { font-size: 11.5px; color: var(--navy-primary); margin-bottom: 8px; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; text-transform: uppercase; }
-        .legend-row { display: flex; justify-content: space-between; padding: 3px 0; color: #334155; }
+        .legend-row { display: flex; justify-content: space-between; padding: 6px 0; color: #334155; border-bottom: 1px dashed #cbd5e1; }
+        .legend-row:last-child { border-bottom: none; }
         .legend-key { font-weight: bold; color: #1e293b; }
         footer { text-align: center; padding: 14px; font-size: 11px; color: #64748b; background: #ffffff; border-top: 1px solid #cbd5e1; flex-shrink: 0; margin-top: auto; }
 
@@ -132,7 +372,7 @@
                 display: block;
             }
             header {
-                padding: 8px 14px;
+                padding: 8px 12px;
             }
             .user-profile-badge {
                 min-width: unset;
@@ -144,11 +384,24 @@
                 width: 24px;
                 height: 24px;
             }
+            .user-dropdown {
+                left: auto;
+                min-width: 100%;
+                width: max-content;
+            }
+            .user-dropdown-item {
+                padding: 10px 12px;
+            }
             .user-name {
                 font-size: 11px;
             }
-            .logout-link {
-                font-size: 9.5px;
+            .header-right {
+                gap: 10px;
+            }
+            .notif-bell-btn {
+                width: 36px;
+                height: 36px;
+                font-size: 17px;
             }
             .main-wrapper {
                 padding: 10px;
@@ -176,12 +429,46 @@
             <button class="mobile-menu-toggle" id="menuToggle" aria-label="Toggle Navigation">&#9776;</button>
             <div class="header-brand-container"><img src="res/header pic.png" class="header-logo-img" alt="SLU Portal"></div>
         </div>
-        <div class="user-profile-badge">
-            <img src="res/user icon.png" class="user-avatar-img" alt="User Icon">
-            <div class="user-meta">
-                <span class="user-name">Diwata Pares</span>
-                <a href="index.html" class="logout-link">Logout</a>
+        <div class="header-right">
+        <div class="notif-wrapper">
+            <button class="notif-bell-btn" id="notifBtn" aria-label="Notifications" aria-haspopup="true" aria-expanded="false">
+                🔔<span class="notif-badge">4</span>
+            </button>
+            <div class="notif-dropdown" id="notifDropdown">
+                <div class="notif-dropdown-header">🔔 Notifications & Alerts</div>
+                <div class="notif-list">
+                    <div class="notif-item">
+                        <div class="alert-title">Amount due for Prelims is ₱4,500.00, due September 28, 2026</div>
+                        <a href="statement-of-accounts.html" class="alert-link">- view statement of accounts</a>
+                    </div>
+                    <div class="notif-item">
+                        <div class="alert-title">Attendance Warning: 3 absences recorded in Applications Development (ITCS 311L)</div>
+                        <a href="attendance.html" class="alert-link">- view attendance</a>
+                    </div>
+                    <div class="notif-item">
+                        <div class="alert-title">Advisory: Faculty Evaluation for Midterms is now ongoing and required</div>
+                        <a href="evaluation-of-faculty.html" class="alert-link">- view evaluation</a>
+                    </div>
+                    <div class="notif-item">
+                        <div class="alert-title">Advisory: Clearance application for graduating students opens next month</div>
+                        <a href="#" class="alert-link">- view details</a>
+                    </div>
+                </div>
             </div>
+        </div>
+        <div class="user-wrapper">
+            <div class="user-profile-badge" id="userBadge" tabindex="0" role="button" aria-haspopup="true" aria-expanded="false">
+                <img src="res/user icon.png" class="user-avatar-img" alt="User Icon">
+                <div class="user-meta">
+                    <span class="user-name">Diwata Pares</span>
+                </div>
+                <span class="user-caret">&#9662;</span>
+            </div>
+            <div class="user-dropdown" id="userDropdown">
+                <a href="personal-details.html" class="user-dropdown-item">👤 Personal Details</a>
+                <a href="index.html" class="user-dropdown-item">🚪 Logout</a>
+            </div>
+        </div>
         </div>
     </header>
     <div class="page-body">
@@ -193,12 +480,9 @@
                 <a href="attendance.html" class="nav-item">📌 Attendance</a>
                 <a href="statement-of-accounts.html" class="nav-item">💳 Statement of Accounts</a>
                 <a href="grades.html" class="nav-item active">📊 Grades</a>
-                <a href="evaluation-of-faculty.html" class="nav-item">📝 Evaluation of Faculty</a>
                 <a href="transcript-of-records.html" class="nav-item">📋 Transcript of Records</a>
                 <a href="curriculum-checklist.html" class="nav-item">✅ Curriculum Checklist</a>
                 <a href="medical-record.html" class="nav-item">🏥 Medical Record</a>
-                <a href="personal-details.html" class="nav-item">👤 Personal Details</a>
-                <a href="https://samcis.slu.edu.ph/searchjournalperiodical/" target="_blank" class="nav-item">📖 Journal/Periodical</a>
                 <a href="downloadables-about-islu.html" class="nav-item">ℹ️ Downloadables / About iSLU</a>
             </div>
         </aside>
@@ -206,20 +490,22 @@
             <div class="metrics-grid">
                 <div class="metric-card">
                     <span class="metric-title">Enrolled Units</span>
-                    <span class="metric-value">12.0 Units (BSIT 4-4)</span>
+                    <span class="metric-value">16.5 Units (BSIT 4)</span>
                 </div>
                 <div class="metric-card">
-                    <span class="metric-title">Current Standing</span>
-                    <span class="metric-value" style="color: #16a34a;">Regular / Dean's List Track</span>
+                    <span class="metric-title">Current GWA</span>
+                    <span class="metric-value" id="gwaValue">N/A</span>
+                    <span class="metric-note" id="gwaNote">No grades available yet</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-title">Dean's List</span>
+                    <span class="metric-value" id="deansValue">Not qualified</span>
+                    <span class="metric-note" id="deansNote">Requires at least 17 units enrolled this semester and a GWA of 85 or higher</span>
                 </div>
                 <div class="metric-card">
                     <span class="metric-title">Term Status</span>
                     <span class="metric-value">Ongoing Evaluation</span>
                 </div>
-            </div>
-            <div class="notice-banner">
-                <span>⚠️</span>
-                <div><strong>NOTE:</strong> Deadline of submission for completion of Students is <strong>February 01, 2027</strong>. NC due to NFF/INC if not completed, the final grades shall become permanent.</div>
             </div>
             <div class="portal-card">
                 <div class="card-header-bar"><span>📊</span> Grades (FIRST SEMESTER, 2026-2027)</div>
@@ -227,70 +513,98 @@
                     <table class="grades-table">
                         <thead>
                             <tr>
-                                <th style="width: 10%;">Class Code</th>
-                                <th style="width: 32%;">Course Number & Description</th>
-                                <th style="width: 8%;" class="text-center">Units</th>
-                                <th style="width: 10%;" class="text-center">Prelim</th>
-                                <th style="width: 10%;" class="text-center">Midterm</th>
-                                <th style="width: 10%;" class="text-center">Tent. Final</th>
-                                <th style="width: 12%;" class="text-center">Final Grade</th>
+                                <th style="width: 8%;">Class Code</th>
+                                <th style="width: 9%;">Course No.</th>
+                                <th style="width: 20%;">Descriptive Title</th>
+                                <th style="width: 6%;" class="text-center">Units</th>
+                                <th style="width: 9%;" class="text-center">Prelim</th>
+                                <th style="width: 9%;" class="text-center">Midterm</th>
+                                <th style="width: 9%;" class="text-center">Tent. Final</th>
+                                <th style="width: 10%;" class="text-center">Final Grade</th>
                                 <th style="width: 8%;" class="text-center">Weights</th>
+                                <th style="width: 12%;" class="text-center">Faculty Evaluation</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td>9812</td>
-                                <td><strong>IT 411</strong> - SYSTEMS INTEGRATION AND ARCHITECTURE</td>
+                                <td>9659</td>
+                                <td><strong>IT 411</strong></td>
+                                <td>IT PROJECT 2</td>
                                 <td class="text-center">3</td>
                                 <td class="text-center"><span class="grade-num">86</span></td>
-                                <td class="text-center"><span class="grade-badge-pending">-</span></td>
-                                <td class="text-center"><span class="grade-badge-pending">-</span></td>
-                                <td class="text-center"><span class="grade-badge-pending">Pending</span></td>
-                                <td class="text-center"><button class="info-btn" title="View Grade Breakdown">ℹ️</button></td>
+                                <td class="text-center"></td>
+                                <td class="text-center"></td>
+                                <td class="text-center"></td>
+                                <td class="text-center"><span class="weight-tip"><button class="info-btn" aria-label="View grade weights">ℹ️</button><span class="weight-tooltip" role="tooltip">Not yet available</span></span></td>
+                                <td class="text-center"><span class="eval-done">&#10003; Done</span><a href="evaluation-of-faculty.html" class="eval-view">[View]</a></td>
                             </tr>
                             <tr>
-                                <td>9815</td>
-                                <td><strong>IT 412</strong> - INFORMATION ASSURANCE AND SECURITY</td>
+                                <td>9660</td>
+                                <td><strong>IT 412</strong></td>
+                                <td>IT RESOURCE MANAGEMENT</td>
                                 <td class="text-center">3</td>
                                 <td class="text-center"><span class="grade-num">89</span></td>
-                                <td class="text-center"><span class="grade-badge-pending">-</span></td>
-                                <td class="text-center"><span class="grade-badge-pending">-</span></td>
-                                <td class="text-center"><span class="grade-badge-pending">Pending</span></td>
-                                <td class="text-center"><button class="info-btn" title="View Grade Breakdown">ℹ️</button></td>
+                                <td class="text-center"></td>
+                                <td class="text-center"></td>
+                                <td class="text-center"></td>
+                                <td class="text-center"><span class="weight-tip"><button class="info-btn" aria-label="View grade weights">ℹ️</button><span class="weight-tooltip" role="tooltip">Not yet available</span></span></td>
+                                <td class="text-center"><span class="eval-done">&#10003; Done</span><a href="evaluation-of-faculty.html" class="eval-view">[View]</a></td>
                             </tr>
                             <tr>
-                                <td>9820</td>
-                                <td><strong>IT 421A</strong> - CAPSTONE PROJECT AND RESEARCH 1 (LEC)</td>
-                                <td class="text-center">2</td>
-                                <td class="text-center"><span class="grade-num">92</span></td>
-                                <td class="text-center"><span class="grade-badge-pending">-</span></td>
-                                <td class="text-center"><span class="grade-badge-pending">-</span></td>
-                                <td class="text-center"><span class="grade-badge-pending">Pending</span></td>
-                                <td class="text-center"><button class="info-btn" title="View Grade Breakdown">ℹ️</button></td>
-                            </tr>
-                            <tr>
-                                <td>9821</td>
-                                <td><strong>IT 421B</strong> - CAPSTONE PROJECT AND RESEARCH 1 (LAB)</td>
-                                <td class="text-center">1</td>
-                                <td class="text-center"><span class="grade-num">95</span></td>
-                                <td class="text-center"><span class="grade-badge-pending">-</span></td>
-                                <td class="text-center"><span class="grade-badge-pending">-</span></td>
-                                <td class="text-center"><span class="grade-badge-pending">Pending</span></td>
-                                <td class="text-center"><button class="info-btn" title="View Grade Breakdown">ℹ️</button></td>
-                            </tr>
-                            <tr>
-                                <td>9845</td>
-                                <td><strong>IT ELEC 5</strong> - ADVANCED DATABASE MANAGEMENT SYSTEMS</td>
+                                <td>9661</td>
+                                <td><strong>FOR LANG 1</strong></td>
+                                <td>FOREIGN LANGUAGE 1</td>
                                 <td class="text-center">3</td>
-                                <td class="text-center"><span class="grade-num">88</span></td>
-                                <td class="text-center"><span class="grade-badge-pending">-</span></td>
-                                <td class="text-center"><span class="grade-badge-pending">-</span></td>
-                                <td class="text-center"><span class="grade-badge-pending">Pending</span></td>
-                                <td class="text-center"><button class="info-btn" title="View Grade Breakdown">ℹ️</button></td>
+                                <td class="text-center"><span class="grade-num">92</span></td>
+                                <td class="text-center"></td>
+                                <td class="text-center"></td>
+                                <td class="text-center"></td>
+                                <td class="text-center"><span class="weight-tip"><button class="info-btn" aria-label="View grade weights">ℹ️</button><span class="weight-tooltip" role="tooltip">Not yet available</span></span></td>
+                                <td class="text-center"><span class="eval-done">&#10003; Done</span><a href="evaluation-of-faculty.html" class="eval-view">[View]</a></td>
+                            </tr>
+                            <tr>
+                                <td>9662</td>
+                                <td><strong>ITE 14</strong></td>
+                                <td>UX CONCEPTS AND DESIGN</td>
+                                <td class="text-center">3</td>
+                                <td class="text-center"><span class="grade-num" data-hidden-grade="95"></span></td>
+                                <td class="text-center"></td>
+                                <td class="text-center"></td>
+                                <td class="text-center"></td>
+                                <td class="text-center"><span class="weight-tip"><button class="info-btn" aria-label="View grade weights">ℹ️</button><span class="weight-tooltip" role="tooltip">Not yet available</span></span></td>
+                                <td class="text-center"><span class="eval-note">Evaluate faculty first <a href="evaluation-of-faculty.html">[Click Here]</a></span></td>
+                            </tr>
+                            <tr>
+                                <td>9663</td>
+                                <td><strong>ITE 30</strong></td>
+                                <td>INFORMATION TECHNOLOGY CERTIFICATION REVIEW</td>
+                                <td class="text-center">3</td>
+                                <td class="text-center"><span class="grade-num" data-hidden-grade="88"></span></td>
+                                <td class="text-center"></td>
+                                <td class="text-center"></td>
+                                <td class="text-center"></td>
+                                <td class="text-center"><span class="weight-tip"><button class="info-btn" aria-label="View grade weights">ℹ️</button><span class="weight-tooltip" role="tooltip">Not yet available</span></span></td>
+                                <td class="text-center"><span class="eval-note">Evaluate faculty first <a href="evaluation-of-faculty.html">[Click Here]</a></span></td>
+                            </tr>
+                            <tr>
+                                <td>9664</td>
+                                <td><strong>CFE 106A</strong></td>
+                                <td>EMBRACING THE CICM MISSION</td>
+                                <td class="text-center">1.5</td>
+                                <td class="text-center"></td>
+                                <td class="text-center"></td>
+                                <td class="text-center"></td>
+                                <td class="text-center"></td>
+                                <td class="text-center"><span class="weight-tip"><button class="info-btn" aria-label="View grade weights">ℹ️</button><span class="weight-tooltip" role="tooltip">Not yet available</span></span></td>
+                                <td class="text-center"><span class="eval-note">Evaluate faculty first <a href="evaluation-of-faculty.html">[Click Here]</a></span></td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
+            </div>
+            <div class="notice-banner">
+                <span>⚠️</span>
+                <div><strong>NOTE:</strong> Deadline of submission for completion of Students is <strong>February 01, 2027</strong>. NC due to NFF/INC if not completed, the final grades shall become permanent.</div>
             </div>
             <div class="portal-card">
                 <div class="card-header-bar"><span>📌</span> Grading System Legend & Passing Requirements</div>
@@ -324,6 +638,150 @@
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
     <script>
+        const notifBtn = document.getElementById('notifBtn');
+        const notifDropdown = document.getElementById('notifDropdown');
+        const userBadge = document.getElementById('userBadge');
+        const userDropdown = document.getElementById('userDropdown');
+
+        function closeUserMenu() {
+            if (userDropdown && userBadge) {
+                userDropdown.classList.remove('open');
+                userBadge.setAttribute('aria-expanded', 'false');
+            }
+        }
+
+        if (userBadge && userDropdown) {
+            const toggleUserMenu = () => {
+                if (notifDropdown) {
+                    notifDropdown.classList.remove('open');
+                    if (notifBtn) notifBtn.setAttribute('aria-expanded', 'false');
+                }
+                const open = userDropdown.classList.toggle('open');
+                userBadge.setAttribute('aria-expanded', open);
+            };
+            userBadge.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleUserMenu();
+            });
+            userBadge.addEventListener('keydown', (e) => {
+                if (e.target === userBadge && (e.key === 'Enter' || e.key === ' ')) {
+                    e.preventDefault();
+                    toggleUserMenu();
+                }
+            });
+            document.addEventListener('click', (e) => {
+                if (!userDropdown.contains(e.target)) closeUserMenu();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeUserMenu();
+            });
+        }
+
+        if (notifBtn && notifDropdown) {
+            notifBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                closeUserMenu();
+                const open = notifDropdown.classList.toggle('open');
+                notifBtn.setAttribute('aria-expanded', open);
+            });
+            document.addEventListener('click', (e) => {
+                if (!notifDropdown.contains(e.target)) {
+                    notifDropdown.classList.remove('open');
+                    notifBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    notifDropdown.classList.remove('open');
+                    notifBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+        }
+
+
+        // Weights tooltip: show the computation once Prelim, Midterm and Tent. Final are all posted, otherwise "Not yet available"
+        const GRADE_WEIGHTS = [
+            { label: 'PR', col: 4, weight: 0.30 },
+            { label: 'MT', col: 5, weight: 0.30 },
+            { label: 'TF', col: 6, weight: 0.40 }
+        ];
+        document.querySelectorAll('.grades-table tbody tr').forEach((row) => {
+            const tip = row.querySelector('.weight-tooltip');
+            if (!tip) return;
+            const parts = GRADE_WEIGHTS.map((w) => {
+                const txt = row.cells[w.col].textContent.trim();
+                const val = parseFloat(txt);
+                return { ...w, val: /^\d+(\.\d+)?$/.test(txt) ? val : NaN };
+            });
+            if (parts.some((p) => isNaN(p.val))) {
+                tip.textContent = 'Not yet available';
+                return;
+            }
+            let total = 0;
+            tip.innerHTML = '';
+            parts.forEach((p) => {
+                const pts = p.val * p.weight;
+                total += pts;
+                const line = document.createElement('div');
+                line.textContent = p.label + ': ' + p.val + ' \u00d7 ' + Math.round(p.weight * 100) + '% = ' + pts.toFixed(2);
+                tip.appendChild(line);
+            });
+            const sum = document.createElement('div');
+            sum.className = 'wt-total';
+            sum.textContent = 'Final: ' + total.toFixed(2);
+            tip.appendChild(sum);
+        });
+
+
+        // Current GWA: unit-weighted average of each subject's latest posted grade.
+        // Subjects with no visible numeric grade (e.g. faculty not yet evaluated) are skipped.
+        (function () {
+            const rows = document.querySelectorAll('.grades-table tbody tr');
+            const isNum = (t) => /^\d+(\.\d+)?$/.test(t);
+            let points = 0, units = 0, counted = 0, totalUnits = 0;
+            rows.forEach((row) => {
+                const u = parseFloat(row.cells[3].textContent.trim());
+                if (!isNaN(u)) totalUnits += u;
+                // latest posted grade: Final Grade, then Tent. Final, Midterm, Prelim (cells 7..4)
+                for (const col of [7, 6, 5, 4]) {
+                    const cell = row.cells[col];
+                    if (!cell) continue;
+                    const t = cell.textContent.trim();
+                    if (isNum(t) && !isNaN(u)) {
+                        points += parseFloat(t) * u;
+                        units += u;
+                        counted++;
+                        break;
+                    }
+                }
+            });
+            const valueEl = document.getElementById('gwaValue');
+            const noteEl = document.getElementById('gwaNote');
+            if (units > 0) {
+                valueEl.textContent = (points / units).toFixed(2);
+                noteEl.textContent = counted === rows.length
+                    ? 'Based on all ' + counted + ' subjects (' + units + ' units)'
+                    : 'Based on ' + counted + ' of ' + rows.length + ' subjects (' + units + ' of ' + totalUnits + ' units); grades not yet available are excluded';
+            }
+
+            // Dean's List: needs >= 17 enrolled units this semester and GWA >= 85
+            const DEANS_MIN_UNITS = 17, DEANS_MIN_GWA = 85;
+            const gwa = units > 0 ? points / units : null;
+            const deansEl = document.getElementById('deansValue');
+            const deansNote = document.getElementById('deansNote');
+            const unitsOk = totalUnits >= DEANS_MIN_UNITS;
+            const gwaOk = gwa !== null && gwa >= DEANS_MIN_GWA;
+            if (unitsOk && gwaOk) {
+                deansEl.textContent = 'Qualified';
+                deansEl.style.color = '#16a34a';
+                deansNote.textContent = 'You have ' + totalUnits + ' enrolled units and a GWA of ' + gwa.toFixed(2);
+            } else {
+                deansEl.textContent = 'Not qualified';
+                deansEl.style.color = '#b91c1c';
+                deansNote.textContent = 'Requires at least ' + DEANS_MIN_UNITS + ' units enrolled this semester (you have ' + totalUnits + ') and a GWA of ' + DEANS_MIN_GWA + ' or higher';
+            }
+        })();
+
         const menuToggle = document.getElementById('menuToggle');
         const sidebar = document.querySelector('aside');
         const overlay = document.getElementById('sidebarOverlay');

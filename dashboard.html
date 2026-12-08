@@ -73,12 +73,71 @@
             display: flex;
             align-items: center;
             gap: 12px;
+            background: none;
+            padding: 6px 8px;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            outline: none;
+            min-width: 0;
+        }
+
+        .user-wrapper {
+            position: relative;
+        }
+
+        .user-profile-badge {
+            cursor: pointer;
+        }
+
+        .user-caret {
+            color: #93c5fd;
+            font-size: 12px;
+            transition: transform 0.2s;
+        }
+
+        .user-profile-badge[aria-expanded="true"] .user-caret {
+            transform: rotate(180deg);
+        }
+
+        .user-dropdown {
+            display: none;
+            position: absolute;
+            top: calc(100% + 4px);
+            right: 0;
+            min-width: 100%;
+            width: max-content;
             background: #081628;
-            padding: 6px 16px;
-            border-radius: 4px;
             border: 1px solid #1e3a8a;
-            min-width: 250px;
-            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
+            border-radius: 4px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            z-index: 200;
+            overflow: hidden;
+        }
+
+        .user-dropdown.open {
+            display: block;
+        }
+
+        .user-dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 16px;
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 12px;
+            white-space: nowrap;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .user-dropdown-item + .user-dropdown-item {
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .user-dropdown-item:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
         }
 
         .user-avatar-img {
@@ -101,18 +160,6 @@
             color: var(--gold-accent);
             text-shadow: 0 0 8px rgba(255, 204, 0, 0.5);
             letter-spacing: 0.5px;
-        }
-
-        .logout-link {
-            font-size: 11px;
-            color: #93c5fd;
-            text-decoration: none;
-            margin-top: 2px;
-        }
-
-        .logout-link:hover {
-            color: #ffffff;
-            text-decoration: underline;
         }
 
         /* --- PAGE BODY --- */
@@ -195,11 +242,11 @@
         }
 
         .content-container {
-            flex: 1;
+            flex: 0 0 auto;
             padding: 18px 24px;
             display: grid;
-            grid-template-columns: repeat(2, minmax(440px, 1fr));
-            grid-template-rows: repeat(2, minmax(280px, 1fr));
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-auto-rows: auto;
             gap: 18px;
             max-width: 1500px;
             margin: 0 auto;
@@ -245,14 +292,64 @@
             justify-content: space-between;
         }
 
-        .semester-graphic-wrapper {
-            text-align: right;
-            margin-bottom: 6px;
+        /* --- GREETING BANNER --- */
+        .greeting-wrapper {
+            padding: 18px 24px 0 24px;
+            max-width: 1500px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .greeting-banner {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-left: 5px solid var(--navy-primary);
+            border-radius: 6px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .greeting-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+
+        .greeting-hello {
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .greeting-name {
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--navy-primary);
+            line-height: 1.2;
+        }
+
+        .greeting-sub {
+            font-size: 12px;
+            color: #475569;
+        }
+
+        .greeting-badges {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 6px;
+            flex-shrink: 0;
         }
 
         .semester-graphic {
-            height: 48px;
+            height: 56px;
             object-fit: contain;
+            flex-shrink: 0;
         }
 
         .event-item {
@@ -284,6 +381,53 @@
             margin: 6px 0;
         }
 
+        .dashboard-card:nth-child(1) { grid-column: 1; grid-row: 1; }       /* Events */
+        .quick-actions-card { grid-column: 2; grid-row: 1; }                /* Quick Actions, beside Events */
+        .dashboard-card:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }  /* Student Status, full width */
+
+        .quick-actions-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            flex: 1;
+        }
+
+        .icon-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 6px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            text-decoration: none;
+            color: var(--navy-primary);
+            text-align: center;
+            transition: background 0.2s, border-color 0.2s, transform 0.1s;
+        }
+
+        .icon-btn:hover {
+            background: #eff6ff;
+            border-color: var(--light-blue);
+        }
+
+        .icon-btn:active {
+            transform: scale(0.97);
+        }
+
+        .icon-btn-icon {
+            font-size: 28px;
+            line-height: 1;
+        }
+
+        .icon-btn-label {
+            font-size: 11.5px;
+            font-weight: bold;
+            line-height: 1.25;
+        }
+
         .status-container {
             position: relative;
         }
@@ -300,14 +444,6 @@
             font-size: 15px;
             font-weight: bold;
             color: #000000;
-        }
-
-        .enrolled-badge-img {
-            height: 32px;
-            width: auto;
-            max-width: 170px;
-            object-fit: contain;
-            flex-shrink: 0;
         }
 
         .status-desc {
@@ -356,20 +492,98 @@
         .col-rank { width: 15%; text-align: right; }
         .deans-table th.col-rank { text-align: right; }
 
-        .notif-container {
+        /* --- NOTIFICATION BELL + DROPDOWN --- */
+        .header-right {
             display: flex;
-            flex-direction: column;
-            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
         }
 
-        .alert-group {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
+        .notif-wrapper {
+            position: relative;
         }
 
-        .alert-item {
-            margin-bottom: 3px;
+        .notif-bell-btn {
+            position: relative;
+            background: none;
+            border: none;
+            outline: none;
+            box-shadow: none;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .notif-bell-btn:focus-visible {
+            outline: 2px solid var(--gold-accent);
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+
+        .notif-badge {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 5px;
+            border-radius: 9px;
+            background: #dc2626;
+            color: #ffffff;
+            font-size: 10.5px;
+            font-weight: bold;
+            line-height: 18px;
+            text-align: center;
+            border: 2px solid var(--navy-primary);
+            box-sizing: content-box;
+        }
+
+        .notif-dropdown {
+            display: none;
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            width: 380px;
+            max-width: calc(100vw - 24px);
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+            z-index: 200;
+            color: #111827;
+            overflow: hidden;
+        }
+
+        .notif-dropdown.open {
+            display: block;
+        }
+
+        .notif-dropdown-header {
+            background-color: var(--navy-primary);
+            color: var(--gold-accent);
+            padding: 10px 14px;
+            font-size: 14px;
+            font-weight: 300;
+            text-shadow: 0 0 8px rgba(255, 204, 0, 0.5);
+            border-bottom: 2px solid var(--gold-accent);
+        }
+
+        .notif-list {
+            max-height: 360px;
+            overflow-y: auto;
+        }
+
+        .notif-item {
+            padding: 10px 14px;
+            border-bottom: 1px dashed #cbd5e1;
+        }
+
+        .notif-item:last-child {
+            border-bottom: none;
         }
 
         .alert-title {
@@ -377,7 +591,7 @@
             font-weight: bold;
             color: #111827;
             line-height: 1.3;
-            margin-bottom: 2px;
+            margin-bottom: 3px;
         }
 
         .alert-link {
@@ -390,63 +604,6 @@
 
         .alert-link:hover {
             text-decoration: underline;
-        }
-
-        .section-divider {
-            border-bottom: 1px dashed #cbd5e1;
-            margin: 8px 0;
-        }
-
-        .quick-actions-container {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            align-items: stretch;
-        }
-
-        .action-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            padding: 14px 10px;
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 6px;
-            text-decoration: none;
-            transition: background 0.2s, border-color 0.2s;
-            justify-content: center;
-        }
-
-        .action-item:hover {
-            background: #eff6ff;
-            border-color: #bfdbfe;
-        }
-
-        .action-icon {
-            font-size: 32px;
-            margin-bottom: 8px;
-            display: block;
-        }
-
-        .action-text-wrapper {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .action-title {
-            font-size: 11.5px;
-            font-weight: bold;
-            color: #1e293b;
-            margin-bottom: 3px;
-            line-height: 1.25;
-        }
-
-        .action-desc {
-            font-size: 9.5px;
-            color: #64748b;
-            line-height: 1.2;
         }
 
         footer {
@@ -493,11 +650,24 @@
                 width: 24px;
                 height: 24px;
             }
+            .user-dropdown {
+                left: auto;
+                min-width: 100%;
+                width: max-content;
+            }
+            .user-dropdown-item {
+                padding: 10px 12px;
+            }
             .user-name {
                 font-size: 11px;
             }
-            .logout-link {
-                font-size: 9.5px;
+            .header-right {
+                gap: 10px;
+            }
+            .notif-bell-btn {
+                width: 36px;
+                height: 36px;
+                font-size: 17px;
             }
             body {
                 height: auto !important;
@@ -511,9 +681,23 @@
                 padding: 12px !important;
                 overflow: visible !important;
             }
+            .greeting-wrapper {
+                padding: 0 0 16px 0;
+            }
+            .greeting-banner {
+                padding: 10px 14px;
+            }
+            .greeting-name {
+                font-size: 18px;
+            }
+            .semester-graphic {
+                height: 44px;
+            }
             .content-container {
                 display: flex !important;
-                flex-direction: column !important;
+                flex-direction: row !important;
+                flex-wrap: wrap !important;
+                align-items: stretch !important;
                 height: auto !important;
                 overflow: visible !important;
                 gap: 16px !important;
@@ -523,8 +707,15 @@
             /* Make Student Status (Card 2) appear first on mobile */
             .dashboard-card:nth-child(1) { order: 2; } /* Events */
             .dashboard-card:nth-child(2) { order: 1; } /* Student Status */
-            .dashboard-card:nth-child(3) { order: 3; } /* Notifications */
-            .dashboard-card:nth-child(4) { order: 4; } /* Quick Actions */
+            .dashboard-card:nth-child(3) { order: 3; } /* Quick Actions */
+            .dashboard-card:nth-child(1),
+            .dashboard-card:nth-child(3) {
+                flex: 1 1 calc(50% - 8px);
+                min-width: 0;
+            }
+            .dashboard-card:nth-child(2) {
+                flex: 1 1 100%;
+            }
 
             .dashboard-card {
                 height: auto !important;
@@ -534,22 +725,24 @@
                 overflow: visible !important; /* NO internal scrollbars */
                 padding: 12px 14px !important;
             }
-            .quick-actions-container {
-                grid-template-columns: repeat(3, 1fr) !important;
-                gap: 8px !important;
+            .quick-actions-buttons {
+                gap: 8px;
             }
-            .action-item {
-                padding: 10px 6px !important;
+            .icon-btn {
+                padding: 12px 8px;
             }
-            .action-icon {
-                font-size: 24px !important;
-                margin-bottom: 6px !important;
+            .icon-btn-icon {
+                font-size: 22px;
             }
-            .action-title {
-                font-size: 9.5px !important;
+            .icon-btn-label {
+                font-size: 10px;
             }
-            .action-desc {
-                font-size: 8px !important;
+        }
+
+        @media (max-width: 600px) {
+            .dashboard-card:nth-child(1),
+            .dashboard-card:nth-child(3) {
+                flex-basis: 100% !important;
             }
         }
     </style>
@@ -560,12 +753,46 @@
             <button class="mobile-menu-toggle" id="menuToggle" aria-label="Toggle Navigation">&#9776;</button>
             <div class="header-brand-container"><img src="res/header pic.png" class="header-logo-img" alt="SLU Portal"></div>
         </div>
-        <div class="user-profile-badge">
-            <img src="res/user icon.png" class="user-avatar-img" alt="User Icon">
-            <div class="user-meta">
-                <span class="user-name">Diwata Pares</span>
-                <a href="index.html" class="logout-link">Logout</a>
+        <div class="header-right">
+        <div class="notif-wrapper">
+            <button class="notif-bell-btn" id="notifBtn" aria-label="Notifications" aria-haspopup="true" aria-expanded="false">
+                🔔<span class="notif-badge">4</span>
+            </button>
+            <div class="notif-dropdown" id="notifDropdown">
+                <div class="notif-dropdown-header">🔔 Notifications & Alerts</div>
+                <div class="notif-list">
+                    <div class="notif-item">
+                        <div class="alert-title">Amount due for Prelims is ₱4,500.00, due September 28, 2026</div>
+                        <a href="statement-of-accounts.html" class="alert-link">- view statement of accounts</a>
+                    </div>
+                    <div class="notif-item">
+                        <div class="alert-title">Attendance Warning: 3 absences recorded in Applications Development (ITCS 311L)</div>
+                        <a href="attendance.html" class="alert-link">- view attendance</a>
+                    </div>
+                    <div class="notif-item">
+                        <div class="alert-title">Advisory: Faculty Evaluation for Midterms is now ongoing and required</div>
+                        <a href="evaluation-of-faculty.html" class="alert-link">- view evaluation</a>
+                    </div>
+                    <div class="notif-item">
+                        <div class="alert-title">Advisory: Clearance application for graduating students opens next month</div>
+                        <a href="#" class="alert-link">- view details</a>
+                    </div>
+                </div>
             </div>
+        </div>
+        <div class="user-wrapper">
+            <div class="user-profile-badge" id="userBadge" tabindex="0" role="button" aria-haspopup="true" aria-expanded="false">
+                <img src="res/user icon.png" class="user-avatar-img" alt="User Icon">
+                <div class="user-meta">
+                    <span class="user-name">Diwata Pares</span>
+                </div>
+                <span class="user-caret">&#9662;</span>
+            </div>
+            <div class="user-dropdown" id="userDropdown">
+                <a href="personal-details.html" class="user-dropdown-item">👤 Personal Details</a>
+                <a href="index.html" class="user-dropdown-item">🚪 Logout</a>
+            </div>
+        </div>
         </div>
     </header>
     <div class="page-body">
@@ -577,21 +804,29 @@
                 <a href="attendance.html" class="nav-item">📌 Attendance</a>
                 <a href="statement-of-accounts.html" class="nav-item">💳 Statement of Accounts</a>
                 <a href="grades.html" class="nav-item">📊 Grades</a>
-                <a href="evaluation-of-faculty.html" class="nav-item">📝 Evaluation of Faculty</a>
                 <a href="transcript-of-records.html" class="nav-item">📋 Transcript of Records</a>
                 <a href="curriculum-checklist.html" class="nav-item">✅ Curriculum Checklist</a>
                 <a href="medical-record.html" class="nav-item">🏥 Medical Record</a>
-                <a href="personal-details.html" class="nav-item">👤 Personal Details</a>
-                <a href="https://samcis.slu.edu.ph/searchjournalperiodical/" target="_blank" class="nav-item">📖 Journal/Periodical</a>
                 <a href="downloadables-about-islu.html" class="nav-item">ℹ️ Downloadables / About iSLU</a>
             </div>
         </aside>
         <div class="main-wrapper">
+            <div class="greeting-wrapper">
+                <div class="greeting-banner">
+                    <div class="greeting-text">
+                        <span class="greeting-hello" id="greetingHello">Welcome,</span>
+                        <span class="greeting-name" id="greetingName">Diwata Pares</span>
+                        <span class="greeting-sub">Welcome to your SLU Student Portal</span>
+                    </div>
+                    <div class="greeting-badges">
+                        <img src="res/semester.png" class="semester-graphic" alt="1st Semester 2026-2027">
+                    </div>
+                </div>
+            </div>
             <div class="content-container">
                 <div class="dashboard-card">
                     <div class="card-header-bar"><span>📁</span> Events, News & Announcements</div>
                     <div class="card-body events-container">
-                        <div class="semester-graphic-wrapper"><img src="res/semester.png" class="semester-graphic" alt="1st Semester 2026-2027"></div>
                         <div class="event-item">
                             <div class="event-title">LIST OF ELECTRONIC RESOURCES for AY 2026-2027</div>
                             <a href="https://drive.google.com/file/d/19ISvodVumM7g5EOGadI2VHzbFu2fVC_r/view?usp=drive_link" target="_blank" class="event-link">- view link</a>
@@ -614,7 +849,6 @@
                         <div>
                             <div class="status-header-row">
                                 <span class="status-label">Status:</span>
-                                <img src="res/enrolled.png" class="enrolled-badge-img" alt="Enrolled Badge">
                             </div>
                             <div class="status-desc">- CURRENTLY ENROLLED THIS FIRST SEMESTER, 2026-2027 IN BSIT 4.</div>
                         </div>
@@ -641,56 +875,27 @@
                         </div>
                     </div>
                 </div>
-                <div class="dashboard-card">
-                    <div class="card-header-bar"><span>🔔</span> Notifications & Alerts</div>
-                    <div class="card-body notif-container">
-                        <div class="alert-group">
-                            <div class="alert-item">
-                                <div class="alert-title">Amount due for Prelims is ₱4,500.00, due September 28, 2026</div>
-                                <a href="statement-of-accounts.html" class="alert-link">- view statement of accounts</a>
-                            </div>
-                            <div class="alert-item">
-                                <div class="alert-title">Attendance Warning: 3 absences recorded in Applications Development (ITCS 311L)</div>
-                                <a href="attendance.html" class="alert-link">- view attendance</a>
-                            </div>
-                        </div>
-                        <div class="section-divider"></div>
-                        <div class="alert-group">
-                            <div class="alert-item">
-                                <div class="alert-title">Advisory: Faculty Evaluation for Midterms is now ongoing and required</div>
-                                <a href="evaluation-of-faculty.html" class="alert-link">- view evaluation</a>
-                            </div>
-                            <div class="alert-item">
-                                <div class="alert-title">Advisory: Clearance application for graduating students opens next month</div>
-                                <a href="#" class="alert-link">- view details</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="dashboard-card">
+                <div class="dashboard-card quick-actions-card">
                     <div class="card-header-bar"><span>⚡</span> Quick Actions</div>
-                    <div class="card-body quick-actions-container">
-                        <a href="https://tinyurl.com/OSACLR" target="_blank" class="action-item">
-                            <span class="action-icon">📝</span>
-                            <div class="action-text-wrapper">
-                                <span class="action-title">Clearance for Dropped Subjects</span>
-                                <span class="action-desc">Google Form for clearance</span>
-                            </div>
-                        </a>
-                        <a href="request-document.html" target="_blank" class="action-item">
-                            <span class="action-icon">📋</span>
-                            <div class="action-text-wrapper">
-                                <span class="action-title">Request Document</span>
-                                <span class="action-desc">Transcripts & school records</span>
-                            </div>
-                        </a>
-                        <a href="https://www.slu.edu.ph/campuses/" target="_blank" class="action-item">
-                            <span class="action-icon">🗺️</span>
-                            <div class="action-text-wrapper">
-                                <span class="action-title">Campus Map</span>
-                                <span class="action-desc">Campus locations and buildings</span>
-                            </div>
-                        </a>
+                    <div class="card-body">
+                        <div class="quick-actions-buttons">
+                            <a href="https://tinyurl.com/OSACLR" target="_blank" class="icon-btn" title="Clearance for Dropped Subjects (Google Form)">
+                                <span class="icon-btn-icon">📝</span>
+                                <span class="icon-btn-label">Clearance for Dropped</span>
+                            </a>
+                            <a href="request-document.html" target="_blank" class="icon-btn" title="Request Document (Transcripts & school records)">
+                                <span class="icon-btn-icon">📋</span>
+                                <span class="icon-btn-label">Request Document</span>
+                            </a>
+                            <a href="https://www.slu.edu.ph/campuses/" target="_blank" class="icon-btn" title="Campus Map (Campus locations and buildings)">
+                                <span class="icon-btn-icon">🏛️</span>
+                                <span class="icon-btn-label">Campus Map</span>
+                            </a>
+                            <a href="https://samcis.slu.edu.ph/searchjournalperiodical/" target="_blank" class="icon-btn" title="Journal/Periodical (Search journals and periodicals)">
+                                <span class="icon-btn-icon">📖</span>
+                                <span class="icon-btn-label">Journal/Periodical</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -703,6 +908,75 @@
         const menuToggle = document.getElementById('menuToggle');
         const sidebar = document.querySelector('aside');
         const overlay = document.getElementById('sidebarOverlay');
+
+        const hour = new Date().getHours();
+        const greetingHello = document.getElementById('greetingHello');
+        const greetingName = document.getElementById('greetingName');
+        const headerName = document.querySelector('.user-name');
+        if (greetingHello) {
+            greetingHello.textContent = (hour < 12 ? 'Good morning,' : hour < 18 ? 'Good afternoon,' : 'Good evening,');
+        }
+        if (greetingName && headerName) greetingName.textContent = headerName.textContent.trim();
+
+        const notifBtn = document.getElementById('notifBtn');
+        const notifDropdown = document.getElementById('notifDropdown');
+        const userBadge = document.getElementById('userBadge');
+        const userDropdown = document.getElementById('userDropdown');
+
+        function closeUserMenu() {
+            if (userDropdown && userBadge) {
+                userDropdown.classList.remove('open');
+                userBadge.setAttribute('aria-expanded', 'false');
+            }
+        }
+
+        if (userBadge && userDropdown) {
+            const toggleUserMenu = () => {
+                if (notifDropdown) {
+                    notifDropdown.classList.remove('open');
+                    if (notifBtn) notifBtn.setAttribute('aria-expanded', 'false');
+                }
+                const open = userDropdown.classList.toggle('open');
+                userBadge.setAttribute('aria-expanded', open);
+            };
+            userBadge.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleUserMenu();
+            });
+            userBadge.addEventListener('keydown', (e) => {
+                if (e.target === userBadge && (e.key === 'Enter' || e.key === ' ')) {
+                    e.preventDefault();
+                    toggleUserMenu();
+                }
+            });
+            document.addEventListener('click', (e) => {
+                if (!userDropdown.contains(e.target)) closeUserMenu();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeUserMenu();
+            });
+        }
+
+        if (notifBtn && notifDropdown) {
+            notifBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                closeUserMenu();
+                const open = notifDropdown.classList.toggle('open');
+                notifBtn.setAttribute('aria-expanded', open);
+            });
+            document.addEventListener('click', (e) => {
+                if (!notifDropdown.contains(e.target)) {
+                    notifDropdown.classList.remove('open');
+                    notifBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    notifDropdown.classList.remove('open');
+                    notifBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+        }
 
         if (menuToggle && sidebar) {
             menuToggle.addEventListener('click', () => {
